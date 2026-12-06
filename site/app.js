@@ -324,24 +324,72 @@
     });
   }
 
-  // 5. Перемикач фото в кейсах + збільшення (lightbox)
+  // 5. Перемикач фото в кейсах, «Детальніше», індикатори каруселі та збільшення (lightbox)
   document.querySelectorAll("[data-case]").forEach(function (card) {
     var img = card.querySelector("[data-case-img]");
     var tabs = card.querySelectorAll("[data-case-src]");
-    if (!img || !tabs.length) return;
-
-    tabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        img.src = tab.getAttribute("data-case-src");
-        img.alt = tab.getAttribute("data-case-alt") || img.alt;
-        tabs.forEach(function (t) {
-          var active = t === tab;
-          t.classList.toggle("is-active", active);
-          t.setAttribute("aria-selected", active ? "true" : "false");
+    if (img && tabs.length) {
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          img.src = tab.getAttribute("data-case-src");
+          img.alt = tab.getAttribute("data-case-alt") || img.alt;
+          img.classList.toggle("is-contain", tab.getAttribute("data-case-contain") === "true");
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle("is-active", active);
+            t.setAttribute("aria-selected", active ? "true" : "false");
+          });
         });
       });
-    });
+    }
+
+    var desc = card.querySelector("[data-case-desc]");
+    var moreBtn = card.querySelector("[data-case-more]");
+    if (desc && moreBtn) {
+      moreBtn.addEventListener("click", function () {
+        var expanded = desc.classList.toggle("is-expanded");
+        moreBtn.textContent = expanded ? "Згорнути" : "Детальніше";
+        moreBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
+      });
+    }
   });
+
+  var casesCarousel = document.getElementById("casesCarousel");
+  var casesDots = document.querySelectorAll("[data-case-dot]");
+  if (casesCarousel && casesDots.length) {
+    var caseCards = casesCarousel.querySelectorAll(".case-card");
+
+    function setActiveDot(idx) {
+      casesDots.forEach(function (dot, i) {
+        dot.classList.toggle("is-active", i === idx);
+      });
+    }
+
+    casesDots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        var idx = parseInt(dot.getAttribute("data-case-dot"), 10);
+        if (caseCards[idx]) {
+          caseCards[idx].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          setActiveDot(idx);
+        }
+      });
+    });
+
+    casesCarousel.addEventListener("scroll", function () {
+      var center = casesCarousel.scrollLeft + casesCarousel.clientWidth / 2;
+      var closest = 0;
+      var minDist = Infinity;
+      caseCards.forEach(function (c, i) {
+        var cCenter = c.offsetLeft + c.offsetWidth / 2;
+        var dist = Math.abs(center - cCenter);
+        if (dist < minDist) {
+          minDist = dist;
+          closest = i;
+        }
+      });
+      setActiveDot(closest);
+    }, { passive: true });
+  }
 
   var lightbox = document.getElementById("photoLightbox");
   var lightboxImg = document.getElementById("lightboxImg");
