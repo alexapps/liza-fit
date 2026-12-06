@@ -2,209 +2,590 @@
 <html lang="uk">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ліза Іванченко — фітнес-тренерка в Харкові та онлайн</title>
-  <meta name="description" content="Групові тренування в Харкові (Pilates, Body Pump, TRX, Functional), онлайн-курси Pilates і Body Pump, персональні тренування онлайн.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ліза Іванченко — Онлайн-курси Pilates, Body Pump та тренування для плаского живота</title>
+  <meta name="description" content="Онлайн-тренування вдома з фітнес-тренером Лізою Іванченко (@coach_liz__). Повноцінні курси Pilates та Body Pump у записі, безкоштовний Telegram-канал із тренуваннями для плаского живота, персональний супровід.">
+
+  <!-- Open Graph для Instagram Stories, Telegram та месенджерів -->
+  <meta property="og:type" content="website">
   <meta property="og:title" content="Ліза Іванченко — Сильне тіло. Впевнена ти.">
-  <meta property="og:description" content="Групові тренування в Харкові, онлайн-курси Pilates і Body Pump, персонально онлайн.">
+  <meta property="og:description" content="Онлайн-курси Pilates та Body Pump вдома + безкоштовний Telegram-канал із тренуваннями для плаского живота. Займайся у зручний час.">
   <meta property="og:image" content="img/hero-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Шрифти: Open Sans Condensed ExtraBold Italic + базовий Open Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wdth,wght@0,75..100,400..800;1,75..100,700..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-</head>
-<body>
 
+  <!-- JSON-LD Мікророзмітка (Schema.org: Person, Courses, FAQPage) для SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Єлизавета Іванченко",
+        "alternateName": "Ліза Іванченко",
+        "jobTitle": "Персональний тренер, тренер групових програм та онлайн-курсів",
+        "sameAs": [
+          "https://www.instagram.com/coach_liz__"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Харків",
+          "addressCountry": "UA"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "name": "Онлайн-курси тренувань Лізи Іванченко",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "Course",
+              "name": "Pilates Online",
+              "description": "8 повноцінних тренувань по 50 хвилин у записі: активація м’язів центру, мобільність грудного відділу, ТБС та сідниці, Strong Core & Glutes.",
+              "provider": {
+                "@type": "Person",
+                "name": "Ліза Іванченко"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "Course",
+              "name": "Body Pump Online",
+              "description": "6 силових тренувань по 50 хвилин у записі під музику: Full Body, Upper Body та ABT (прес, сідниці, ноги).",
+              "provider": {
+                "@type": "Person",
+                "name": "Ліза Іванченко"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Чи підійдуть онлайн-курси, якщо я новачок?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Так. У кожному тренуванні я детально пояснюю техніку виконання та показую варіанти спрощення вправ, щоб ти могла поступово адаптувати навантаження під свій рівень."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Який інвентар потрібен для тренувань вдома?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Для старту достатньо килимка. У частині тренувань Pilates використовуються легкі гантелі, мінібол або фітбол, а для Body Pump — гантелі, бодібар або звичайні пляшки з водою як альтернатива."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Як відбувається оплата та відкриття доступу до курсу?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Зараз ми підключаємо миттєву онлайн-оплату карткою (Apple Pay / Google Pay). Поки вона на фінальному тестуванні, доступ відкривається за 5 хвилин після оплати за реквізитами в особистих повідомленнях Telegram або Instagram."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Де проходять тренування і скільки часу діє доступ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Усі уроки розміщені в закритому структурованому Telegram-каналі у високій якості. Доступ залишається з тобою назавжди — ти можеш займатися у власному темпі."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="has-sticky-bar">
+
+<!-- ========================================================================
+     1. STICKY HEADER
+     ======================================================================== -->
 <header class="nav">
   <a class="logo" href="#top">ЛІЗА <span>ІВАНЧЕНКО</span></a>
-  <nav>
-    <a href="#directions">Напрямки</a>
-    <a href="#groups">Групи</a>
+  <nav class="nav-links" aria-label="Головна навігація">
     <a href="#courses">Онлайн-курси</a>
+    <a href="#free-channel">Безкоштовно</a>
+    <a href="#about">Про тренера</a>
     <a href="#personal">Персонально</a>
-    <a href="#about">Про мене</a>
+    <a href="#offline">Офлайн Харків</a>
+    <a href="#faq">Питання</a>
   </nav>
-  <a class="btn btn-sm" data-start="" href="#">Записатись</a>
+  <a class="btn btn-sm" href="#courses">Обрати курс</a>
 </header>
 
 <main id="top">
 
-  <!-- HERO -->
+  <!-- ========================================================================
+       2. HERO SECTION (ABOVE THE FOLD)
+       ======================================================================== -->
   <section class="hero">
-    <div class="hero-text">
-      <p class="eyebrow">Фітнес-тренерка • Харків • онлайн</p>
+    <div class="hero-content">
+      <p class="eyebrow">Онлайн-тренування • Pilates • Body Pump</p>
       <h1><span class="ul">СИЛЬНЕ ТІЛО.</span><br><span class="red">ВПЕВНЕНА ТИ.</span></h1>
-      <p class="lead">Допомагаю стати сильнішою, покращити форму та відчути комфорт у своєму тілі — у залі в Харкові або онлайн, у зручний для тебе час.</p>
-      <div class="actions">
-        <a class="btn" href="#directions">Обрати тренування</a>
-        <a class="btn btn-ghost" href="#courses">Онлайн-курси</a>
+      <p class="hero-lead">
+        Повноцінні 50-хвилинні тренування вдома без жорстких дієт та виснаження. Допомагаю підтягнути фігуру, прибрати живіт, зміцнити спину та відчути контроль над кожним рухом.
+      </p>
+      <ul class="hero-bullets">
+        <li>Займайся у зручний час</li>
+        <li>Доступ назавжди у Telegram</li>
+        <li>Підходить для дому</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn" href="#courses">Обрати онлайн-курс</a>
+        <a class="btn btn-ghost" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Безкоштовний канал: Плаский живіт
+        </a>
       </div>
     </div>
+
     <div class="hero-media">
-      <video src="img/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline></video>
-    </div>
-  </section>
-
-  <!-- DIRECTIONS -->
-  <section id="directions" class="section">
-    <h2 class="title"><span class="ul">МОЇ</span> <span class="red">НАПРЯМКИ</span></h2>
-    <div class="grid4">
-      <article class="card">
-        <img src="img/dir-step.jpg" alt="Functional Step — тренування на степ-платформі" loading="lazy">
-        <h3>FUNCTIONAL <span class="red">STEP</span></h3>
-        <p>Витривалість, координація та легкість у кожному русі.</p>
-      </article>
-      <article class="card">
-        <img src="img/dir-pilates.jpg" alt="Пілатес на відкритому повітрі" loading="lazy">
-        <h3>PILATES</h3>
-        <p>Активація м’язів центру, робота над поставою та контроль кожного руху.</p>
-      </article>
-      <article class="card">
-        <img src="img/dir-group.jpg" alt="Групове тренування TRX" loading="lazy">
-        <h3>TRX <span class="red">& ІНТЕНСИВ</span></h3>
-        <p>Сила, тонус і енергія команди. Підходить і новачкам.</p>
-      </article>
-      <article class="card">
-        <img src="img/dir-pump.jpg" alt="Body Pump зі штангою" loading="lazy">
-        <h3>BODY <span class="red">PUMP</span></h3>
-        <p>Силове тренування зі штангою під музику — формування красивих форм тіла.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- GROUPS -->
-  <section id="groups" class="section dark">
-    <h2 class="title"><span class="ul">ГРУПОВІ</span> <span class="red">ТРЕНУВАННЯ</span></h2>
-    <p class="sub">Харків. Приходь на пробне заняття — навантаження підберу під твій рівень.</p>
-    <div class="grid2">
-      <div class="club">
-        <h3>Gym4Fit <span class="red">Салтівка</span></h3>
-        <table class="schedule">
-          <tr><th>Вт / Чт</th><td>17:00</td><td>TRX</td></tr>
-          <tr><th></th><td>18:00</td><td>Pilates</td></tr>
-          <tr><th></th><td>19:00</td><td>Body Pump</td></tr>
-          <tr><th>Сб</th><td>10:00</td><td>TRX</td></tr>
-          <tr><th></th><td>17:30</td><td>Functional Training</td></tr>
-        </table>
-        <a class="btn" data-start="" href="#">Записатись у Gym4Fit</a>
-      </div>
-      <div class="club">
-        <h3>Клуб <span class="red">Тетра</span></h3>
-        <ul class="tags">
-          <li>Body Pump</li><li>Morning Workout</li><li>TRX</li><li>Cycle</li><li>Functional Step</li>
-        </ul>
-        <p class="muted">Актуальний розклад — у боті або в Instagram.</p>
-        <a class="btn btn-ghost" data-start="" href="#">Дізнатись розклад</a>
+      <div class="hero-media-frame">
+        <video src="img/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline></video>
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <div>
+            <strong>@coach_liz__</strong>
+            <span>Сертифікований тренер • Онлайн та Харків</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- COURSES -->
+  <!-- ========================================================================
+       3. LEAD MAGNET BANNER (FREE FLAT STOMACH TELEGRAM CHANNEL)
+       ======================================================================== -->
+  <section id="free-channel" class="lead-magnet-wrap" aria-label="Безкоштовний Telegram-канал">
+    <div class="lead-magnet">
+      <div>
+        <span class="tag-free">Безкоштовний Telegram-канал</span>
+        <h2>ТРЕНУВАННЯ ДЛЯ <span class="red">ПЛАСКОГО ЖИВОТА</span></h2>
+        <p>
+          Не знаєш, з чого почати? Приєднуйся до відкритого Telegram-каналу, куди я регулярно додаю безкоштовні відео тренувань для самостійної проробки вдома — робота з глибокими м’язами живота без зайвого інвентарю.
+        </p>
+      </div>
+      <div class="lead-magnet-cta">
+        <a class="btn btn-tg btn-full" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Перейти в канал
+        </a>
+        <span class="lead-magnet-note">Безкоштовно • Нові відео для самостійних занять додаються в канал</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. ONLINE COURSES SHOWCASE
+       ======================================================================== -->
   <section id="courses" class="section">
+    <p class="eyebrow">Флагманські програми у записі</p>
     <h2 class="title"><span class="ul">ОНЛАЙН</span> <span class="red">КУРСИ</span></h2>
-    <p class="sub">Повноцінні 50-хвилинні тренування в записі. Займайся вдома, коли зручно — доступ у закритому Telegram-каналі залишається з тобою.</p>
-    <div class="grid2">
-      <article class="course">
-        <img src="img/dir-pilates.jpg" alt="Pilates online" loading="lazy">
+    <p class="sub">
+      Повноцінні структуровані тренування по 50 хвилин, ніби ти займаєшся зі мною в залі. Спробуй безкоштовне прев’ю кожного курсу в Telegram або забирай повний доступ.
+    </p>
+
+    <div class="courses-grid">
+      <!-- COURSE 1: PILATES ONLINE -->
+      <article class="course-card">
+        <div class="course-media">
+          <img src="img/dir-pilates.jpg" alt="Pilates Online — курс тренувань Лізи Іванченко" loading="lazy">
+          <span class="course-pill">Постава • Глибокий кор • Сідниці</span>
+        </div>
         <div class="course-body">
           <h3>PILATES <span class="red">ONLINE</span></h3>
-          <p class="meta">8 тренувань × 50 хв</p>
-          <ul>
-            <li>Активація м’язів центру</li>
-            <li>Мобільність грудного відділу</li>
-            <li>ТБС та сідниці</li>
-            <li>Full Body з гантелею, мініболом, фітболом</li>
-            <li>Strong Core &amp; Glutes</li>
+          <p class="course-meta">8 тренувань × 50 хв • Запис у HD</p>
+          <div class="course-specs">
+            <span class="spec-chip">Рівень: будь-який</span>
+            <span class="spec-chip">Інвентар: килимок, гантеля / фітбол</span>
+          </div>
+          <ul class="course-list">
+            <li>Активація глибоких м’язів центру та тазового дна</li>
+            <li>Мобільність грудного відділу та зняття напруги зі спини</li>
+            <li>Прицільна робота з ТБС та сідницями</li>
+            <li>Full Body тренування з гантелею, мініболом і фітболом</li>
+            <li>Програма Strong Core &amp; Glutes для підтягнутого силуету</li>
           </ul>
-          <p class="price" data-price="pilates">Ціна — у боті</p>
-          <a class="btn" data-start="pilates" href="#">Отримати доступ</a>
+          <div class="course-footer">
+            <div class="course-price-row">
+              <span class="course-price" data-price="pilates">Уточнити вартість</span>
+              <span class="course-access-note">Доступ у закритому ТГ-каналі</span>
+            </div>
+            <div class="course-buttons">
+              <button type="button" class="btn btn-full" data-buy="pilates">Придбати курс</button>
+              <a class="btn btn-ghost btn-full" href="https://t.me/coach_liz_pilates_prv" target="_blank" rel="noopener">
+                Дивитись прев’ю курсу в Telegram
+              </a>
+            </div>
+          </div>
         </div>
       </article>
-      <article class="course">
-        <img src="img/course-pump.jpg" alt="Body Pump online" loading="lazy">
+
+      <!-- COURSE 2: BODY PUMP ONLINE -->
+      <article class="course-card">
+        <div class="course-media">
+          <img src="img/course-pump.jpg" alt="Body Pump Online — силовий курс Лізи Іванченко" loading="lazy">
+          <span class="course-pill">Рельєф • Тонус • Жироспалювання</span>
+        </div>
         <div class="course-body">
           <h3>BODY PUMP <span class="red">ONLINE</span></h3>
-          <p class="meta">6 тренувань × 50 хв</p>
-          <ul>
-            <li>Full Body Workout — 2 тренування</li>
-            <li>Upper Body — 2 тренування</li>
-            <li>ABT: прес, сідниці, ноги — 2 тренування</li>
+          <p class="course-meta">6 тренувань × 50 хв • Драйв під музику</p>
+          <div class="course-specs">
+            <span class="spec-chip">Рівень: базовий та середній</span>
+            <span class="spec-chip">Інвентар: гантелі або пляшки з водою</span>
+          </div>
+          <ul class="course-list">
+            <li>Full Body Workout (2 тренування) — комплексне пропрацювання всього тіла</li>
+            <li>Upper Body (2 тренування) — красиві руки, плечі та підтягнута спина</li>
+            <li>ABT: прес, сідниці, ноги (2 тренування) — акцент на нижню частину тіла</li>
+            <li>Висока витрата калорій без виснажливого бігу</li>
+            <li>Чіткий контроль техніки та темпу на кожному підході</li>
           </ul>
-          <p class="price" data-price="bodypump">Ціна — у боті</p>
-          <a class="btn" data-start="bodypump" href="#">Отримати доступ</a>
+          <div class="course-footer">
+            <div class="course-price-row">
+              <span class="course-price" data-price="bodypump">Уточнити вартість</span>
+              <span class="course-access-note">Доступ у закритому ТГ-каналі</span>
+            </div>
+            <div class="course-buttons">
+              <button type="button" class="btn btn-full" data-buy="bodypump">Придбати курс</button>
+              <a class="btn btn-ghost btn-full" href="https://t.me/coach_liz_body_pump_prv" target="_blank" rel="noopener">
+                Дивитись прев’ю курсу в Telegram
+              </a>
+            </div>
+          </div>
         </div>
       </article>
     </div>
   </section>
 
-  <!-- CORE CHALLENGE -->
-  <section class="banner" style="background-image:url('img/core.jpg')">
-    <div class="banner-inner">
-      <p class="eyebrow">Скоро</p>
+  <!-- ========================================================================
+       5. UPCOMING COURSE BANNER: DEEP CORE CHALLENGE
+       ======================================================================== -->
+  <section id="core" class="core-banner">
+    <div class="core-inner">
+      <p class="eyebrow">Скоро старт • Лист очікування</p>
       <h2 class="title"><span class="ul">DEEP</span> <span class="red">CORE</span> CHALLENGE</h2>
-      <p>Курс на глибокі м’язи кору: 2 рівні — для початківців і для тих, хто вже тренується. Плаский живіт, здорова спина, контроль тіла.</p>
-      <a class="btn" data-start="core" href="#">У лист очікування</a>
-    </div>
-  </section>
-
-  <!-- PERSONAL -->
-  <section id="personal" class="section">
-    <h2 class="title"><span class="ul">ПЕРСОНАЛЬНО</span> <span class="red">З ЛІЗОЮ</span></h2>
-    <div class="grid3">
-      <article class="feature">
-        <h3>Онлайн 1:1</h3>
-        <p>Тренування по відеозв’язку. Бачу техніку й одразу виправляю. Програма під твою ціль і рівень.</p>
-      </article>
-      <article class="feature">
-        <h3>План з відео</h3>
-        <p>Персональна програма для самостійних тренувань у залі чи вдома — з відео кожної вправи.</p>
-      </article>
-      <article class="feature">
-        <h3>Відновлення після пологів</h3>
-        <p>Тазове дно, діастаз, плаский живіт — поступово й безпечно, після дозволу лікаря.</p>
-      </article>
-    </div>
-    <div class="center"><a class="btn" data-start="" href="#">Підібрати формат</a></div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="section dark about">
-    <img src="img/about.jpg" alt="Єлизавета Іванченко — персональний тренер і тренер групових програм" loading="lazy">
-    <div>
-      <h2 class="title"><span class="ul">ПРО</span> <span class="red">МЕНЕ</span></h2>
-      <p class="lead">Я Ліза — персональний тренер і тренер групових програм у Харкові.</p>
-      <p>Працюю з жінками, які хочуть сильне й підтягнуте тіло без жорстких дієт: круглі сідниці, плаский живіт, гарна постава та відновлення після пологів. Веду групи в Gym4Fit і Тетрі, треную онлайн і створюю курси, з якими можна займатися вдома.</p>
-      <div class="actions">
-        <a class="btn" href="https://instagram.com/coach_liz__" target="_blank" rel="noopener">Instagram @coach_liz__</a>
+      <p class="desc">
+        Спеціалізований курс на підготовку глибоких м’язів кору та пресу — поступово, від простого до складного. Плаский живіт, здорова поперекова зона та впевнений контроль тіла.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn" data-buy="core">Записатись у лист очікування</button>
+        <a class="btn btn-ghost" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener">Безкоштовні відео в каналі</a>
       </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. ABOUT TRAINER & PHILOSOPHY
+       ======================================================================== -->
+  <section id="about" class="section dark">
+    <div class="section-inner about-grid">
+      <img class="about-photo" src="img/about.jpg" alt="Єлизавета Іванченко — персональний тренер та тренер групових програм" loading="lazy">
+      <div>
+        <p class="eyebrow">Хто тебе тренує</p>
+        <h2 class="title"><span class="ul">ПРО</span> <span class="red">МЕНЕ</span></h2>
+        <p class="about-lead">
+          Привіт! Я Ліза Іванченко — персональний тренер та тренер групових програм.
+        </p>
+        <p class="about-text">
+          Мій підхід — це сильне, функціональне та підтягнуте тіло без жорстких дієт і насильства над собою. Я поєдную силові навантаження (Body Pump, TRX) з розумним рухом та пілатесом, щоб ти не просто «спалювала калорії», а отримувала здорову поставу, круглі сідниці, плаский живіт та легкість у спині.
+        </p>
+        <p class="about-text">
+          Щодня ділюся розборами техніки, короткими комплексами та закуліссям тренувань у своєму Instagram.
+        </p>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <strong>50 хв</strong>
+            <span>повноцінний формат кожного уроку</span>
+          </div>
+          <div class="stat-item">
+            <strong>24/7</strong>
+            <span>доступ до записів у Telegram</span>
+          </div>
+          <div class="stat-item">
+            <strong>100%</strong>
+            <span>фокус на безпечну техніку</span>
+          </div>
+        </div>
+
+        <div class="hero-actions about-actions">
+          <a class="btn" href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">Перейти в Instagram @coach_liz__</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. SOCIAL PROOF / REVIEWS
+       ======================================================================== -->
+  <section class="section" aria-label="Відгуки учасниць">
+    <p class="eyebrow">Результати дівчат</p>
+    <h2 class="title"><span class="ul">ВІДГУКИ</span> <span class="red">УЧАСНИЦЬ</span></h2>
+    <p class="sub">Свайпай вбік, щоб прочитати враження після онлайн-тренувань.</p>
+
+    <div class="reviews-track">
+      <article class="review-card">
+        <div>
+          <span class="review-tag">Pilates Online</span>
+          <p class="review-text">«Після перших трьох тренувань перестала нити поперекова зона після сидячої роботи. Дуже подобається, що Ліза пояснює, де саме має відчуватися рух, а не просто рахує повторення.»</p>
+        </div>
+        <div class="review-author">
+          <span>Анна, 29 років</span>
+          <span aria-label="5 з 5 зірок">★★★★★</span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div>
+          <span class="review-tag">Body Pump Online</span>
+          <p class="review-text">«Займаюсь вдома з гантелями по 3 кг — мокра вже на 15-й хвилині! Музика і темп тримають так, що 50 хвилин пролітають непомітно. Тіло стало значно пружнішим за місяць.»</p>
+        </div>
+        <div class="review-author">
+          <span>Марина, 33 роки</span>
+          <span aria-label="5 з 5 зірок">★★★★★</span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div>
+          <span class="review-tag">Telegram-канал «Плаский живіт»</span>
+          <p class="review-text">«Починала з безкоштовних відео в Телеграмі, щоб спробувати формат. Вперше зрозуміла, як правильно вмикати глибокі м’язи живота без надування пресу. Одразу взяла повний курс пілатесу!»</p>
+        </div>
+        <div class="review-author">
+          <span>Олена, 27 років</span>
+          <span aria-label="5 з 5 зірок">★★★★★</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. PERSONAL COACHING
+       ======================================================================== -->
+  <section id="personal" class="section section-tight-top">
+    <p class="eyebrow">Індивідуальний супровід</p>
+    <h2 class="title"><span class="ul">ПЕРСОНАЛЬНО</span> <span class="red">З ЛІЗОЮ</span></h2>
+    <p class="sub">Якщо потрібен індивідуальний розбір техніки, робота з особливостями спини чи відновлення після пологів.</p>
+
+    <div class="grid3">
+      <article class="feature-card">
+        <h3>Онлайн 1:1</h3>
+        <p>Персональні тренування по відеозв’язку. Бачу твою техніку в реальному часі та одразу коригую кожен рух під твою ціль.</p>
+      </article>
+      <article class="feature-card">
+        <h3>План з відео</h3>
+        <p>Індивідуальна програма для занять вдома або в тренажерному залі з детальними відеоприкладами кожної вправи.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Відновлення після пологів</h3>
+        <p>М’яка та безпечна робота з тазовим дном, діастазом і глибоким кором після дозволу лікаря.</p>
+      </article>
+    </div>
+
+    <div class="section-cta">
+      <button type="button" class="btn" data-buy="personal">Підібрати персональний формат</button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       9. OFFLINE GROUP TRAINING IN KHARKIV
+       ======================================================================== -->
+  <section id="offline" class="section dark">
+    <div class="section-inner">
+      <p class="eyebrow">Офлайн-практика у Харкові</p>
+      <h2 class="title"><span class="ul">ГРУПОВІ</span> <span class="red">ТРЕНУВАННЯ</span></h2>
+      <p class="sub">Живеш у Харкові? Приходь на офлайн-заняття у фітнес-клуби — підберу навантаження під твій рівень.</p>
+
+      <div class="dir-grid">
+        <article class="dir-card">
+          <img src="img/dir-step.jpg" alt="Functional Step" loading="lazy">
+          <h3>FUNCTIONAL <span class="red">STEP</span></h3>
+          <p>Витривалість, координація та драйв на степ-платформі.</p>
+        </article>
+        <article class="dir-card">
+          <img src="img/dir-pilates.jpg" alt="Pilates" loading="lazy">
+          <h3>PILATES</h3>
+          <p>Активація м’язів центру, постава та контроль руху.</p>
+        </article>
+        <article class="dir-card">
+          <img src="img/dir-group.jpg" alt="TRX та Інтенсив" loading="lazy">
+          <h3>TRX <span class="red">&amp; ІНТЕНСИВ</span></h3>
+          <p>Сила, тонус і енергія групи. Підходить і новачкам.</p>
+        </article>
+        <article class="dir-card">
+          <img src="img/dir-pump.jpg" alt="Body Pump" loading="lazy">
+          <h3>BODY <span class="red">PUMP</span></h3>
+          <p>Силове тренування зі штангою під музику для рельєфу.</p>
+        </article>
+      </div>
+
+      <div class="clubs-grid">
+        <div class="club-box">
+          <h3>Gym4Fit <span class="red">Салтівка</span></h3>
+          <table class="schedule">
+            <tr><th>Вт / Чт</th><td>17:00</td><td>TRX</td></tr>
+            <tr><th></th><td>18:00</td><td>Pilates</td></tr>
+            <tr><th></th><td>19:00</td><td>Body Pump</td></tr>
+            <tr><th>Сб</th><td>10:00</td><td>TRX</td></tr>
+            <tr><th></th><td>17:30</td><td>Functional Training</td></tr>
+          </table>
+          <button type="button" class="btn btn-sm" data-buy="offline_gym4fit">Записатись у Gym4Fit</button>
+        </div>
+
+        <div class="club-box">
+          <h3>Клуб <span class="red">Тетра</span></h3>
+          <ul class="tags">
+            <li>Body Pump</li>
+            <li>Morning Workout</li>
+            <li>TRX</li>
+            <li>Cycle</li>
+            <li>Functional Step</li>
+          </ul>
+          <p class="club-note">
+            Актуальний розклад та запис на тренування в Тетрі — через особисті повідомлення в Telegram або Instagram.
+          </p>
+          <button type="button" class="btn btn-ghost btn-sm" data-buy="offline_tetra">Дізнатись розклад у Тетрі</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       10. FAQ ACCORDION (OBJECTION HANDLING + SEO SCHEMA MATCH)
+       ======================================================================== -->
+  <section id="faq" class="section">
+    <p class="eyebrow">Відповіді на запитання</p>
+    <h2 class="title"><span class="ul">ЧАСТІ</span> <span class="red">ПИТАННЯ</span></h2>
+    <p class="sub">Все, що варто знати перед стартом онлайн-тренувань.</p>
+
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Чи підійдуть онлайн-курси, якщо я новачок або давно не тренувалась?</summary>
+        <div class="faq-answer">
+          Так, абсолютно. У кожному уроці я детально проговорюю техніку безпеки та показую варіанти спрощення вправ. Ти можеш ставити відео на паузу, відпочивати у своєму ритмі та поступово збільшувати навантаження.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Який інвентар потрібен для занять вдома?</summary>
+        <div class="faq-answer">
+          Для старту достатньо звичайного фітнес-килимка. У частині уроків <strong>Pilates</strong> використовуються легкі гантелі, мінібол або фітбол (можна замінити подушкою чи м’ячем). Для <strong>Body Pump</strong> знадобляться гантелі або звичайні пляшки з водою по 1.5–2 л.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Як зараз відбувається оплата та доступ до курсу?</summary>
+        <div class="faq-answer">
+          Зараз ми на фінальному етапі підключення миттєвої оплати карткою (Apple Pay / Google Pay). Поки еквайринг налаштовується, ти натискаєш кнопку «Придбати курс», переходиш у Telegram або Instagram Direct — я надсилаю реквізити та додаю тебе в закритий канал курсу за 5 хвилин після оплати.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Де знаходяться уроки і скільки часу діє доступ?</summary>
+        <div class="faq-answer">
+          Усі тренування завантажені у високій якості в закритий Telegram-канал зі зручною навігацією. Доступ залишається з тобою назавжди — ти можеш проходити курс повторно у будь-який зручний час.
+        </div>
+      </details>
     </div>
   </section>
 
 </main>
 
+<!-- ========================================================================
+     11. FOOTER
+     ======================================================================== -->
 <footer class="footer">
   <a class="logo" href="#top">ЛІЗА <span>ІВАНЧЕНКО</span></a>
-  <p>
-    <a href="https://instagram.com/coach_liz__" target="_blank" rel="noopener">Instagram</a> •
-    <a data-start="" href="#">Telegram-бот</a> •
+  <div class="footer-links">
+    <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">Instagram @coach_liz__</a>
+    <a href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener">Безкоштовний канал</a>
+    <a href="https://t.me/coach_liz_pilates_prv" target="_blank" rel="noopener">Прев’ю Pilates</a>
+    <a href="https://t.me/coach_liz_body_pump_prv" target="_blank" rel="noopener">Прев’ю Body Pump</a>
     <a href="offer.html">Публічна оферта</a>
-  </p>
-  <p class="muted">© 2026 Ліза Іванченко. Харків, Україна.</p>
+  </div>
+  <p class="footer-copy">© 2026 Ліза Іванченко. Усі права захищені.</p>
 </footer>
 
+<!-- ========================================================================
+     12. STICKY MOBILE BOTTOM BAR
+     ======================================================================== -->
+<div class="sticky-mobile-bar" id="stickyBar">
+  <a class="btn" href="#courses">Обрати курс</a>
+  <a class="btn btn-tg" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener">Безкоштовний канал</a>
+</div>
+
+<!-- ========================================================================
+     13. INTERACTIVE CHECKOUT & SANDBOX MODAL (BOTTOM SHEET)
+     ======================================================================== -->
+<div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-sheet">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Закрити вікно">×</button>
+    <p class="eyebrow modal-eyebrow" id="modalEyebrow">Оформлення доступу</p>
+    <h3 class="modal-title" id="modalTitle">ОТРИМАТИ <span class="red">ДОСТУП</span></h3>
+
+    <div class="modal-product-box">
+      <div>
+        <strong id="modalProductName">Pilates Online</strong>
+        <span id="modalProductSub">Доступ у закритому Telegram-каналі</span>
+      </div>
+      <div class="modal-price-tag" id="modalProductPrice">Оформлення в ЛС</div>
+    </div>
+
+    <!-- Quick Pay Sandbox Section -->
+    <div id="quickPayBlock">
+      <div class="quick-pay-group">
+        <button type="button" class="pay-btn-sandbox" data-sandbox-pay="Apple Pay">
+           Pay <span class="pay-btn-tag">(тест)</span>
+        </button>
+        <button type="button" class="pay-btn-sandbox" data-sandbox-pay="Google Pay">
+          G Pay <span class="pay-btn-tag">(тест)</span>
+        </button>
+      </div>
+
+      <div class="sandbox-notice" id="sandboxNotice">
+        <strong>Швидка оплата карткою (Apple Pay / Google Pay) зараз підключається.</strong><br>
+        Щоб отримати доступ вже сьогодні за 5 хвилин — напиши мені в Telegram або Instagram Direct, я надішлю реквізити та відкрию канал.
+      </div>
+    </div>
+
+    <!-- Direct DM Conversion Buttons -->
+    <div class="dm-actions">
+      <a class="btn btn-tg btn-full" id="modalTgLink" href="#" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        <span id="modalTgLabel">Написати в Telegram</span>
+      </a>
+
+      <a class="btn btn-dark btn-full" id="modalIgLink" href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Написати в Instagram Direct
+      </a>
+    </div>
+
+    <div class="copy-helper">
+      <span id="copyPreviewText">«Привіт! Хочу доступ до курсу Pilates Online»</span>
+      <button type="button" class="copy-btn" id="copyMsgBtn">Скопіювати текст</button>
+    </div>
+  </div>
+</div>
+
 <script src="config.js"></script>
-<script>
-  // Every [data-start] link opens the bot with the matching deep-link payload.
-  document.querySelectorAll('[data-start]').forEach(function (a) {
-    var p = a.getAttribute('data-start');
-    a.href = 'https://t.me/' + SITE.bot + (p ? '?start=' + p : '');
-    a.target = '_blank';
-    a.rel = 'noopener';
-  });
-  document.querySelectorAll('[data-price]').forEach(function (el) {
-    var v = SITE.prices[el.getAttribute('data-price')];
-    if (v) el.textContent = v;
-  });
-</script>
+<script src="app.js"></script>
 </body>
 </html>

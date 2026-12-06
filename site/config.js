@@ -1,9 +1,66 @@
-// Edit here: bot username (without @) and prices shown on the site.
-// Leave a price empty to show "Ціна — у боті".
+// Централізована конфігурація сайту.
+// Редагується перед деплоєм або при підключенні онлайн-еквайрингу.
 var SITE = {
+  // Telegram-бот для оплат і запису (використовується, якщо telegramManager порожній).
   bot: "liza_fit_bot",
+
+  // Особистий Telegram username тренера/менеджера для прийому оплат у ЛС (без @).
+  // Якщо заповнити (наприклад "liza_ivanchenko"), кнопка відкриє особистий чат із готовим текстом.
+  // Якщо залишити порожнім — кнопка відкриє Telegram-бот (SITE.bot) із відповідним deep-link.
+  telegramManager: "liza_Tolubenko",
+
+  instagramDirectUrl: "https://ig.me/m/coach_liz__",
+
+  // Ціни курсів (якщо порожньо — показується "Уточнити вартість" / "Оформлення в ЛС")
   prices: {
-    pilates: "",
-    bodypump: ""
+    pilates: "",   // Наприклад: "990 грн"
+    bodypump: "",  // Наприклад: "890 грн"
+    core: "Передзапис"
+  },
+
+  // Каталог продуктів для модального вікна та автозаповнення повідомлень
+  products: {
+    pilates: {
+      title: "PILATES ONLINE",
+      subtitle: "8 тренувань × 50 хв • Доступ у Telegram",
+      botStart: "pilates",
+      showQuickPay: true,
+      message: "Привіт, Лізо! Хочу придбати курс Pilates Online. Підкажи, будь ласка, реквізити для оплати."
+    },
+    bodypump: {
+      title: "BODY PUMP ONLINE",
+      subtitle: "6 тренувань × 50 хв • Доступ у Telegram",
+      botStart: "bodypump",
+      showQuickPay: true,
+      message: "Привіт, Лізо! Хочу придбати курс Body Pump Online. Підкажи, будь ласка, реквізити для оплати."
+    },
+    core: {
+      title: "DEEP CORE CHALLENGE",
+      subtitle: "Лист очікування • Спеціальна ціна на старті",
+      botStart: "core",
+      showQuickPay: false,
+      message: "Привіт! Додай мене, будь ласка, у лист очікування на курс Deep Core Challenge."
+    },
+    personal: {
+      title: "ПЕРСОНАЛЬНІ ТРЕНУВАННЯ",
+      subtitle: "Онлайн 1:1 / План з відео / Після пологів",
+      botStart: "",
+      showQuickPay: false,
+      message: "Привіт, Лізо! Цікавить персональний формат тренувань онлайн. Підкажи вільні віконця та умови."
+    },
+    offline_gym4fit: {
+      title: "ГРУПИ: GYM4FIT САЛТІВКА",
+      subtitle: "TRX • Pilates • Body Pump • Functional",
+      botStart: "",
+      showQuickPay: false,
+      message: "Привіт! Хочу записатись на групове тренування в Gym4Fit (Салтівка)."
+    },
+    offline_tetra: {
+      title: "ГРУПИ: КЛУБ ТЕТРА",
+      subtitle: "Запит актуального розкладу у Харкові",
+      botStart: "",
+      showQuickPay: false,
+      message: "Привіт! Підкажи, будь ласка, актуальний розклад твоїх тренувань у клубі Тетра."
+    }
   }
 };

@@ -1,3 +1,4 @@
 # Real bot config and customer data stay local
 config/catalog.json
 data/
+.DS_Store
