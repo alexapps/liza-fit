@@ -15,6 +15,13 @@ var SITE = {
 
   instagramDirectUrl: "https://ig.me/m/coach_liz__",
 
+  // Веб-аналітика (підключається автоматично, щойно вказано ID; порожні значення нічого не завантажують)
+  analytics: {
+    gtmId: "",       // Наприклад: "GTM-XXXXXXX"
+    ga4Id: "G-Y322H4LB9M",
+    metaPixelId: "1663168182155294"
+  },
+
   // Ціни курсів (рядок або об'єкт { old, current, note }; якщо порожньо — "Уточнити вартість" / "Оформлення в ЛС")
   prices: {
     pilates: {
@@ -35,6 +42,7 @@ var SITE = {
     pilates: {
       title: "PILATES ONLINE",
       subtitle: "8 тренувань × 50 хв • Доступ у Telegram",
+      value: 990,
       botStart: "pilates",
       showQuickPay: true,
       message: "Привіт, Лізо! Хочу придбати курс Pilates Online. Підкажи, будь ласка, реквізити для оплати."
@@ -42,6 +50,7 @@ var SITE = {
     bodypump: {
       title: "BODY PUMP ONLINE",
       subtitle: "6 тренувань × 50 хв • Доступ у Telegram",
+      value: 790,
       botStart: "bodypump",
       showQuickPay: true,
       message: "Привіт, Лізо! Хочу придбати курс Body Pump Online. Підкажи, будь ласка, реквізити для оплати."

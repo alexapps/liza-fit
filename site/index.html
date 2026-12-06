@@ -3,18 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ліза Іванченко — Онлайн-курси Pilates, Body Pump та тренування для плаского живота</title>
-  <meta name="description" content="Онлайн-тренування вдома з фітнес-тренером Лізою Іванченко (@coach_liz__). Повноцінні курси Pilates та Body Pump у записі, безкоштовний Telegram-канал із тренуваннями для плаского живота, персональний супровід.">
+  <title>Онлайн-курси Pilates і Body Pump вдома — Ліза Іванченко</title>
+  <meta name="description" content="Онлайн-курси Pilates (990 грн) та Body Pump (790 грн) вдома з Лізою Іванченко + безкоштовний Telegram-канал «Плаский живіт». Групи у Харкові та 1:1.">
 
   <link rel="canonical" href="https://coachliz.fitness/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="theme-color" content="#17110f">
+  <link rel="preload" as="image" href="img/hero-poster.jpg">
 
   <!-- Open Graph для Instagram Stories, Telegram та месенджерів -->
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="Ліза Іванченко — Coach Liz">
   <meta property="og:url" content="https://coachliz.fitness/">
   <meta property="og:title" content="Ліза Іванченко — Сильне тіло. Впевнена ти.">
-  <meta property="og:description" content="Онлайн-курси Pilates та Body Pump вдома + безкоштовний Telegram-канал із тренуваннями для плаского живота. Займайся у зручний час.">
-  <meta property="og:image" content="https://coachliz.fitness/img/hero-poster.jpg">
+  <meta property="og:description" content="Онлайн-курси Pilates (990 грн) та Body Pump (790 грн) вдома + безкоштовний Telegram-канал «Плаский живіт». Займайся у зручний час.">
+  <meta property="og:image" content="https://coachliz.fitness/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ліза Іванченко — онлайн-курси Pilates та Body Pump вдома">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ліза Іванченко — Сильне тіло. Впевнена ти.">
+  <meta name="twitter:description" content="Онлайн-курси Pilates (990 грн) та Body Pump (790 грн) вдома + безкоштовний Telegram-канал «Плаский живіт».">
+  <meta name="twitter:image" content="https://coachliz.fitness/img/og-cover.jpg">
 
   <!-- Шрифти: Open Sans Condensed ExtraBold Italic + базовий Open Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,14 +39,50 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "name": "Ліза Іванченко — Coach Liz",
+        "url": "https://coachliz.fitness/",
+        "inLanguage": "uk"
+      },
+      {
         "@type": "Person",
         "name": "Єлизавета Іванченко",
         "alternateName": "Ліза Іванченко",
         "url": "https://coachliz.fitness/",
-        "jobTitle": "Персональний тренер, тренер групових програм та онлайн-курсів",
-        "sameAs": [
-          "https://www.instagram.com/coach_liz__"
+        "image": "https://coachliz.fitness/img/about.jpg",
+        "jobTitle": "Дипломований персональний тренер, тренер групових програм та онлайн-курсів",
+        "knowsAbout": [
+          "Pilates",
+          "Body Pump",
+          "TRX",
+          "Functional Step",
+          "Відновлення після пологів"
         ],
+        "sameAs": [
+          "https://www.instagram.com/coach_liz__",
+          "https://t.me/Yelyzaveta_Ivanchenko"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Харків",
+          "addressCountry": "UA"
+        }
+      },
+      {
+        "@type": "ExerciseGym",
+        "name": "Групові тренування Лізи Іванченко — Gym4Fit Салтівка",
+        "url": "https://coachliz.fitness/#offline",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Харків",
+          "streetAddress": "Салтівка",
+          "addressCountry": "UA"
+        }
+      },
+      {
+        "@type": "ExerciseGym",
+        "name": "Групові тренування Лізи Іванченко — Клуб Тетра",
+        "url": "https://coachliz.fitness/#offline",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Харків",
@@ -52,11 +99,15 @@
             "item": {
               "@type": "Course",
               "name": "Pilates Online",
+              "url": "https://coachliz.fitness/#courses",
+              "inLanguage": "uk",
               "description": "8 повноцінних тренувань по 50 хвилин у записі: активація м’язів центру, мобільність грудного відділу, ТБС та сідниці, Strong Core & Glutes.",
               "offers": {
                 "@type": "Offer",
                 "price": "990",
-                "priceCurrency": "UAH"
+                "priceCurrency": "UAH",
+                "availability": "https://schema.org/InStock",
+                "url": "https://coachliz.fitness/#courses"
               },
               "provider": {
                 "@type": "Person",
@@ -70,11 +121,15 @@
             "item": {
               "@type": "Course",
               "name": "Body Pump Online",
+              "url": "https://coachliz.fitness/#courses",
+              "inLanguage": "uk",
               "description": "6 силових тренувань по 50 хвилин у записі під музику: Full Body, Upper Body та ABT (прес, сідниці, ноги).",
               "offers": {
                 "@type": "Offer",
                 "price": "790",
-                "priceCurrency": "UAH"
+                "priceCurrency": "UAH",
+                "availability": "https://schema.org/InStock",
+                "url": "https://coachliz.fitness/#courses"
               },
               "provider": {
                 "@type": "Person",
@@ -162,7 +217,7 @@
       </ul>
       <div class="hero-actions">
         <a class="btn" href="#courses">Обрати онлайн-курс</a>
-        <a class="btn btn-ghost" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener">
+        <a class="btn btn-ghost" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener" data-track="free_tg" data-track-label="hero">
           <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
           Безкоштовний канал: Плаский живіт
         </a>
@@ -171,12 +226,12 @@
 
     <div class="hero-media">
       <div class="hero-media-frame">
-        <video src="img/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline></video>
+        <video src="img/hero.mp4" poster="img/hero-poster.jpg" width="720" height="1280" autoplay muted loop playsinline preload="metadata"></video>
         <div class="hero-badge">
           <span class="pulse-dot"></span>
           <div>
             <strong>@coach_liz__</strong>
-            <span>Сертифікований тренер • Онлайн та Харків</span>
+            <span>Дипломований тренер • Онлайн та Харків</span>
           </div>
         </div>
       </div>
@@ -196,7 +251,7 @@
         </p>
       </div>
       <div class="lead-magnet-cta">
-        <a class="btn btn-tg btn-full" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener">
+        <a class="btn btn-tg btn-full" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener" data-track="free_tg" data-track-label="banner">
           <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
           Перейти в канал
         </a>
@@ -219,7 +274,7 @@
       <!-- COURSE 1: PILATES ONLINE -->
       <article class="course-card">
         <div class="course-media">
-          <img src="img/dir-pilates.jpg" alt="Pilates Online — курс тренувань Лізи Іванченко" loading="lazy">
+          <img src="img/dir-pilates.jpg" alt="Pilates Online — курс тренувань Лізи Іванченко" width="800" height="1000" loading="lazy" decoding="async">
           <span class="course-pill">Постава • Глибокий кор • Сідниці</span>
         </div>
         <div class="course-body">
@@ -243,7 +298,7 @@
             </div>
             <div class="course-buttons">
               <button type="button" class="btn btn-full" data-buy="pilates">Придбати курс</button>
-              <a class="btn btn-ghost btn-full" href="https://t.me/coach_liz_pilates_prv" target="_blank" rel="noopener">
+              <a class="btn btn-ghost btn-full" href="https://t.me/coach_liz_pilates_prv" target="_blank" rel="noopener" data-track="preview_tg" data-track-label="pilates">
                 Дивитись прев’ю курсу в Telegram
               </a>
             </div>
@@ -254,7 +309,7 @@
       <!-- COURSE 2: BODY PUMP ONLINE -->
       <article class="course-card">
         <div class="course-media">
-          <img src="img/course-pump.jpg" alt="Body Pump Online — силовий курс Лізи Іванченко" loading="lazy">
+          <img src="img/course-pump.jpg" alt="Body Pump Online — силовий курс Лізи Іванченко" width="1280" height="704" loading="lazy" decoding="async">
           <span class="course-pill">Рельєф • Тонус • Жироспалювання</span>
         </div>
         <div class="course-body">
@@ -278,7 +333,7 @@
             </div>
             <div class="course-buttons">
               <button type="button" class="btn btn-full" data-buy="bodypump">Придбати курс</button>
-              <a class="btn btn-ghost btn-full" href="https://t.me/coach_liz_body_pump_prv" target="_blank" rel="noopener">
+              <a class="btn btn-ghost btn-full" href="https://t.me/coach_liz_body_pump_prv" target="_blank" rel="noopener" data-track="preview_tg" data-track-label="bodypump">
                 Дивитись прев’ю курсу в Telegram
               </a>
             </div>
@@ -300,7 +355,7 @@
       </p>
       <div class="hero-actions">
         <button type="button" class="btn" data-buy="core">Записатись у лист очікування</button>
-        <a class="btn btn-ghost" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener">Безкоштовні відео в каналі</a>
+        <a class="btn btn-ghost" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener" data-track="free_tg" data-track-label="core_banner">Безкоштовні відео в каналі</a>
       </div>
     </div>
   </section>
@@ -310,7 +365,7 @@
        ======================================================================== -->
   <section id="about" class="section dark">
     <div class="section-inner about-grid">
-      <img class="about-photo" src="img/about.jpg" alt="Єлизавета Іванченко — персональний тренер та тренер групових програм" loading="lazy">
+      <img class="about-photo" src="img/about.jpg" alt="Єлизавета Іванченко — персональний тренер та тренер групових програм" width="941" height="1672" loading="lazy" decoding="async">
       <div>
         <p class="eyebrow">Хто тебе тренує</p>
         <h2 class="title"><span class="ul">ПРО</span> <span class="red">МЕНЕ</span></h2>
@@ -429,22 +484,22 @@
 
       <div class="dir-grid">
         <article class="dir-card">
-          <img src="img/dir-step.jpg" alt="Functional Step" loading="lazy">
+          <img src="img/dir-step.jpg" alt="Functional Step — групові тренування у Харкові" width="800" height="1000" loading="lazy" decoding="async">
           <h3>FUNCTIONAL <span class="red">STEP</span></h3>
           <p>Витривалість, координація та драйв на степ-платформі.</p>
         </article>
         <article class="dir-card">
-          <img src="img/dir-pilates.jpg" alt="Pilates" loading="lazy">
+          <img src="img/dir-pilates.jpg" alt="Pilates — групові тренування у Харкові" width="800" height="1000" loading="lazy" decoding="async">
           <h3>PILATES</h3>
           <p>Активація м’язів центру, постава та контроль руху.</p>
         </article>
         <article class="dir-card">
-          <img src="img/dir-group.jpg" alt="TRX та Інтенсив" loading="lazy">
+          <img src="img/dir-group.jpg" alt="TRX та Інтенсив — групові тренування у Харкові" width="800" height="1000" loading="lazy" decoding="async">
           <h3>TRX <span class="red">&amp; ІНТЕНСИВ</span></h3>
           <p>Сила, тонус і енергія групи. Підходить і новачкам.</p>
         </article>
         <article class="dir-card">
-          <img src="img/dir-pump.jpg" alt="Body Pump" loading="lazy">
+          <img src="img/dir-pump.jpg" alt="Body Pump — силові тренування зі штангою у Харкові" width="800" height="1002" loading="lazy" decoding="async">
           <h3>BODY <span class="red">PUMP</span></h3>
           <p>Силове тренування зі штангою під музику для рельєфу.</p>
         </article>
@@ -542,7 +597,7 @@
      ======================================================================== -->
 <div class="sticky-mobile-bar" id="stickyBar">
   <a class="btn" href="#courses">Обрати курс</a>
-  <a class="btn btn-tg" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener">Безкоштовний канал</a>
+  <a class="btn btn-tg" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener" data-track="free_tg" data-track-label="sticky_bar">Безкоштовний канал</a>
 </div>
 
 <!-- ========================================================================
@@ -601,5 +656,6 @@
 
 <script src="config.js"></script>
 <script src="app.js"></script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1663168182155294&ev=PageView&noscript=1" alt=""></noscript>
 </body>
 </html>

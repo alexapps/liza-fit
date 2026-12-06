@@ -785,8 +785,7 @@ h1, h2, h3, .logo, .display-font {
 .about-photo {
   width: 100%;
   max-width: 380px;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+  height: auto;
   border-radius: var(--radius-lg);
   background: #2b201d;
 }

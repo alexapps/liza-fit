@@ -1,6 +1,83 @@
 (function initApp() {
   if (typeof SITE === "undefined") return;
 
+  // 0. Веб-аналітика (GTM / GA4 / Meta Pixel — завантажується лише якщо задано ID у config.js)
+  window.dataLayer = window.dataLayer || [];
+
+  (function initAnalytics() {
+    var cfg = SITE.analytics || {};
+
+    if (cfg.gtmId) {
+      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      var gtmScript = document.createElement("script");
+      gtmScript.async = true;
+      gtmScript.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(cfg.gtmId);
+      document.head.appendChild(gtmScript);
+    }
+
+    if (cfg.ga4Id) {
+      var gaScript = document.createElement("script");
+      gaScript.async = true;
+      gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(cfg.ga4Id);
+      document.head.appendChild(gaScript);
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", cfg.ga4Id);
+    }
+
+    if (cfg.metaPixelId) {
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = true;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = true;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+      window.fbq("init", cfg.metaPixelId);
+      window.fbq("track", "PageView");
+    }
+  })();
+
+  function trackEvent(eventName, params) {
+    var payload = params || {};
+    var dlEntry = { event: eventName };
+    Object.keys(payload).forEach(function (k) {
+      dlEntry[k] = payload[k];
+    });
+    window.dataLayer.push(dlEntry);
+
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, payload);
+    }
+    if (typeof window.fbq === "function") {
+      if (eventName === "begin_checkout") {
+        window.fbq("track", "InitiateCheckout", {
+          content_name: payload.item_name,
+          value: payload.value,
+          currency: payload.currency || "UAH"
+        });
+      } else if (eventName === "generate_lead") {
+        window.fbq("track", "Lead", {
+          content_name: payload.item_name,
+          content_category: payload.method,
+          value: payload.value,
+          currency: payload.currency || "UAH"
+        });
+      } else {
+        window.fbq("trackCustom", eventName, payload);
+      }
+    }
+  }
+
   function renderPrice(el, priceCfg, fallbackText, compact) {
     el.textContent = "";
     if (!priceCfg) {
@@ -65,6 +142,8 @@
 
   var defaultNoticeHTML = sandboxNotice ? sandboxNotice.innerHTML : "";
   var currentMessage = "";
+  var currentProductKey = "";
+  var currentProduct = null;
   var lastFocusedEl = null;
 
   function buildTelegramUrl(item, message) {
@@ -96,6 +175,15 @@
     modalProductSub.textContent = item.subtitle;
     renderPrice(modalProductPrice, priceCfg, priceFallback, true);
     currentMessage = item.message;
+    currentProductKey = productKey;
+    currentProduct = item;
+
+    trackEvent("begin_checkout", {
+      item_id: productKey,
+      item_name: item.title,
+      value: item.value || 0,
+      currency: "UAH"
+    });
 
     if (quickPayBlock) {
       quickPayBlock.classList.toggle("is-hidden", !(SITE.quickPayEnabled && item.showQuickPay));
@@ -183,8 +271,44 @@
     document.body.removeChild(tempInput);
   }
 
+  if (modalTgLink) {
+    modalTgLink.addEventListener("click", function () {
+      trackEvent("generate_lead", {
+        method: SITE.telegramManager ? "telegram_dm" : "telegram_bot",
+        item_id: currentProductKey,
+        item_name: currentProduct ? currentProduct.title : "",
+        value: currentProduct && currentProduct.value ? currentProduct.value : 0,
+        currency: "UAH"
+      });
+    });
+  }
+
+  if (modalIgLink) {
+    modalIgLink.addEventListener("click", function () {
+      trackEvent("generate_lead", {
+        method: "instagram_direct",
+        item_id: currentProductKey,
+        item_name: currentProduct ? currentProduct.title : "",
+        value: currentProduct && currentProduct.value ? currentProduct.value : 0,
+        currency: "UAH"
+      });
+    });
+  }
+
+  document.querySelectorAll("[data-track]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var kind = el.getAttribute("data-track");
+      var label = el.getAttribute("data-track-label") || el.textContent.trim();
+      trackEvent("click_" + kind, { label: label });
+    });
+  });
+
   if (copyMsgBtn) {
     copyMsgBtn.addEventListener("click", function () {
+      trackEvent("copy_order_message", {
+        item_id: currentProductKey,
+        item_name: currentProduct ? currentProduct.title : ""
+      });
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(currentMessage).then(
           function () {
