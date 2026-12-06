@@ -1,11 +1,49 @@
 (function initApp() {
   if (typeof SITE === "undefined") return;
 
+  function renderPrice(el, priceCfg, fallbackText, compact) {
+    el.textContent = "";
+    if (!priceCfg) {
+      el.textContent = fallbackText;
+      return;
+    }
+    if (typeof priceCfg === "string") {
+      el.textContent = priceCfg;
+      return;
+    }
+    if (priceCfg.old) {
+      var oldEl = document.createElement("s");
+      oldEl.className = "price-old";
+      oldEl.textContent = priceCfg.old;
+      el.appendChild(oldEl);
+
+      if (!compact) {
+        var arrowEl = document.createElement("span");
+        arrowEl.className = "price-arrow";
+        arrowEl.setAttribute("aria-hidden", "true");
+        arrowEl.textContent = "→";
+        el.appendChild(arrowEl);
+      }
+    }
+    if (priceCfg.current) {
+      var curEl = document.createElement("span");
+      curEl.className = "price-current";
+      curEl.textContent = priceCfg.current;
+      el.appendChild(curEl);
+    }
+    if (priceCfg.note) {
+      var noteEl = document.createElement("span");
+      noteEl.className = "price-note";
+      noteEl.textContent = priceCfg.note;
+      el.appendChild(noteEl);
+    }
+  }
+
   // 1. Підставляємо ціни з конфігу на картки курсів
   document.querySelectorAll("[data-price]").forEach(function (el) {
     var key = el.getAttribute("data-price");
     if (SITE.prices && SITE.prices[key]) {
-      el.textContent = SITE.prices[key];
+      renderPrice(el, SITE.prices[key], el.textContent, false);
     }
   });
 
@@ -40,7 +78,8 @@
   function openCheckoutModal(productKey) {
     if (!modal) return;
     var item = (SITE.products && SITE.products[productKey]) || SITE.products.pilates;
-    var priceValue = (SITE.prices && SITE.prices[productKey]) || (item.showQuickPay ? "Оформлення в ЛС" : "Запис у ЛС");
+    var priceCfg = SITE.prices && SITE.prices[productKey];
+    var priceFallback = item.showQuickPay ? "Оформлення в ЛС" : "Запис у ЛС";
 
     lastFocusedEl = document.activeElement;
 
@@ -55,11 +94,11 @@
 
     modalProductName.textContent = item.title;
     modalProductSub.textContent = item.subtitle;
-    modalProductPrice.textContent = priceValue;
+    renderPrice(modalProductPrice, priceCfg, priceFallback, true);
     currentMessage = item.message;
 
     if (quickPayBlock) {
-      quickPayBlock.classList.toggle("is-hidden", !item.showQuickPay);
+      quickPayBlock.classList.toggle("is-hidden", !(SITE.quickPayEnabled && item.showQuickPay));
     }
 
     modalTgLink.href = buildTelegramUrl(item, currentMessage);

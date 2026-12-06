@@ -663,16 +663,49 @@ h1, h2, h3, .logo, .display-font {
 
 .course-price-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
   margin-bottom: 14px;
 }
 
 .course-price {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
   font-size: 22px;
   font-weight: 800;
   color: var(--ink);
+  line-height: 1.2;
+}
+
+.price-old {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.price-arrow {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.price-current {
+  color: var(--red);
+  font-weight: 800;
+}
+
+.price-note {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: var(--cream-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
 }
 
 .course-access-note {
@@ -1248,7 +1281,23 @@ h1, h2, h3, .logo, .display-font {
   font-weight: 800;
   color: var(--red);
   font-size: 16px;
-  white-space: nowrap;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.modal-price-tag .price-old {
+  font-size: 13px;
+  margin-right: 4px;
+}
+
+.modal-price-tag .price-note {
+  display: block;
+  margin-top: 2px;
+  padding: 0;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
 }
 
 /* Sandbox Quick Pay UI */

@@ -53,6 +53,11 @@
               "@type": "Course",
               "name": "Pilates Online",
               "description": "8 повноцінних тренувань по 50 хвилин у записі: активація м’язів центру, мобільність грудного відділу, ТБС та сідниці, Strong Core & Glutes.",
+              "offers": {
+                "@type": "Offer",
+                "price": "990",
+                "priceCurrency": "UAH"
+              },
               "provider": {
                 "@type": "Person",
                 "name": "Ліза Іванченко"
@@ -66,6 +71,11 @@
               "@type": "Course",
               "name": "Body Pump Online",
               "description": "6 силових тренувань по 50 хвилин у записі під музику: Full Body, Upper Body та ABT (прес, сідниці, ноги).",
+              "offers": {
+                "@type": "Offer",
+                "price": "790",
+                "priceCurrency": "UAH"
+              },
               "provider": {
                 "@type": "Person",
                 "name": "Ліза Іванченко"
@@ -98,7 +108,7 @@
             "name": "Як відбувається оплата та відкриття доступу до курсу?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Зараз ми підключаємо миттєву онлайн-оплату карткою (Apple Pay / Google Pay). Поки вона на фінальному тестуванні, доступ відкривається за 5 хвилин після оплати за реквізитами в особистих повідомленнях Telegram або Instagram."
+              "text": "Натисни кнопку «Придбати курс» та напиши в Telegram або Instagram Direct — я надішлю реквізити та додам тебе в закритий канал курсу протягом кількох хвилин після оплати."
             }
           },
           {
@@ -228,7 +238,7 @@
           </ul>
           <div class="course-footer">
             <div class="course-price-row">
-              <span class="course-price" data-price="pilates">Уточнити вартість</span>
+              <span class="course-price" data-price="pilates"><s class="price-old">1290</s><span class="price-arrow" aria-hidden="true">→</span><span class="price-current">990 грн</span><span class="price-note">ціна на старті</span></span>
               <span class="course-access-note">Доступ у закритому ТГ-каналі</span>
             </div>
             <div class="course-buttons">
@@ -263,7 +273,7 @@
           </ul>
           <div class="course-footer">
             <div class="course-price-row">
-              <span class="course-price" data-price="bodypump">Уточнити вартість</span>
+              <span class="course-price" data-price="bodypump"><s class="price-old">1090</s><span class="price-arrow" aria-hidden="true">→</span><span class="price-current">790 грн</span><span class="price-note">ціна на старті</span></span>
               <span class="course-access-note">Доступ у закритому ТГ-каналі</span>
             </div>
             <div class="course-buttons">
@@ -495,9 +505,9 @@
       </details>
 
       <details class="faq-item">
-        <summary>Як зараз відбувається оплата та доступ до курсу?</summary>
+        <summary>Як відбувається оплата та відкриття доступу до курсу?</summary>
         <div class="faq-answer">
-          Зараз ми на фінальному етапі підключення миттєвої оплати карткою (Apple Pay / Google Pay). Поки еквайринг налаштовується, ти натискаєш кнопку «Придбати курс», переходиш у Telegram або Instagram Direct — я надсилаю реквізити та додаю тебе в закритий канал курсу за 5 хвилин після оплати.
+          Натискай кнопку «Придбати курс» та переходь у Telegram або Instagram Direct — я надішлю реквізити та додам тебе в закритий канал курсу протягом кількох хвилин після оплати.
         </div>
       </details>
 
@@ -553,7 +563,7 @@
     </div>
 
     <!-- Quick Pay Sandbox Section -->
-    <div id="quickPayBlock">
+    <div id="quickPayBlock" class="is-hidden">
       <div class="quick-pay-group">
         <button type="button" class="pay-btn-sandbox" data-sandbox-pay="Apple Pay">
            Pay <span class="pay-btn-tag">(тест)</span>

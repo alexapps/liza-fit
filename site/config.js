@@ -7,14 +7,26 @@ var SITE = {
   // Особистий Telegram username тренера/менеджера для прийому оплат у ЛС (без @).
   // Якщо заповнити (наприклад "liza_ivanchenko"), кнопка відкриє особистий чат із готовим текстом.
   // Якщо залишити порожнім — кнопка відкриє Telegram-бот (SITE.bot) із відповідним deep-link.
-  telegramManager: "liza_Tolubenko",
+  telegramManager: "Yelyzaveta_Ivanchenko",
+
+  // Показ блоку швидкої оплати (Apple Pay / Google Pay) у модалці.
+  // Встановити true після підключення онлайн-еквайрингу.
+  quickPayEnabled: false,
 
   instagramDirectUrl: "https://ig.me/m/coach_liz__",
 
-  // Ціни курсів (якщо порожньо — показується "Уточнити вартість" / "Оформлення в ЛС")
+  // Ціни курсів (рядок або об'єкт { old, current, note }; якщо порожньо — "Уточнити вартість" / "Оформлення в ЛС")
   prices: {
-    pilates: "",   // Наприклад: "990 грн"
-    bodypump: "",  // Наприклад: "890 грн"
+    pilates: {
+      old: "1290",
+      current: "990 грн",
+      note: "ціна на старті"
+    },
+    bodypump: {
+      old: "1090",
+      current: "790 грн",
+      note: "ціна на старті"
+    },
     core: "Передзапис"
   },
 
