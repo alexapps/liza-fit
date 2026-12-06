@@ -1,0 +1,12 @@
+{
+  "name": "coachliz-fitness",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "cf deploy ./site",
+    "deploy:dry": "cf deploy ./site --dry-run"
+  },
+  "devDependencies": {
+    "cf": "^1.0.0-rc.7"
+  }
+}

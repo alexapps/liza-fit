@@ -1,4 +1,6 @@
 # Real bot config and customer data stay local
 config/catalog.json
 data/
+node_modules/
+.cloudflare/
 .DS_Store
