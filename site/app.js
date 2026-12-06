@@ -324,7 +324,66 @@
     });
   }
 
-  // 5. Липкий нижній бар на мобільних пристроях при скролі
+  // 5. Перемикач фото в кейсах + збільшення (lightbox)
+  document.querySelectorAll("[data-case]").forEach(function (card) {
+    var img = card.querySelector("[data-case-img]");
+    var tabs = card.querySelectorAll("[data-case-src]");
+    if (!img || !tabs.length) return;
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        img.src = tab.getAttribute("data-case-src");
+        img.alt = tab.getAttribute("data-case-alt") || img.alt;
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+      });
+    });
+  });
+
+  var lightbox = document.getElementById("photoLightbox");
+  var lightboxImg = document.getElementById("lightboxImg");
+  var lightboxClose = document.getElementById("lightboxClose");
+
+  function openLightbox(src, alt) {
+    if (!lightbox || !lightboxImg) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || "";
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+    if (lightboxClose) lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll("[data-zoom-trigger]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var img = btn.querySelector("img");
+      if (img) openLightbox(img.src, img.alt);
+    });
+  });
+
+  if (lightboxClose) {
+    lightboxClose.addEventListener("click", closeLightbox);
+  }
+  if (lightbox) {
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && lightbox && lightbox.classList.contains("open")) {
+      closeLightbox();
+    }
+  });
+
+  // 6. Липкий нижній бар на мобільних пристроях при скролі
   var stickyBar = document.getElementById("stickyBar");
   if (stickyBar) {
     var onScroll = function () {
