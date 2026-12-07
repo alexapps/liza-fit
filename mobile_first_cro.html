@@ -1,0 +1,1961 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ліза Іванченко — Онлайн-курси Pilates, Body Pump та тренування для плаского живота</title>
+  <meta name="description" content="Онлайн-тренування вдома з фітнес-тренеркою Лізою Іванченко (@coach_liz__). Повноцінні курси Pilates та Body Pump у записі, безкоштовний міні-курс для плаского живота, персональний супровід.">
+  
+  <!-- Open Graph для Instagram Stories, Telegram та месенджерів -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ліза Іванченко — Сильне тіло. Впевнена ти.">
+  <meta property="og:description" content="Онлайн-курси Pilates та Body Pump вдома + безкоштовний курс тренувань для плаского живота. Займайся у зручний час.">
+  <!-- При деплої на домен замінити на абсолютний шлях, наприклад: https://yourdomain.com/img/hero-poster.jpg -->
+  <meta property="og:image" content="img/hero-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Шрифти: Open Sans Condensed ExtraBold Italic + базовий Open Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wdth,wght@0,75..100,400..800;1,75..100,700..800&display=swap" rel="stylesheet">
+
+  <!-- JSON-LD Мікророзмітка (Schema.org: Person, Courses, FAQPage) для SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Єлизавета Іванченко",
+        "alternateName": "Ліза Іванченко",
+        "jobTitle": "Фітнес-тренерка, тренерка групових програм та онлайн-курсів",
+        "sameAs": [
+          "https://www.instagram.com/coach_liz__"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Харків",
+          "addressCountry": "UA"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "name": "Онлайн-курси тренувань Лізи Іванченко",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "Course",
+              "name": "Pilates Online",
+              "description": "8 повноцінних тренувань по 50 хвилин у записі: активація м’язів центру, мобільність грудного відділу, ТБС та сідниці, Strong Core & Glutes.",
+              "provider": {
+                "@type": "Person",
+                "name": "Ліза Іванченко"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "Course",
+              "name": "Body Pump Online",
+              "description": "6 силових тренувань по 50 хвилин у записі під музику: Full Body, Upper Body та ABT (прес, сідниці, ноги).",
+              "provider": {
+                "@type": "Person",
+                "name": "Ліза Іванченко"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Чи підійдуть онлайн-курси, якщо я новачок?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Так. У кожному тренуванні я детально пояснюю техніку виконання та показую варіанти спрощення вправ, щоб ти могла поступово адаптувати навантаження під свій рівень."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Який інвентар потрібен для тренувань вдома?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Для старту достатньо килимка. У частині тренувань Pilates використовуються легкі гантелі, мінібол або фітбол, а для Body Pump — гантелі, бодібар або звичайні пляшки з водою як альтернатива."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Як відбувається оплата та відкриття доступу до курсу?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Зараз ми підключаємо миттєву онлайн-оплату карткою (Apple Pay / Google Pay). Поки вона на фінальному тестуванні, доступ відкривається за 5 хвилин після оплати за реквізитами в особистих повідомленнях Telegram або Instagram."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Де проходять тренування і скільки часу діє доступ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Усі уроки розміщені в закритому структурованому Telegram-каналі у високій якості. Доступ залишається з тобою назавжди — ти можеш займатися у власному темпі."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --red: #ef4038;
+      --red-hover: #d8342d;
+      --cream: #fff8ef;
+      --cream-card: #ffffff;
+      --cream-soft: #f5ece0;
+      --ink: #17110f;
+      --ink-2: #221917;
+      --ink-muted: #544944;
+      --muted: #9b8f88;
+      --line-dark: rgba(255, 248, 239, 0.12);
+      --line-light: rgba(23, 17, 15, 0.1);
+      --tg-blue: #24A1DE;
+      --radius: 14px;
+      --radius-lg: 20px;
+      --max: 1160px;
+      --shadow-card: 0 20px 40px -24px rgba(23, 17, 15, 0.32);
+      --shadow-float: 0 12px 32px rgba(23, 17, 15, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Open Sans", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding-bottom: 72px; /* Місце під мобільний липкий бар */
+    }
+
+    @media (min-width: 769px) {
+      body { padding-bottom: 0; }
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    a { color: inherit; }
+
+    /* ==========================================================================
+       2. TYPOGRAPHY (Reels Condensed ExtraBold Italic Signature)
+       ========================================================================== */
+    h1, h2, h3, .logo, .display-font {
+      font-style: italic;
+      font-weight: 800;
+      font-stretch: 75%;
+      font-variation-settings: "wdth" 75;
+      letter-spacing: 0.01em;
+      line-height: 1.03;
+      margin: 0;
+    }
+
+    .red { color: var(--red); }
+
+    .ul {
+      text-decoration: underline;
+      text-decoration-color: var(--red);
+      text-decoration-thickness: 0.09em;
+      text-underline-offset: 0.14em;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--red);
+      margin: 0 0 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       3. BUTTONS & INTERACTIVE ELEMENTS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--red);
+      color: #fff;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 15px 26px;
+      border-radius: 999px;
+      border: 2px solid var(--red);
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      text-align: center;
+      line-height: 1.2;
+      min-height: 50px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: var(--red-hover);
+      border-color: var(--red-hover);
+      box-shadow: 0 10px 24px -8px rgba(239, 64, 56, 0.55);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: inherit;
+      border-color: currentColor;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(239, 64, 56, 0.08);
+      border-color: var(--red);
+      color: var(--red);
+      box-shadow: none;
+    }
+
+    .btn-tg {
+      background: var(--tg-blue);
+      border-color: var(--tg-blue);
+      color: #fff;
+    }
+
+    .btn-tg:hover {
+      background: #1e8ec4;
+      border-color: #1e8ec4;
+      box-shadow: 0 10px 24px -8px rgba(36, 161, 222, 0.5);
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--cream);
+    }
+
+    .btn-dark:hover {
+      background: #2c211e;
+      border-color: #2c211e;
+      box-shadow: 0 10px 24px -8px rgba(23, 17, 15, 0.45);
+    }
+
+    .btn-sm {
+      padding: 10px 18px;
+      font-size: 14px;
+      min-height: 40px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       4. STICKY NAVIGATION
+       ========================================================================== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 20px;
+      background: rgba(23, 17, 15, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--cream);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    @media (min-width: 960px) {
+      .nav { padding: 14px 32px; }
+    }
+
+    .logo {
+      font-size: 24px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .logo span { color: var(--red); }
+
+    .nav-links {
+      display: none;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    @media (min-width: 960px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      opacity: 0.85;
+      transition: opacity 0.15s, color 0.15s;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--red);
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION (ABOVE THE FOLD — ONLINE FOCUS)
+       ========================================================================== */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 32px 18px 48px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 44px;
+        padding: 64px 32px 64px;
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(46px, 9vw, 94px);
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      color: var(--ink-muted);
+      max-width: 36em;
+      margin: 20px 0 0;
+    }
+
+    @media (min-width: 900px) {
+      .hero-lead { font-size: 19px; }
+    }
+
+    .hero-bullets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .hero-bullets li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-bullets li::before {
+      content: "✓";
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    @media (min-width: 560px) {
+      .hero-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+
+    .hero-media {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .hero-media-frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: linear-gradient(145deg, #2b201d 0%, #17110f 100%);
+      box-shadow: 0 30px 60px -20px rgba(23, 17, 15, 0.45);
+    }
+
+    .hero-media-frame video,
+    .hero-media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      background: rgba(23, 17, 15, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--cream);
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .hero-badge strong {
+      display: block;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .hero-badge span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 4px rgba(239, 64, 56, 0.25);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       6. LEAD MAGNET BANNER (FREE FLAT STOMACH COURSE)
+       ========================================================================== */
+    .lead-magnet-wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 18px 24px;
+    }
+
+    @media (min-width: 900px) {
+      .lead-magnet-wrap { padding: 0 32px 32px; }
+    }
+
+    .lead-magnet {
+      background: var(--ink);
+      color: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line-dark);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .lead-magnet {
+        grid-template-columns: 1.3fr 0.7fr;
+        padding: 36px 40px;
+      }
+    }
+
+    .lead-magnet::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(239, 64, 56, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .tag-free {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .lead-magnet h2 {
+      font-size: clamp(32px, 5vw, 48px);
+      margin-bottom: 10px;
+    }
+
+    .lead-magnet p {
+      margin: 0;
+      color: rgba(255, 248, 239, 0.85);
+      font-size: 15px;
+      max-width: 44em;
+    }
+
+    .lead-magnet-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lead-magnet-note {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       7. SECTIONS & GRIDS
+       ========================================================================== */
+    .section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 60px 18px;
+    }
+
+    @media (min-width: 900px) {
+      .section { padding: 84px 32px; }
+    }
+
+    .section.dark {
+      max-width: none;
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .section-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .title {
+      font-size: clamp(38px, 6vw, 66px);
+      margin-bottom: 14px;
+    }
+
+    .sub {
+      font-size: 16px;
+      max-width: 42em;
+      margin: 0 0 32px;
+      opacity: 0.85;
+    }
+
+    @media (min-width: 900px) {
+      .sub { font-size: 18px; margin-bottom: 40px; }
+    }
+
+    /* ==========================================================================
+       8. ONLINE COURSES SHOWCASE (CORE CONVERSION BLOCK)
+       ========================================================================== */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media (min-width: 860px) {
+      .courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+      }
+    }
+
+    .course-card {
+      background: var(--cream-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--line-light);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .course-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #231917;
+      overflow: hidden;
+    }
+
+    .course-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .course-card:hover .course-media img {
+      transform: scale(1.03);
+    }
+
+    .course-pill {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(23, 17, 15, 0.86);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .course-body {
+      padding: 24px 22px 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    @media (min-width: 600px) {
+      .course-body { padding: 28px 30px 32px; }
+    }
+
+    .course-body h3 {
+      font-size: clamp(32px, 4vw, 42px);
+    }
+
+    .course-meta {
+      font-weight: 800;
+      color: var(--red);
+      font-size: 14px;
+      margin: 6px 0 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .course-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .spec-chip {
+      background: var(--cream-soft);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    .course-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      flex: 1;
+    }
+
+    .course-list li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 9px;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .course-list li::before {
+      content: "•";
+      position: absolute;
+      left: 6px;
+      color: var(--red);
+      font-weight: 900;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .course-footer {
+      border-top: 1px solid var(--line-light);
+      padding-top: 18px;
+      margin-top: auto;
+    }
+
+    .course-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .course-price {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .course-access-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .course-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       9. DEEP CORE CHALLENGE BANNER
+       ========================================================================== */
+    .core-banner {
+      position: relative;
+      background-color: var(--ink);
+      background-size: cover;
+      background-position: center;
+      color: var(--cream);
+      overflow: hidden;
+    }
+
+    .core-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(23, 17, 15, 0.95) 0%, rgba(23, 17, 15, 0.8) 55%, rgba(23, 17, 15, 0.45) 100%);
+    }
+
+    .core-inner {
+      position: relative;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 68px 18px;
+    }
+
+    @media (min-width: 900px) {
+      .core-inner { padding: 92px 32px; }
+    }
+
+    .core-inner p.desc {
+      max-width: 36em;
+      font-size: 17px;
+      margin: 14px 0 26px;
+      color: rgba(255, 248, 239, 0.9);
+    }
+
+    /* ==========================================================================
+       10. ABOUT TRAINER + SOCIAL PROOF
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .about-grid {
+        grid-template-columns: 380px 1fr;
+        gap: 56px;
+      }
+    }
+
+    .about-photo {
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      background: #2b201d;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 24px 0;
+      padding: 18px 0;
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-style: italic;
+      font-weight: 800;
+      font-size: clamp(26px, 4vw, 36px);
+      color: var(--red);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-item span {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.3;
+      display: block;
+    }
+
+    /* Reviews (Horizontal scroll-snap on mobile, 3-col grid on desktop) */
+    .reviews-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .reviews-track::-webkit-scrollbar { height: 6px; }
+    .reviews-track::-webkit-scrollbar-thumb { background: rgba(23,17,15,0.2); border-radius: 99px; }
+
+    @media (min-width: 860px) {
+      .reviews-track {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        overflow: visible;
+        padding-bottom: 0;
+      }
+    }
+
+    .review-card {
+      flex: 0 0 84%;
+      scroll-snap-align: start;
+      background: var(--cream-card);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--line-light);
+      box-shadow: 0 12px 28px -20px rgba(23, 17, 15, 0.3);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .review-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+
+    .review-text {
+      font-size: 14.5px;
+      color: var(--ink);
+      margin: 0 0 18px;
+      font-style: italic;
+    }
+
+    .review-author {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ==========================================================================
+       11. PERSONAL COACHING & OFFLINE KHARKIV
+       ========================================================================== */
+    .grid3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 820px) {
+      .grid3 { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    }
+
+    .feature-card {
+      background: var(--cream-card);
+      border-radius: var(--radius);
+      padding: 26px;
+      border-top: 4px solid var(--red);
+      box-shadow: 0 12px 28px -20px rgba(23, 17, 15, 0.25);
+    }
+
+    .feature-card h3 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* Offline directions + schedule */
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    @media (min-width: 820px) {
+      .dir-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    }
+
+    .dir-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: var(--radius);
+      background: #2b201d;
+    }
+
+    .dir-card h3 {
+      font-size: 22px;
+      margin: 12px 0 4px;
+    }
+
+    @media (min-width: 820px) {
+      .dir-card h3 { font-size: 28px; }
+    }
+
+    .dir-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .clubs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 820px) {
+      .clubs-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    }
+
+    .club-box {
+      background: var(--ink-2);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .club-box h3 {
+      font-size: 32px;
+      margin-bottom: 18px;
+    }
+
+    .schedule {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+
+    .schedule th, .schedule td {
+      text-align: left;
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .schedule th { color: var(--red); width: 76px; }
+    .schedule td:nth-child(2) { font-weight: 700; width: 64px; }
+
+    .tags {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tags li {
+      border: 1px solid var(--line-dark);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    /* ==========================================================================
+       12. FAQ ACCORDION
+       ========================================================================== */
+    .faq-list {
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--cream-card);
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      list-style: none;
+      padding: 18px 20px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      user-select: none;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--red);
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      padding: 0 20px 18px;
+      font-size: 15px;
+      color: var(--ink-muted);
+      border-top: 1px solid rgba(23, 17, 15, 0.05);
+      padding-top: 12px;
+    }
+
+    /* ==========================================================================
+       13. FOOTER & STICKY MOBILE CTA BAR
+       ========================================================================== */
+    .footer {
+      background: #0d0908;
+      color: var(--cream);
+      text-align: center;
+      padding: 44px 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 18px;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      opacity: 0.85;
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+      color: var(--red);
+    }
+
+    .sticky-mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      background: rgba(23, 17, 15, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line-dark);
+      padding: 10px 14px;
+      display: flex;
+      gap: 10px;
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+    }
+
+    .sticky-mobile-bar.visible {
+      transform: translateY(0);
+    }
+
+    @media (min-width: 769px) {
+      .sticky-mobile-bar { display: none; }
+    }
+
+    .sticky-mobile-bar .btn {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 13px;
+      min-height: 44px;
+    }
+
+    /* ==========================================================================
+       14. CHECKOUT / SANDBOX MODAL (BOTTOM SHEET ON MOBILE)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(13, 9, 8, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-sheet {
+      background: var(--cream);
+      color: var(--ink);
+      width: 100%;
+      max-width: 480px;
+      border-radius: 22px 22px 0 0;
+      padding: 24px 20px 30px;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.4);
+      position: relative;
+      animation: slideUp 0.25s ease;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 640px) {
+      .modal-sheet {
+        border-radius: 22px;
+        padding: 30px 28px;
+      }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line-light);
+      background: #fff;
+      color: var(--ink);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-product-box {
+      background: #fff;
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin: 14px 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-product-box strong {
+      font-size: 16px;
+      display: block;
+    }
+
+    .modal-product-box span {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .modal-price-tag {
+      font-weight: 800;
+      color: var(--red);
+      font-size: 16px;
+      white-space: nowrap;
+    }
+
+    /* Sandbox Quick Pay UI */
+    .quick-pay-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pay-btn-sandbox {
+      background: #000;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      height: 48px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s;
+    }
+
+    .pay-btn-sandbox:hover { opacity: 0.88; }
+
+    .sandbox-notice {
+      background: #fff3cd;
+      border: 1px solid #ffe082;
+      color: #5c4300;
+      font-size: 13px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .sandbox-notice.highlight {
+      animation: pulseBox 0.5s ease;
+      border-color: var(--red);
+      background: #fff0ef;
+      color: var(--ink);
+    }
+
+    @keyframes pulseBox {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    .dm-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .copy-helper {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .copy-btn {
+      background: #fff;
+      border: 1px solid var(--line-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========================================================================
+     1. STICKY HEADER
+     ======================================================================== -->
+<header class="nav">
+  <a class="logo" href="#top">ЛІЗА <span>ІВАНЧЕНКО</span></a>
+  <nav class="nav-links" aria-label="Головна навігація">
+    <a href="#courses">Онлайн-курси</a>
+    <a href="#free-course">Безкоштовно</a>
+    <a href="#about">Про тренера</a>
+    <a href="#personal">Персонально</a>
+    <a href="#offline">Офлайн Харків</a>
+    <a href="#faq">Питання</a>
+  </nav>
+  <a class="btn btn-sm" href="#courses">Обрати курс</a>
+</header>
+
+<main id="top">
+
+  <!-- ========================================================================
+       2. HERO SECTION (ABOVE THE FOLD)
+       ======================================================================== -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">Онлайн-тренування • Pilates • Body Pump</p>
+      <h1><span class="ul">СИЛЬНЕ ТІЛО.</span><br><span class="red">ВПЕВНЕНА ТИ.</span></h1>
+      <p class="hero-lead">
+        Повноцінні 50-хвилинні тренування вдома без жорстких дієт та виснаження. Допомагаю підтягнути фігуру, прибрати живіт, зміцнити спину та відчути контроль над кожним рухом.
+      </p>
+      <ul class="hero-bullets">
+        <li>Займайся у зручний час</li>
+        <li>Доступ назавжди у Telegram</li>
+        <li>Підходить для дому</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn" href="#courses">Обрати онлайн-курс</a>
+        <a class="btn btn-ghost" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Безкоштовний курс: Плаский живіт
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <div class="hero-media-frame">
+        <video src="img/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline onerror="this.style.display='none'"></video>
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <div>
+            <strong>@coach_liz__</strong>
+            <span>Сертифікована тренерка • Онлайн та Харків</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. LEAD MAGNET BANNER (FREE FLAT STOMACH COURSE)
+       ======================================================================== -->
+  <section id="free-course" class="lead-magnet-wrap" aria-label="Безкоштовний курс">
+    <div class="lead-magnet">
+      <div>
+        <span class="tag-free">Безкоштовний старт у Telegram</span>
+        <h2>ТРЕНУВАННЯ ДЛЯ <span class="red">ПЛАСКОГО ЖИВОТА</span></h2>
+        <p>
+          Не знаєш, з чого почати? Забирай серію безкоштовних відеоуроків у закритому Telegram-каналі: теорія роботи з глибокими м’язами живота + практика, яку легко зробити вдома без інвентарю.
+        </p>
+      </div>
+      <div class="lead-magnet-cta">
+        <a class="btn btn-tg btn-full" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Дивитись безкоштовно
+        </a>
+        <span class="lead-magnet-note">Миттєвий доступ без реєстрації та карток</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. ONLINE COURSES SHOWCASE
+       ======================================================================== -->
+  <section id="courses" class="section">
+    <p class="eyebrow">Флагманські програми у записі</p>
+    <h2 class="title"><span class="ul">ОНЛАЙН</span> <span class="red">КУРСИ</span></h2>
+    <p class="sub">
+      Повноцінні структуровані тренування по 50 хвилин, ніби ти займаєшся зі мною в залі. Спробуй безкоштовне прев’ю кожного курсу в Telegram або забирай повний доступ.
+    </p>
+
+    <div class="courses-grid">
+      <!-- COURSE 1: PILATES ONLINE -->
+      <article class="course-card">
+        <div class="course-media">
+          <img src="img/dir-pilates.jpg" alt="Pilates Online — курс тренувань Лізи Іванченко" loading="lazy" onerror="this.src='https://placehold.co/800x500/221917/fff8ef?text=PILATES+ONLINE'">
+          <span class="course-pill">Постава • Глибокий кор • Сідниці</span>
+        </div>
+        <div class="course-body">
+          <h3>PILATES <span class="red">ONLINE</span></h3>
+          <p class="course-meta">8 тренувань × 50 хв • Запис у HD</p>
+          <div class="course-specs">
+            <span class="spec-chip">Рівень: будь-який</span>
+            <span class="spec-chip">Інвентар: килимок, гантеля / фітбол</span>
+          </div>
+          <ul class="course-list">
+            <li>Активація глибоких м’язів центру та тазового дна</li>
+            <li>Мобільність грудного відділу та зняття напруги зі спини</li>
+            <li>Прицільна робота з ТБС та сідницями</li>
+            <li>Full Body тренування з гантелею, мініболом і фітболом</li>
+            <li>Програма Strong Core &amp; Glutes для підтягнутого силуету</li>
+          </ul>
+          <div class="course-footer">
+            <div class="course-price-row">
+              <span class="course-price" data-price="pilates">Уточнити вартість</span>
+              <span class="course-access-note">Доступ у закритому ТГ-каналі</span>
+            </div>
+            <div class="course-buttons">
+              <button type="button" class="btn btn-full" data-buy="pilates">Придбати курс</button>
+              <a class="btn btn-ghost btn-full" href="https://t.me/coach_liz_pilates_prv" target="_blank" rel="noopener">
+                Дивитись прев’ю курсу в Telegram
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- COURSE 2: BODY PUMP ONLINE -->
+      <article class="course-card">
+        <div class="course-media">
+          <img src="img/course-pump.jpg" alt="Body Pump Online — силовий курс Лізи Іванченко" loading="lazy" onerror="this.src='https://placehold.co/800x500/221917/fff8ef?text=BODY+PUMP+ONLINE'">
+          <span class="course-pill">Рельєф • Тонус • Жироспалювання</span>
+        </div>
+        <div class="course-body">
+          <h3>BODY PUMP <span class="red">ONLINE</span></h3>
+          <p class="course-meta">6 тренувань × 50 хв • Драйв під музику</p>
+          <div class="course-specs">
+            <span class="spec-chip">Рівень: базовий та середній</span>
+            <span class="spec-chip">Інвентар: гантелі або пляшки з водою</span>
+          </div>
+          <ul class="course-list">
+            <li>Full Body Workout (2 тренування) — комплексне пропрацювання всього тіла</li>
+            <li>Upper Body (2 тренування) — красиві руки, плечі та підтягнута спина</li>
+            <li>ABT: прес, сідниці, ноги (2 тренування) — акцент на нижню частину тіла</li>
+            <li>Високий витрат калорій без виснажливого бігу</li>
+            <li>Чіткий контроль техніки та темпу на кожному підході</li>
+          </ul>
+          <div class="course-footer">
+            <div class="course-price-row">
+              <span class="course-price" data-price="bodypump">Уточнити вартість</span>
+              <span class="course-access-note">Доступ у закритому ТГ-каналі</span>
+            </div>
+            <div class="course-buttons">
+              <button type="button" class="btn btn-full" data-buy="bodypump">Придбати курс</button>
+              <a class="btn btn-ghost btn-full" href="https://t.me/coach_liz_body_pump_prv" target="_blank" rel="noopener">
+                Дивитись прев’ю курсу в Telegram
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. UPCOMING COURSE BANNER: DEEP CORE CHALLENGE
+       ======================================================================== -->
+  <section id="core" class="core-banner" style="background-image: url('img/core.jpg')">
+    <div class="core-inner">
+      <p class="eyebrow">Скоро старт • Лист очікування</p>
+      <h2 class="title"><span class="ul">DEEP</span> <span class="red">CORE</span> CHALLENGE</h2>
+      <p class="desc">
+        Спеціалізований курс на глибокі м’язи кору та пресу: 2 рівні складності — для початківців і для тих, хто вже тренується. Плаский живіт, здорова поперекова зона та впевнений контроль тіла.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn" data-buy="core">Записатись у лист очікування</button>
+        <a class="btn btn-ghost" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener">Спробувати безкоштовні уроки зараз</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. ABOUT TRAINER & PHILOSOPHY
+       ======================================================================== -->
+  <section id="about" class="section dark">
+    <div class="section-inner about-grid">
+      <img class="about-photo" src="img/about.jpg" alt="Єлизавета Іванченко — фітнес-тренерка" loading="lazy" onerror="this.src='https://placehold.co/400x500/221917/fff8ef?text=LIZA+IVANCHENKO'">
+      <div>
+        <p class="eyebrow">Хто тебе тренує</p>
+        <h2 class="title"><span class="ul">ПРО</span> <span class="red">МЕНЕ</span></h2>
+        <p style="font-size: 18px; font-weight: 700; margin: 16px 0 12px;">
+          Привіт! Я Ліза Іванченко — персональна тренерка та тренерка групових програм.
+        </p>
+        <p style="color: rgba(255, 248, 239, 0.85); margin: 0 0 14px;">
+          Мій підхід — це сильне, функціональне та підтягнуте тіло без жорстких дієт і насильства над собою. Я поєдную силові навантаження (Body Pump, TRX) з розумним рухом та пілатесом, щоб ти не просто «спалювала калорії», а отримувала здорову поставу, круглі сідниці, плаский живіт та легкість у спині.
+        </p>
+        <p style="color: rgba(255, 248, 239, 0.85); margin: 0;">
+          Щодня ділюся розборами техніки, короткими комплексами та закуліссям тренувань у своєму Instagram.
+        </p>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <strong>50 хв</strong>
+            <span>повноцінний формат кожного уроку</span>
+          </div>
+          <div class="stat-item">
+            <strong>24/7</strong>
+            <span>доступ до записів у Telegram</span>
+          </div>
+          <div class="stat-item">
+            <strong>100%</strong>
+            <span>фокус на безпечну техніку</span>
+          </div>
+        </div>
+
+        <div class="hero-actions" style="margin-top: 20px;">
+          <a class="btn" href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">Перейти в Instagram @coach_liz__</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. SOCIAL PROOF / REVIEWS
+       ======================================================================== -->
+  <section class="section" aria-label="Відгуки учасниць">
+    <p class="eyebrow">Результати дівчат</p>
+    <h2 class="title"><span class="ul">ВІДГУКИ</span> <span class="red">УЧАСНИЦЬ</span></h2>
+    <p class="sub">Свайпай вбік, щоб прочитати враження після онлайн-тренувань.</p>
+
+    <div class="reviews-track">
+      <article class="review-card">
+        <div>
+          <span class="review-tag">Pilates Online</span>
+          <p class="review-text">«Після перших трьох тренувань перестала нити поперекова зона після сидячої роботи. Дуже подобається, що Ліза пояснює, де саме має відчуватися рух, а не просто рахує повторення.»</p>
+        </div>
+        <div class="review-author">
+          <span>Анна, 29 років</span>
+          <span>★★★★★</span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div>
+          <span class="review-tag">Body Pump Online</span>
+          <p class="review-text">«Займаюсь вдома з гантелями по 3 кг — мокра вже на 15-й хвилині! Музика і темп тримають так, що 50 хвилин пролітають непомітно. Тіло стало значно пружнішим за місяць.»</p>
+        </div>
+        <div class="review-author">
+          <span>Марина, 33 роки</span>
+          <span>★★★★★</span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div>
+          <span class="review-tag">Курс «Плаский живіт»</span>
+          <p class="review-text">«Починала з безкоштовних відео в Телеграмі, щоб спробувати формат. Вперше зрозуміла, як правильно вмикати глибокі м’язи живота без надування пресу. Одразу взяла повний курс пілатесу!»</p>
+        </div>
+        <div class="review-author">
+          <span>Олена, 27 років</span>
+          <span>★★★★★</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. PERSONAL COACHING
+       ======================================================================== -->
+  <section id="personal" class="section" style="padding-top: 10px;">
+    <p class="eyebrow">Індивідуальний супровід</p>
+    <h2 class="title"><span class="ul">ПЕРСОНАЛЬНО</span> <span class="red">З ЛІЗОЮ</span></h2>
+    <p class="sub">Якщо потрібен індивідуальний розбір техніки, робота з особливостями спини чи відновлення після пологів.</p>
+
+    <div class="grid3">
+      <article class="feature-card">
+        <h3>Онлайн 1:1</h3>
+        <p>Персональні тренування по відеозв’язку. Бачу твою техніку в реальному часі та одразу коригую кожен рух під твою ціль.</p>
+      </article>
+      <article class="feature-card">
+        <h3>План з відео</h3>
+        <p>Індивідуальна програма для занять вдома або в тренажерному залі з детальними відеоприкладами кожної вправи.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Відновлення після пологів</h3>
+        <p>М’яка та безпечна робота з тазовим дном, діастазом і глибоким кором після дозволу лікаря.</p>
+      </article>
+    </div>
+
+    <div style="margin-top: 28px;">
+      <button type="button" class="btn" data-buy="personal">Підібрати персональний формат</button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       9. OFFLINE GROUP TRAINING IN KHARKIV
+       ======================================================================== -->
+  <section id="offline" class="section dark">
+    <div class="section-inner">
+      <p class="eyebrow">Офлайн-практика у Харкові</p>
+      <h2 class="title"><span class="ul">ГРУПОВІ</span> <span class="red">ТРЕНУВАННЯ</span></h2>
+      <p class="sub">Живу у Харкові? Приходь на офлайн-заняття у фітнес-клуби — підберу навантаження під твій рівень.</p>
+
+      <div class="dir-grid">
+        <article class="dir-card">
+          <img src="img/dir-step.jpg" alt="Functional Step" loading="lazy" onerror="this.src='https://placehold.co/400x500/221917/fff8ef?text=STEP'">
+          <h3>FUNCTIONAL <span class="red">STEP</span></h3>
+          <p>Витривалість, координація та драйв на степ-платформі.</p>
+        </article>
+        <article class="dir-card">
+          <img src="img/dir-pilates.jpg" alt="Pilates" loading="lazy" onerror="this.src='https://placehold.co/400x500/221917/fff8ef?text=PILATES'">
+          <h3>PILATES</h3>
+          <p>Активація м’язів центру, постава та контроль руху.</p>
+        </article>
+        <article class="dir-card">
+          <img src="img/dir-group.jpg" alt="TRX та Інтенсив" loading="lazy" onerror="this.src='https://placehold.co/400x500/221917/fff8ef?text=TRX'">
+          <h3>TRX <span class="red">&amp; ІНТЕНСИВ</span></h3>
+          <p>Сила, тонус і енергія групи. Підходить і новачкам.</p>
+        </article>
+        <article class="dir-card">
+          <img src="img/dir-pump.jpg" alt="Body Pump" loading="lazy" onerror="this.src='https://placehold.co/400x500/221917/fff8ef?text=BODY+PUMP'">
+          <h3>BODY <span class="red">PUMP</span></h3>
+          <p>Силове тренування зі штангою під музику для рельєфу.</p>
+        </article>
+      </div>
+
+      <div class="clubs-grid">
+        <div class="club-box">
+          <h3>Gym4Fit <span class="red">Салтівка</span></h3>
+          <table class="schedule">
+            <tr><th>Вт / Чт</th><td>17:00</td><td>TRX</td></tr>
+            <tr><th></th><td>18:00</td><td>Pilates</td></tr>
+            <tr><th></th><td>19:00</td><td>Body Pump</td></tr>
+            <tr><th>Сб</th><td>10:00</td><td>TRX</td></tr>
+            <tr><th></th><td>17:30</td><td>Functional Training</td></tr>
+          </table>
+          <button type="button" class="btn btn-sm" data-buy="offline_gym4fit">Записатись у Gym4Fit</button>
+        </div>
+
+        <div class="club-box">
+          <h3>Клуб <span class="red">Тетра</span></h3>
+          <ul class="tags">
+            <li>Body Pump</li>
+            <li>Morning Workout</li>
+            <li>TRX</li>
+            <li>Cycle</li>
+            <li>Functional Step</li>
+          </ul>
+          <p style="color: var(--muted); font-size: 14px; margin: 0 0 20px;">
+            Актуальний розклад та запис на тренування в Тетрі — через особисті повідомлення в Telegram або Instagram.
+          </p>
+          <button type="button" class="btn btn-ghost btn-sm" data-buy="offline_tetra">Дізнатись розклад у Тетрі</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       10. FAQ ACCORDION (OBJECTION HANDLING + SEO SCHEMA MATCH)
+       ======================================================================== -->
+  <section id="faq" class="section">
+    <p class="eyebrow">Відповіді на запитання</p>
+    <h2 class="title"><span class="ul">ЧАСТІ</span> <span class="red">ПИТАННЯ</span></h2>
+    <p class="sub">Все, що варто знати перед стартом онлайн-тренувань.</p>
+
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Чи підійдуть онлайн-курси, якщо я новачок або давно не тренувалась?</summary>
+        <div class="faq-answer">
+          Так, абсолютно. У кожному уроці я детально проговорюю техніку безпеки та показую варіанти спрощення вправ. Ти можеш ставити відео на паузу, відпочивати у своєму ритмі та поступово збільшувати навантаження.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Який інвентар потрібен для занять вдома?</summary>
+        <div class="faq-answer">
+          Для старту достатньо звичайного фітнес-килимка. У частині уроків <strong>Pilates</strong> використовуються легкі гантелі, мінібол або фітбол (можна замінити подушкою чи м’ячем). Для <strong>Body Pump</strong> знадобляться гантелі або звичайні пляшки з водою по 1.5–2 л.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Як зараз відбувається оплата та доступ до курсу?</summary>
+        <div class="faq-answer">
+          Зараз ми на фінальному етапі підключення миттєвої оплати карткою (Apple Pay / Google Pay). Поки еквайринг налаштовується, ти натискаєш кнопку «Придбати курс», переходиш у Telegram або Instagram Direct — я надсилаю реквізити та додаю тебе в закритий канал курсу за 5 хвилин після оплати.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Де знаходяться уроки і скільки часу діє доступ?</summary>
+        <div class="faq-answer">
+          Усі тренування завантажені у високій якості в закритий Telegram-канал зі зручною навігацією. Доступ залишається з тобою назавжди — ти можеш проходити курс повторно у будь-який зручний час.
+        </div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<!-- ========================================================================
+     11. FOOTER
+     ======================================================================== -->
+<footer class="footer">
+  <a class="logo" href="#top">ЛІЗА <span>ІВАНЧЕНКО</span></a>
+  <div class="footer-links">
+    <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">Instagram @coach_liz__</a>
+    <a href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener">Безкоштовний курс</a>
+    <a href="https://t.me/coach_liz_pilates_prv" target="_blank" rel="noopener">Прев’ю Pilates</a>
+    <a href="https://t.me/coach_liz_body_pump_prv" target="_blank" rel="noopener">Прев’ю Body Pump</a>
+    <a href="offer.html">Публічна оферта</a>
+  </div>
+  <p style="color: var(--muted); font-size: 13px; margin: 12px 0 0;">© 2026 Ліза Іванченко. Усі права захищені.</p>
+</footer>
+
+<!-- ========================================================================
+     12. STICKY MOBILE BOTTOM BAR
+     ======================================================================== -->
+<div class="sticky-mobile-bar" id="stickyBar">
+  <a class="btn" href="#courses">Обрати курс</a>
+  <a class="btn btn-tg" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener">Безкоштовний старт</a>
+</div>
+
+<!-- ========================================================================
+     13. INTERACTIVE CHECKOUT & SANDBOX MODAL (BOTTOM SHEET)
+     ======================================================================== -->
+<div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-sheet">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Закрити вікно">×</button>
+    <p class="eyebrow" style="margin-bottom: 6px;">Оформлення доступу</p>
+    <h3 id="modalTitle" style="font-size: 32px;">ОТРИМАТИ <span class="red">ДОСТУП</span></h3>
+
+    <div class="modal-product-box">
+      <div>
+        <strong id="modalProductName">Pilates Online</strong>
+        <span id="modalProductSub">Доступ у закритому Telegram-каналі</span>
+      </div>
+      <div class="modal-price-tag" id="modalProductPrice">Уточнити в ЛС</div>
+    </div>
+
+    <!-- Quick Pay Sandbox Section -->
+    <div id="quickPayBlock">
+      <div class="quick-pay-group">
+        <button type="button" class="pay-btn-sandbox" data-sandbox-pay="Apple Pay">
+           Pay <span style="font-size: 11px; opacity: 0.7; font-weight: 400;">(тест)</span>
+        </button>
+        <button type="button" class="pay-btn-sandbox" data-sandbox-pay="Google Pay">
+          G Pay <span style="font-size: 11px; opacity: 0.7; font-weight: 400;">(тест)</span>
+        </button>
+      </div>
+
+      <div class="sandbox-notice" id="sandboxNotice">
+        <strong>Швидка оплата карткою (Apple Pay / Google Pay) зараз підключається.</strong><br>
+        Щоб отримати доступ вже сьогодні за 5 хвилин — напиши мені в Telegram або Instagram Direct, я надішлю реквізити та відкрию канал.
+      </div>
+    </div>
+
+    <!-- Direct DM Conversion Buttons -->
+    <div class="dm-actions">
+      <a class="btn btn-tg btn-full" id="modalTgLink" href="#" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        Написати в Telegram
+      </a>
+
+      <a class="btn btn-dark btn-full" id="modalIgLink" href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Написати в Instagram Direct
+      </a>
+    </div>
+
+    <div class="copy-helper">
+      <span id="copyPreviewText">«Привіт! Хочу доступ до курсу Pilates Online»</span>
+      <button type="button" class="copy-btn" id="copyMsgBtn">Скопіювати текст</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================================================
+     14. CENTRALIZED CONFIGURATION & INTERACTION LOGIC
+     ======================================================================== -->
+<script>
+  /**
+   * КОНФІГУРАЦІЯ САЙТУ (Редагується перед деплоєм або при підключенні еквайрингу)
+   */
+  const SITE = {
+    // Юзернейм особистого Telegram тренера або менеджера для прийому оплат в ЛС (без @)
+    telegramManager: "coach_liz_pilates_prv", // TODO: замінити на особистий username тренера (напр. "liza_ivanchenko")
+    instagramDirectUrl: "https://ig.me/m/coach_liz__",
+
+    // Ціни курсів (якщо порожньо — показується "Уточнити в ЛС")
+    prices: {
+      pilates: "",   // Наприклад: "990 грн"
+      bodypump: "",  // Наприклад: "890 грн"
+      core: "Передзапис"
+    },
+
+    // Каталог продуктів для модального вікна та автозаповнення повідомлень
+    products: {
+      pilates: {
+        title: "PILATES ONLINE",
+        subtitle: "8 тренувань × 50 хв • Доступ у Telegram",
+        message: "Привіт, Лізо! Хочу придбати курс Pilates Online. Підкажи, будь ласка, реквізити для оплати."
+      },
+      bodypump: {
+        title: "BODY PUMP ONLINE",
+        subtitle: "6 тренувань × 50 хв • Доступ у Telegram",
+        message: "Привіт, Лізо! Хочу придбати курс Body Pump Online. Підкажи, будь ласка, реквізити для оплати."
+      },
+      core: {
+        title: "DEEP CORE CHALLENGE",
+        subtitle: "Лист очікування • Спеціальна ціна на старті",
+        message: "Привіт! Додай мене, будь ласка, у лист очікування на курс Deep Core Challenge."
+      },
+      personal: {
+        title: "ПЕРСОНАЛЬНІ ТРЕНУВАННЯ",
+        subtitle: "Онлайн 1:1 / План з відео / Після пологів",
+        message: "Привіт, Лізо! Цікавить персональний формат тренувань онлайн. Підкажи вільні віконця та умови."
+      },
+      offline_gym4fit: {
+        title: "ГРУПИ: GYM4FIT САЛТІВКА",
+        subtitle: "TRX • Pilates • Body Pump • Functional",
+        message: "Привіт! Хочу записатись на групове тренування в Gym4Fit (Салтівка)."
+      },
+      offline_tetra: {
+        title: "ГРУПИ: КЛУБ ТЕТРА",
+        subtitle: "Запит актуального розкладу у Харкові",
+        message: "Привіт! Підкажи, будь ласка, актуальний розклад твоїх тренувань у клубі Тетра."
+      }
+    }
+  };
+
+  (function initApp() {
+    // 1. Підставляємо ціни з конфігу на картки курсів
+    document.querySelectorAll("[data-price]").forEach(function (el) {
+      const key = el.getAttribute("data-price");
+      if (SITE.prices[key]) {
+        el.textContent = SITE.prices[key];
+      }
+    });
+
+    // 2. Елементи модального вікна
+    const modal = document.getElementById("checkoutModal");
+    const modalClose = document.getElementById("modalClose");
+    const modalProductName = document.getElementById("modalProductName");
+    const modalProductSub = document.getElementById("modalProductSub");
+    const modalProductPrice = document.getElementById("modalProductPrice");
+    const modalTgLink = document.getElementById("modalTgLink");
+    const modalIgLink = document.getElementById("modalIgLink");
+    const copyPreviewText = document.getElementById("copyPreviewText");
+    const copyMsgBtn = document.getElementById("copyMsgBtn");
+    const sandboxNotice = document.getElementById("sandboxNotice");
+
+    let currentMessage = "";
+
+    function openCheckoutModal(productKey) {
+      const item = SITE.products[productKey] || SITE.products.pilates;
+      const priceValue = SITE.prices[productKey] || "Оформлення в ЛС";
+
+      modalProductName.textContent = item.title;
+      modalProductSub.textContent = item.subtitle;
+      modalProductPrice.textContent = priceValue;
+      currentMessage = item.message;
+
+      // Формуємо пряме посилання в Telegram із предзаповненим текстом
+      const encodedMsg = encodeURIComponent(currentMessage);
+      modalTgLink.href = "https://t.me/" + SITE.telegramManager + "?text=" + encodedMsg;
+      modalIgLink.href = SITE.instagramDirectUrl;
+
+      copyPreviewText.textContent = "«" + currentMessage + "»";
+      copyMsgBtn.textContent = "Скопіювати текст";
+      sandboxNotice.classList.remove("highlight");
+
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCheckoutModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    // Прив'язка всіх кнопок покупки / запису
+    document.querySelectorAll("[data-buy]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const key = btn.getAttribute("data-buy");
+        openCheckoutModal(key);
+      });
+    });
+
+    modalClose.addEventListener("click", closeCheckoutModal);
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeCheckoutModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modal.classList.contains("open")) {
+        closeCheckoutModal();
+      }
+    });
+
+    // 3. Обробка кнопок Sandbox Apple Pay / Google Pay
+    document.querySelectorAll("[data-sandbox-pay]").forEach(function (payBtn) {
+      payBtn.addEventListener("click", function () {
+        const method = payBtn.getAttribute("data-sandbox-pay");
+        sandboxNotice.innerHTML =
+          "<strong>Тестовий режим (" + method + "):</strong> онлайн-еквайринг зараз проходить перевірку банку.<br>" +
+          "Натисни кнопку <strong>«Написати в Telegram»</strong> або <strong>«Instagram Direct»</strong> нижче — оформлення займає 5 хвилин!";
+        sandboxNotice.classList.remove("highlight");
+        void sandboxNotice.offsetWidth; // Перезапуск анімації
+        sandboxNotice.classList.add("highlight");
+      });
+    });
+
+    // 4. Копіювання тексту заявки в буфер обміну (зручно для Instagram Direct)
+    copyMsgBtn.addEventListener("click", function () {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = currentMessage;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        copyMsgBtn.textContent = "Скопійовано ✓";
+      } catch (err) {
+        copyMsgBtn.textContent = "Виділіть вручну";
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // 5. Липкий нижній бар на мобільних пристроях при скролі
+    const stickyBar = document.getElementById("stickyBar");
+    window.addEventListener("scroll", function () {
+      if (window.scrollY > 420) {
+        stickyBar.classList.add("visible");
+      } else {
+        stickyBar.classList.remove("visible");
+      }
+    }, { passive: true });
+  })();
+</script>
+</body>
+</html>
