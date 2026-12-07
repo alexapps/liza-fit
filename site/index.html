@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uk">
+<html lang="uk" data-page="index">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wdth,wght@0,75..100,400..800;1,75..100,700..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261207">
+  <link rel="stylesheet" href="styles.css?v=20261207b">
 
   <!-- JSON-LD Мікророзмітка (Schema.org: Person, Courses, FAQPage) для SEO -->
   <script type="application/ld+json">
@@ -195,17 +195,24 @@
      1. STICKY HEADER
      ======================================================================== -->
 <header class="nav">
-  <a class="logo" href="#top">ЛІЗА <span>ІВАНЧЕНКО</span></a>
+  <a class="logo" href="#top" data-i18n-html="brand.logo">ЛІЗА <span>ІВАНЧЕНКО</span></a>
   <nav class="nav-links" aria-label="Головна навігація">
-    <a href="#courses">Онлайн-курси</a>
-    <a href="#free-channel">Безкоштовно</a>
-    <a href="#about">Про тренера</a>
-    <a href="#results">Результати</a>
-    <a href="#personal">Персонально</a>
-    <a href="#offline">Офлайн Харків</a>
-    <a href="#faq">Питання</a>
+    <a href="#courses" data-i18n="nav.courses">Онлайн-курси</a>
+    <a href="#free-channel" data-i18n="nav.free">Безкоштовно</a>
+    <a href="#about" data-i18n="nav.about">Про тренера</a>
+    <a href="#results" data-i18n="nav.results">Результати</a>
+    <a href="#personal" data-i18n="nav.personal">Персонально</a>
+    <a href="#offline" data-i18n="nav.offline">Офлайн Харків</a>
+    <a href="#faq" data-i18n="nav.faq">Питання</a>
   </nav>
-  <a class="btn btn-sm" href="#courses">Обрати курс</a>
+  <div class="nav-right">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn is-active" data-lang="uk" aria-pressed="true">UA</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+    <a class="btn btn-sm nav-cta" href="#courses" data-i18n="nav.cta">Обрати курс</a>
+  </div>
 </header>
 
 <main id="top">
@@ -215,21 +222,21 @@
        ======================================================================== -->
   <section class="hero">
     <div class="hero-content">
-      <p class="eyebrow">Онлайн-тренування • Pilates • Body Pump</p>
-      <h1><span class="ul">СИЛЬНЕ ТІЛО.</span><br><span class="red">ВПЕВНЕНА ТИ.</span></h1>
-      <p class="hero-lead">
+      <p class="eyebrow" data-i18n="hero.eyebrow">Онлайн-тренування • Pilates • Body Pump</p>
+      <h1 data-i18n-html="hero.h1"><span class="ul">СИЛЬНЕ ТІЛО.</span><br><span class="red">ВПЕВНЕНА ТИ.</span></h1>
+      <p class="hero-lead" data-i18n="hero.lead">
         Повноцінні 50-хвилинні тренування вдома без жорстких дієт та виснаження. Допомагаю підтягнути фігуру, прибрати живіт, зміцнити спину та відчути контроль над кожним рухом.
       </p>
       <ul class="hero-bullets">
-        <li>Займайся у зручний час</li>
-        <li>Доступ назавжди у Telegram</li>
-        <li>Підходить для дому</li>
+        <li data-i18n="hero.b1">Займайся у зручний час</li>
+        <li data-i18n="hero.b2">Доступ назавжди у Telegram</li>
+        <li data-i18n="hero.b3">Підходить для дому</li>
       </ul>
       <div class="hero-actions">
-        <a class="btn" href="#courses">Обрати онлайн-курс</a>
+        <a class="btn" href="#courses" data-i18n="hero.ctaPrimary">Обрати онлайн-курс</a>
         <a class="btn btn-ghost" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener" data-track="free_tg" data-track-label="hero">
           <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-          Безкоштовний канал: Плаский живіт
+          <span data-i18n="hero.ctaFree">Безкоштовний канал: Плаский живіт</span>
         </a>
       </div>
     </div>
@@ -241,7 +248,7 @@
           <span class="pulse-dot"></span>
           <div>
             <strong>@coach_liz__</strong>
-            <span>Магістр фізичної культури • Дипломований тренер</span>
+            <span data-i18n="hero.badgeSub">Магістр фізичної культури • Дипломований тренер</span>
           </div>
         </div>
       </div>
@@ -254,18 +261,18 @@
   <section id="free-channel" class="lead-magnet-wrap" aria-label="Безкоштовний Telegram-канал">
     <div class="lead-magnet">
       <div>
-        <span class="tag-free">Безкоштовний Telegram-канал</span>
-        <h2>ТРЕНУВАННЯ ДЛЯ <span class="red">ПЛАСКОГО ЖИВОТА</span></h2>
-        <p>
+        <span class="tag-free" data-i18n="free.tag">Безкоштовний Telegram-канал</span>
+        <h2 data-i18n-html="free.h2">ТРЕНУВАННЯ ДЛЯ <span class="red">ПЛАСКОГО ЖИВОТА</span></h2>
+        <p data-i18n="free.desc">
           Не знаєш, з чого почати? Приєднуйся до відкритого Telegram-каналу, куди я регулярно додаю безкоштовні відео тренувань для самостійної проробки вдома — робота з глибокими м’язами живота без зайвого інвентарю.
         </p>
       </div>
       <div class="lead-magnet-cta">
         <a class="btn btn-tg btn-full" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener" data-track="free_tg" data-track-label="banner">
           <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-          Перейти в канал
+          <span data-i18n="free.cta">Перейти в канал</span>
         </a>
-        <span class="lead-magnet-note">Безкоштовно • Нові відео для самостійних занять додаються в канал</span>
+        <span class="lead-magnet-note" data-i18n="free.note">Безкоштовно • Нові відео для самостійних занять додаються в канал</span>
       </div>
     </div>
   </section>
@@ -274,9 +281,9 @@
        4. ONLINE COURSES SHOWCASE
        ======================================================================== -->
   <section id="courses" class="section">
-    <p class="eyebrow">Флагманські програми у записі</p>
-    <h2 class="title"><span class="ul">ОНЛАЙН</span> <span class="red">КУРСИ</span></h2>
-    <p class="sub">
+    <p class="eyebrow" data-i18n="courses.eyebrow">Флагманські програми у записі</p>
+    <h2 class="title" data-i18n-html="courses.h2"><span class="ul">ОНЛАЙН</span> <span class="red">КУРСИ</span></h2>
+    <p class="sub" data-i18n="courses.sub">
       Повноцінні структуровані тренування по 50 хвилин, ніби ти займаєшся зі мною в залі. Спробуй безкоштовне прев’ю кожного курсу в Telegram або забирай повний доступ.
     </p>
 
@@ -285,30 +292,30 @@
       <article class="course-card">
         <div class="course-media">
           <img src="img/dir-pilates.jpg" alt="Pilates Online — курс тренувань Лізи Іванченко" width="800" height="1000" loading="lazy" decoding="async">
-          <span class="course-pill">Постава • Глибокий кор • Сідниці</span>
+          <span class="course-pill" data-i18n="pilates.pill">Постава • Глибокий кор • Сідниці</span>
         </div>
         <div class="course-body">
           <h3>PILATES <span class="red">ONLINE</span></h3>
-          <p class="course-meta">8 тренувань × 50 хв • Запис у HD</p>
+          <p class="course-meta" data-i18n="pilates.meta">8 тренувань × 50 хв • Запис у HD</p>
           <div class="course-specs">
-            <span class="spec-chip">Рівень: будь-який</span>
-            <span class="spec-chip">Інвентар: килимок, гантеля / фітбол</span>
+            <span class="spec-chip" data-i18n="pilates.spec1">Рівень: будь-який</span>
+            <span class="spec-chip" data-i18n="pilates.spec2">Інвентар: килимок, гантеля / фітбол</span>
           </div>
           <ul class="course-list">
-            <li>Активація глибоких м’язів центру та тазового дна</li>
-            <li>Мобільність грудного відділу та зняття напруги зі спини</li>
-            <li>Прицільна робота з ТБС та сідницями</li>
-            <li>Full Body тренування з гантелею, мініболом і фітболом</li>
-            <li>Програма Strong Core &amp; Glutes для підтягнутого силуету</li>
+            <li data-i18n="pilates.l1">Активація глибоких м’язів центру та тазового дна</li>
+            <li data-i18n="pilates.l2">Мобільність грудного відділу та зняття напруги зі спини</li>
+            <li data-i18n="pilates.l3">Прицільна робота з ТБС та сідницями</li>
+            <li data-i18n="pilates.l4">Full Body тренування з гантелею, мініболом і фітболом</li>
+            <li data-i18n="pilates.l5">Програма Strong Core &amp; Glutes для підтягнутого силуету</li>
           </ul>
           <div class="course-footer">
             <div class="course-price-row">
               <span class="course-price" data-price="pilates"><s class="price-old">1290</s><span class="price-arrow" aria-hidden="true">→</span><span class="price-current">990 грн</span><span class="price-note">ціна на старті</span></span>
-              <span class="course-access-note">Доступ у закритому ТГ-каналі</span>
+              <span class="course-access-note" data-i18n="courses.accessNote">Доступ у закритому ТГ-каналі</span>
             </div>
             <div class="course-buttons">
-              <button type="button" class="btn btn-full" data-buy="pilates">Придбати курс</button>
-              <a class="btn btn-ghost btn-full" href="https://t.me/coach_liz_pilates_prv" target="_blank" rel="noopener" data-track="preview_tg" data-track-label="pilates">
+              <button type="button" class="btn btn-full" data-buy="pilates" data-i18n="courses.buyBtn">Придбати курс</button>
+              <a class="btn btn-ghost btn-full" href="https://t.me/coach_liz_pilates_prv" target="_blank" rel="noopener" data-track="preview_tg" data-track-label="pilates" data-i18n="courses.previewBtn">
                 Дивитись прев’ю курсу в Telegram
               </a>
             </div>
@@ -320,30 +327,30 @@
       <article class="course-card">
         <div class="course-media">
           <img src="img/course-pump.jpg" alt="Body Pump Online — силовий курс Лізи Іванченко" width="1280" height="704" loading="lazy" decoding="async">
-          <span class="course-pill">Рельєф • Тонус • Жироспалювання</span>
+          <span class="course-pill" data-i18n="pump.pill">Рельєф • Тонус • Жироспалювання</span>
         </div>
         <div class="course-body">
           <h3>BODY PUMP <span class="red">ONLINE</span></h3>
-          <p class="course-meta">6 тренувань × 50 хв • Драйв під музику</p>
+          <p class="course-meta" data-i18n="pump.meta">6 тренувань × 50 хв • Драйв під музику</p>
           <div class="course-specs">
-            <span class="spec-chip">Рівень: базовий та середній</span>
-            <span class="spec-chip">Інвентар: гантелі або пляшки з водою</span>
+            <span class="spec-chip" data-i18n="pump.spec1">Рівень: базовий та середній</span>
+            <span class="spec-chip" data-i18n="pump.spec2">Інвентар: гантелі або пляшки з водою</span>
           </div>
           <ul class="course-list">
-            <li>Full Body Workout (2 тренування) — комплексне пропрацювання всього тіла</li>
-            <li>Upper Body (2 тренування) — красиві руки, плечі та підтягнута спина</li>
-            <li>ABT: прес, сідниці, ноги (2 тренування) — акцент на нижню частину тіла</li>
-            <li>Висока витрата калорій без виснажливого бігу</li>
-            <li>Чіткий контроль техніки та темпу на кожному підході</li>
+            <li data-i18n="pump.l1">Full Body Workout (2 тренування) — комплексне пропрацювання всього тіла</li>
+            <li data-i18n="pump.l2">Upper Body (2 тренування) — красиві руки, плечі та підтягнута спина</li>
+            <li data-i18n="pump.l3">ABT: прес, сідниці, ноги (2 тренування) — акцент на нижню частину тіла</li>
+            <li data-i18n="pump.l4">Висока витрата калорій без виснажливого бігу</li>
+            <li data-i18n="pump.l5">Чіткий контроль техніки та темпу на кожному підході</li>
           </ul>
           <div class="course-footer">
             <div class="course-price-row">
               <span class="course-price" data-price="bodypump"><s class="price-old">1090</s><span class="price-arrow" aria-hidden="true">→</span><span class="price-current">790 грн</span><span class="price-note">ціна на старті</span></span>
-              <span class="course-access-note">Доступ у закритому ТГ-каналі</span>
+              <span class="course-access-note" data-i18n="courses.accessNote">Доступ у закритому ТГ-каналі</span>
             </div>
             <div class="course-buttons">
-              <button type="button" class="btn btn-full" data-buy="bodypump">Придбати курс</button>
-              <a class="btn btn-ghost btn-full" href="https://t.me/coach_liz_body_pump_prv" target="_blank" rel="noopener" data-track="preview_tg" data-track-label="bodypump">
+              <button type="button" class="btn btn-full" data-buy="bodypump" data-i18n="courses.buyBtn">Придбати курс</button>
+              <a class="btn btn-ghost btn-full" href="https://t.me/coach_liz_body_pump_prv" target="_blank" rel="noopener" data-track="preview_tg" data-track-label="bodypump" data-i18n="courses.previewBtn">
                 Дивитись прев’ю курсу в Telegram
               </a>
             </div>
@@ -358,14 +365,14 @@
        ======================================================================== -->
   <section id="core" class="core-banner">
     <div class="core-inner">
-      <p class="eyebrow">Скоро старт • Лист очікування</p>
+      <p class="eyebrow" data-i18n="core.eyebrow">Скоро старт • Лист очікування</p>
       <h2 class="title"><span class="ul">DEEP</span> <span class="red">CORE</span> CHALLENGE</h2>
-      <p class="desc">
+      <p class="desc" data-i18n="core.desc">
         Спеціалізований курс на підготовку глибоких м’язів кору та пресу — поступово, від простого до складного. Плаский живіт, здорова поперекова зона та впевнений контроль тіла.
       </p>
       <div class="hero-actions">
-        <button type="button" class="btn" data-buy="core">Записатись у лист очікування</button>
-        <a class="btn btn-ghost" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener" data-track="free_tg" data-track-label="core_banner">Безкоштовні відео в каналі</a>
+        <button type="button" class="btn" data-buy="core" data-i18n="core.cta">Записатись у лист очікування</button>
+        <a class="btn btn-ghost" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener" data-track="free_tg" data-track-label="core_banner" data-i18n="core.ctaFree">Безкоштовні відео в каналі</a>
       </div>
     </div>
   </section>
@@ -377,51 +384,51 @@
     <div class="section-inner about-grid">
       <img class="about-photo" src="img/about.jpg" alt="Єлизавета Іванченко — персональний тренер та тренер групових програм" width="941" height="1672" loading="lazy" decoding="async">
       <div>
-        <p class="eyebrow">Хто тебе тренує</p>
-        <h2 class="title"><span class="ul">ПРО</span> <span class="red">МЕНЕ</span></h2>
-        <p class="about-lead">
+        <p class="eyebrow" data-i18n="about.eyebrow">Хто тебе тренує</p>
+        <h2 class="title" data-i18n-html="about.h2"><span class="ul">ПРО</span> <span class="red">МЕНЕ</span></h2>
+        <p class="about-lead" data-i18n="about.lead">
           Привіт! Я Ліза Іванченко — персональний тренер та тренер групових програм.
         </p>
-        <p class="about-text">
+        <p class="about-text" data-i18n="about.p1">
           Мій підхід — це сильне, функціональне та підтягнуте тіло без жорстких дієт і насильства над собою. Я поєдную силові навантаження (Body Pump, TRX) з розумним рухом та пілатесом, щоб ти не просто «спалювала калорії», а отримувала здорову поставу, круглі сідниці, плаский живіт та легкість у спині.
         </p>
-        <p class="about-text">
+        <p class="about-text" data-i18n="about.p2">
           Щодня ділюся розборами техніки, короткими комплексами та закуліссям тренувань у своєму Instagram.
         </p>
 
         <div class="stats-row">
           <div class="stat-item">
-            <strong>50 хв</strong>
-            <span>повноцінний формат кожного уроку</span>
+            <strong data-i18n="about.stat1Val">50 хв</strong>
+            <span data-i18n="about.stat1Lbl">повноцінний формат кожного уроку</span>
           </div>
           <div class="stat-item">
             <strong>24/7</strong>
-            <span>доступ до записів у Telegram</span>
+            <span data-i18n="about.stat2Lbl">доступ до записів у Telegram</span>
           </div>
           <div class="stat-item">
             <strong>100%</strong>
-            <span>фокус на безпечну техніку</span>
+            <span data-i18n="about.stat3Lbl">фокус на безпечну техніку</span>
           </div>
         </div>
 
         <div class="hero-actions about-actions">
-          <a class="btn" href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">Перейти в Instagram @coach_liz__</a>
+          <a class="btn" href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener" data-i18n="about.cta">Перейти в Instagram @coach_liz__</a>
         </div>
       </div>
     </div>
 
     <div id="education" class="section-inner edu-block">
-      <p class="eyebrow">Кваліфікація та навчання</p>
-      <h3 class="edu-title"><span class="ul">ОСВІТА</span> ТА <span class="red">СЕРТИФІКАТИ</span></h3>
-      <p class="edu-summary">Магістр фізичної культури (диплом з відзнакою) + 6 сертифікатів</p>
-      <p class="edu-sub">Постійно навчаюсь, щоб тренування були не лише ефективними, а й безпечними.</p>
+      <p class="eyebrow" data-i18n="edu.eyebrow">Кваліфікація та навчання</p>
+      <h3 class="edu-title" data-i18n-html="edu.h3"><span class="ul">ОСВІТА</span> ТА <span class="red">СЕРТИФІКАТИ</span></h3>
+      <p class="edu-summary" data-i18n="edu.summary">Магістр фізичної культури (диплом з відзнакою) + 6 сертифікатів</p>
+      <p class="edu-sub" data-i18n="edu.sub">Постійно навчаюсь, щоб тренування були не лише ефективними, а й безпечними.</p>
 
       <div class="certs-gallery" aria-label="Диплом та сертифікати">
         <figure class="cert-card cert-card-featured">
           <button type="button" class="cert-thumb-btn" data-zoom-trigger aria-label="Відкрити диплом магістра ХНПУ ім. Г. С. Сковороди">
             <img src="img/certs/2020_magistr_hnpu_skovorody.jpg" alt="Диплом магістра з відзнакою — ХНПУ імені Г. С. Сковороди (2020)" width="1200" height="847" loading="lazy" decoding="async">
           </button>
-          <figcaption class="cert-caption">
+          <figcaption class="cert-caption" data-i18n-html="edu.cert1">
             <strong>2020 · Диплом магістра з відзнакою</strong>
             ХНПУ ім. Г. С. Сковороди · Середня освіта (Фізична культура)
           </figcaption>
@@ -431,7 +438,7 @@
           <button type="button" class="cert-thumb-btn" data-zoom-trigger aria-label="Відкрити сертифікат Разом Rehab">
             <img src="img/certs/2025-06_razom-rehab-breathing-lbp.jpg" alt="Сертифікат Разом Rehab — дихальні вправи при хронічному болю в попереку (2025)" width="1200" height="847" loading="lazy" decoding="async">
           </button>
-          <figcaption class="cert-caption">
+          <figcaption class="cert-caption" data-i18n-html="edu.cert2">
             <strong>2025 · Об’єднання фізичних терапевтів «Разом Rehab»</strong>
             Дихальні вправи при хронічному болю в попереку (CLBP) · 9 ак. год
           </figcaption>
@@ -441,7 +448,7 @@
           <button type="button" class="cert-thumb-btn" data-zoom-trigger aria-label="Відкрити сертифікат For Fit Academy Release and Activation">
             <img src="img/certs/2023-10_release-and-activation.jpg" alt="Сертифікат For Fit Academy — Release and Activation (2023)" width="1200" height="829" loading="lazy" decoding="async">
           </button>
-          <figcaption class="cert-caption">
+          <figcaption class="cert-caption" data-i18n-html="edu.cert3">
             <strong>2023 · Release and Activation</strong>
             For Fit Academy (EREPS / EuropeActive)
           </figcaption>
@@ -451,7 +458,7 @@
           <button type="button" class="cert-thumb-btn" data-zoom-trigger aria-label="Відкрити сертифікат For Fit Academy Strength and Correction Upper Body">
             <img src="img/certs/2023-05_strength-correction-upper-body.jpg" alt="Сертифікат For Fit Academy — Strength and Correction: Upper Body (2023)" width="1200" height="748" loading="lazy" decoding="async">
           </button>
-          <figcaption class="cert-caption">
+          <figcaption class="cert-caption" data-i18n-html="edu.cert4">
             <strong>2023 · Strength &amp; Correction: Upper Body</strong>
             For Fit Academy (EREPS / EuropeActive)
           </figcaption>
@@ -461,7 +468,7 @@
           <button type="button" class="cert-thumb-btn" data-zoom-trigger aria-label="Відкрити сертифікат For Fit Academy Pattern's Training">
             <img src="img/certs/2023-04_patterns-training.jpg" alt="Сертифікат For Fit Academy — Pattern’s Training (2023)" width="1200" height="748" loading="lazy" decoding="async">
           </button>
-          <figcaption class="cert-caption">
+          <figcaption class="cert-caption" data-i18n-html="edu.cert5">
             <strong>2023 · Pattern’s Training</strong>
             For Fit Academy (EREPS / EuropeActive)
           </figcaption>
@@ -471,7 +478,7 @@
           <button type="button" class="cert-thumb-btn" data-zoom-trigger aria-label="Відкрити сертифікат For Fit Academy Strength with Free Weight">
             <img src="img/certs/2023-04_strength-free-weight.jpg" alt="Сертифікат For Fit Academy — Strength with Free Weight (2023)" width="1200" height="748" loading="lazy" decoding="async">
           </button>
-          <figcaption class="cert-caption">
+          <figcaption class="cert-caption" data-i18n-html="edu.cert6">
             <strong>2023 · Strength with Free Weight</strong>
             For Fit Academy (EREPS / EuropeActive)
           </figcaption>
@@ -481,7 +488,7 @@
           <button type="button" class="cert-thumb-btn" data-zoom-trigger aria-label="Відкрити сертифікат For Fit Academy Functional Training">
             <img src="img/certs/2023-02_functional-training.jpg" alt="Сертифікат For Fit Academy — Functional Training / Power Functional (2023)" width="1200" height="748" loading="lazy" decoding="async">
           </button>
-          <figcaption class="cert-caption">
+          <figcaption class="cert-caption" data-i18n-html="edu.cert7">
             <strong>2023 · Functional / Power Functional</strong>
             For Fit Academy (EREPS / EuropeActive)
           </figcaption>
@@ -489,11 +496,11 @@
       </div>
 
       <div class="swipe-hint" aria-hidden="true">
-        <span>Натисни на документ, щоб збільшити</span>
-        <span>Гортай →</span>
+        <span data-i18n="edu.zoomHint">Натисни на документ, щоб збільшити</span>
+        <span data-i18n="edu.swipe">Гортай →</span>
       </div>
 
-      <p class="edu-note">Диплом і сертифікати 2023 року видані на дівоче прізвище: Толубенко.</p>
+      <p class="edu-note" data-i18n="edu.note">Диплом і сертифікати 2023 року видані на дівоче прізвище: Толубенко.</p>
     </div>
   </section>
 
@@ -501,9 +508,9 @@
        7. SOCIAL PROOF / REAL RESULTS CASES
        ======================================================================== -->
   <section id="results" class="section" aria-label="Результати дівчат">
-    <p class="eyebrow">Реальні кейси</p>
-    <h2 class="title"><span class="ul">РЕЗУЛЬТАТИ</span> <span class="red">ДІВЧАТ</span></h2>
-    <p class="sub">Реальні зміни моїх підопічних на персональних тренуваннях. Фото опубліковано зі згоди учасниць.</p>
+    <p class="eyebrow" data-i18n="results.eyebrow">Реальні кейси</p>
+    <h2 class="title" data-i18n-html="results.h2"><span class="ul">РЕЗУЛЬТАТИ</span> <span class="red">ДІВЧАТ</span></h2>
+    <p class="sub" data-i18n="results.sub">Реальні зміни моїх підопічних на персональних тренуваннях. Фото опубліковано зі згоди учасниць.</p>
 
     <div class="cases-grid" id="casesCarousel">
       <!-- CASE 1 -->
@@ -512,24 +519,24 @@
           <button type="button" class="case-media-btn" data-zoom-trigger aria-label="Збільшити фото кейсу">
             <img class="is-contain" src="img/cases/case1_25_postpartum.jpg" alt="Кейс 1: відновлення після вагітності за 4 місяці — ДО та ПІСЛЯ" width="675" height="1200" loading="lazy" decoding="async" data-case-img>
           </button>
-          <span class="case-ba-pill case-ba-before">ДО</span>
-          <span class="case-ba-pill case-ba-after">ПІСЛЯ</span>
+          <span class="case-ba-pill case-ba-before" data-i18n="results.before">ДО</span>
+          <span class="case-ba-pill case-ba-after" data-i18n="results.after">ПІСЛЯ</span>
           <span class="case-zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
         </div>
         <div class="case-tabs" role="tablist" aria-label="Фото кейсу 1">
-          <button type="button" class="case-tab is-active" role="tab" aria-selected="true" data-case-src="img/cases/case1_25_postpartum.jpg" data-case-alt="Кейс 1: відновлення після вагітності за 4 місяці — ДО та ПІСЛЯ" data-case-contain="true">Після пологів</button>
-          <button type="button" class="case-tab" role="tab" aria-selected="false" data-case-src="img/cases/case1_24_side.jpg" data-case-alt="Кейс 1, етап 1: профіль — силові тренування в залі ДО та ПІСЛЯ" data-case-contain="false">Профіль</button>
-          <button type="button" class="case-tab" role="tab" aria-selected="false" data-case-src="img/cases/case1_24_back.jpg" data-case-alt="Кейс 1, етап 1: спина — силові тренування в залі ДО та ПІСЛЯ" data-case-contain="false">Спина</button>
+          <button type="button" class="case-tab is-active" role="tab" aria-selected="true" data-case-src="img/cases/case1_25_postpartum.jpg" data-case-alt="Кейс 1: відновлення після вагітності за 4 місяці — ДО та ПІСЛЯ" data-case-contain="true" data-i18n="results.tabPostpartum">Після пологів</button>
+          <button type="button" class="case-tab" role="tab" aria-selected="false" data-case-src="img/cases/case1_24_side.jpg" data-case-alt="Кейс 1, етап 1: профіль — силові тренування в залі ДО та ПІСЛЯ" data-case-contain="false" data-i18n="results.tabSide">Профіль</button>
+          <button type="button" class="case-tab" role="tab" aria-selected="false" data-case-src="img/cases/case1_24_back.jpg" data-case-alt="Кейс 1, етап 1: спина — силові тренування в залі ДО та ПІСЛЯ" data-case-contain="false" data-i18n="results.tabBack">Спина</button>
         </div>
         <div class="case-body">
-          <p class="case-meta">24 → 25 років · Персональні тренування в залі</p>
-          <h3>ПОВЕРНУЛАСЬ ПІСЛЯ <span class="red">ВАГІТНОСТІ</span></h3>
+          <p class="case-meta" data-i18n="results.case1Meta">24 → 25 років · Персональні тренування в залі</p>
+          <h3 data-i18n-html="results.case1H3">ПОВЕРНУЛАСЬ ПІСЛЯ <span class="red">ВАГІТНОСТІ</span></h3>
           <div class="case-desc" data-case-desc>
-            <p><strong>Етап 1. Сила і форма.</strong> Силові тренування в тренажерному залі: підтягнуті сідниці й ноги, рельєфніша спина.</p>
-            <p><strong>Етап 2. Після вагітності.</strong> 4 місяці (27.11.24 → 10.04.25). Пілатес для відновлення глибокого кору та тазового дна, далі поступове додавання силових. Живіт після вагітності пішов, постава вирівнялась, форма повернулась.</p>
-            <p class="case-quote">Після пологів вона повернулась тренуватися саме до мене. Для мене це найкращий відгук.</p>
+            <p data-i18n-html="results.case1P1"><strong>Етап 1. Сила і форма.</strong> Силові тренування в тренажерному залі: підтягнуті сідниці й ноги, рельєфніша спина.</p>
+            <p data-i18n-html="results.case1P2"><strong>Етап 2. Після вагітності.</strong> 4 місяці (27.11.24 → 10.04.25). Пілатес для відновлення глибокого кору та тазового дна, далі поступове додавання силових. Живіт після вагітності пішов, постава вирівнялась, форма повернулась.</p>
+            <p class="case-quote" data-i18n="results.case1Quote">Після пологів вона повернулась тренуватися саме до мене. Для мене це найкращий відгук.</p>
           </div>
-          <button type="button" class="case-more-btn" data-case-more aria-expanded="false">Детальніше</button>
+          <button type="button" class="case-more-btn" data-case-more aria-expanded="false" data-i18n="results.more">Детальніше</button>
         </div>
       </article>
 
@@ -539,21 +546,21 @@
           <button type="button" class="case-media-btn" data-zoom-trigger aria-label="Збільшити фото кейсу">
             <img src="img/cases/case2_34_side.jpg" alt="Кейс 2: постава і рух за 5 місяців (профіль) — ДО та ПІСЛЯ" width="1200" height="1200" loading="lazy" decoding="async" data-case-img>
           </button>
-          <span class="case-ba-pill case-ba-before">ДО</span>
-          <span class="case-ba-pill case-ba-after">ПІСЛЯ</span>
+          <span class="case-ba-pill case-ba-before" data-i18n="results.before">ДО</span>
+          <span class="case-ba-pill case-ba-after" data-i18n="results.after">ПІСЛЯ</span>
           <span class="case-zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
         </div>
         <div class="case-tabs" role="tablist" aria-label="Фото кейсу 2">
-          <button type="button" class="case-tab is-active" role="tab" aria-selected="true" data-case-src="img/cases/case2_34_side.jpg" data-case-alt="Кейс 2: постава і рух за 5 місяців (профіль) — ДО та ПІСЛЯ" data-case-contain="false">Профіль</button>
-          <button type="button" class="case-tab" role="tab" aria-selected="false" data-case-src="img/cases/case2_34_back.jpg" data-case-alt="Кейс 2: постава і рух за 5 місяців (спина) — ДО та ПІСЛЯ" data-case-contain="false">Спина</button>
+          <button type="button" class="case-tab is-active" role="tab" aria-selected="true" data-case-src="img/cases/case2_34_side.jpg" data-case-alt="Кейс 2: постава і рух за 5 місяців (профіль) — ДО та ПІСЛЯ" data-case-contain="false" data-i18n="results.tabSide">Профіль</button>
+          <button type="button" class="case-tab" role="tab" aria-selected="false" data-case-src="img/cases/case2_34_back.jpg" data-case-alt="Кейс 2: постава і рух за 5 місяців (спина) — ДО та ПІСЛЯ" data-case-contain="false" data-i18n="results.tabBack">Спина</button>
         </div>
         <div class="case-body">
-          <p class="case-meta">34 роки · 5 місяців · Персональні тренування в залі</p>
-          <h3>ПОСТАВА <span class="red">І РУХ</span></h3>
+          <p class="case-meta" data-i18n="results.case2Meta">34 роки · 5 місяців · Персональні тренування в залі</p>
+          <h3 data-i18n-html="results.case2H3">ПОСТАВА <span class="red">І РУХ</span></h3>
           <div class="case-desc" data-case-desc>
-            <p>Корекція рухових патернів, робота над поставою та силові тренування. Результат: розкриті плечі, рівна спина, підтягнутий живіт і сідниці.</p>
+            <p data-i18n="results.case2Desc">Корекція рухових патернів, робота над поставою та силові тренування. Результат: розкриті плечі, рівна спина, підтягнутий живіт і сідниці.</p>
           </div>
-          <button type="button" class="case-more-btn" data-case-more aria-expanded="false">Детальніше</button>
+          <button type="button" class="case-more-btn" data-case-more aria-expanded="false" data-i18n="results.more">Детальніше</button>
         </div>
       </article>
 
@@ -563,18 +570,18 @@
           <button type="button" class="case-media-btn" data-zoom-trigger aria-label="Збільшити фото кейсу">
             <img src="img/cases/case3_44_side.jpg" alt="Кейс 3: сила і мобільність у 44 роки за 10 місяців — ДО та ПІСЛЯ" width="1200" height="1200" loading="lazy" decoding="async" data-case-img>
           </button>
-          <span class="case-ba-pill case-ba-before">ДО</span>
-          <span class="case-ba-pill case-ba-after">ПІСЛЯ</span>
+          <span class="case-ba-pill case-ba-before" data-i18n="results.before">ДО</span>
+          <span class="case-ba-pill case-ba-after" data-i18n="results.after">ПІСЛЯ</span>
           <span class="case-zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
         </div>
         <div class="case-body">
-          <p class="case-meta">44 роки · 10 місяців · Персональні тренування в залі</p>
-          <h3>СИЛА І МОБІЛЬНІСТЬ <span class="red">У 44</span></h3>
+          <p class="case-meta" data-i18n="results.case3Meta">44 роки · 10 місяців · Персональні тренування в залі</p>
+          <h3 data-i18n-html="results.case3H3">СИЛА І МОБІЛЬНІСТЬ <span class="red">У 44</span></h3>
           <div class="case-desc" data-case-desc>
-            <p>Силові тренування в залі й тренування на мобільність з обтяженням. Результат: рівніша постава, сильніші ноги та сідниці, підтягнутий силует.</p>
-            <p class="case-quote">Почати ніколи не пізно, і тіло відповідає на регулярну роботу в будь-якому віці.</p>
+            <p data-i18n="results.case3Desc">Силові тренування в залі й тренування на мобільність з обтяженням. Результат: рівніша постава, сильніші ноги та сідниці, підтягнутий силует.</p>
+            <p class="case-quote" data-i18n="results.case3Quote">Почати ніколи не пізно, і тіло відповідає на регулярну роботу в будь-якому віці.</p>
           </div>
-          <button type="button" class="case-more-btn" data-case-more aria-expanded="false">Детальніше</button>
+          <button type="button" class="case-more-btn" data-case-more aria-expanded="false" data-i18n="results.more">Детальніше</button>
         </div>
       </article>
 
@@ -584,17 +591,17 @@
           <button type="button" class="case-media-btn" data-zoom-trigger aria-label="Збільшити фото кейсу">
             <img src="img/cases/case4_ira_44_side.jpg" alt="Кейс 4: Іра, 44 роки — 6 місяців пілатесу, ДО та ПІСЛЯ" width="1200" height="1200" loading="lazy" decoding="async" data-case-img>
           </button>
-          <span class="case-ba-pill case-ba-before">ДО</span>
-          <span class="case-ba-pill case-ba-after">ПІСЛЯ</span>
+          <span class="case-ba-pill case-ba-before" data-i18n="results.before">ДО</span>
+          <span class="case-ba-pill case-ba-after" data-i18n="results.after">ПІСЛЯ</span>
           <span class="case-zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
         </div>
         <div class="case-body">
-          <p class="case-meta">Іра, 44 роки · 6 місяців · Пілатес</p>
-          <h3>ІРА: ПІЛАТЕС І СІДНИЦІ, <span class="red">ЯКІ «НЕ ПРАЦЮВАЛИ»</span></h3>
+          <p class="case-meta" data-i18n="results.case4Meta">Іра, 44 роки · 6 місяців · Пілатес</p>
+          <h3 data-i18n-html="results.case4H3">ІРА: ПІЛАТЕС І СІДНИЦІ, <span class="red">ЯКІ «НЕ ПРАЦЮВАЛИ»</span></h3>
           <div class="case-desc" data-case-desc>
-            <p>Пілатес, робота з глибоким кором і активація сідниць, які до цього не включались у рух. Результат: рівна постава, підтягнутий живіт, сідниці отримали форму, а ноги — тонус.</p>
+            <p data-i18n="results.case4Desc">Пілатес, робота з глибоким кором і активація сідниць, які до цього не включались у рух. Результат: рівна постава, підтягнутий живіт, сідниці отримали форму, а ноги — тонус.</p>
           </div>
-          <button type="button" class="case-more-btn" data-case-more aria-expanded="false">Детальніше</button>
+          <button type="button" class="case-more-btn" data-case-more aria-expanded="false" data-i18n="results.more">Детальніше</button>
         </div>
       </article>
     </div>
@@ -606,10 +613,10 @@
         <button type="button" class="cases-dot" data-case-dot="2" aria-label="Кейс 3"></button>
         <button type="button" class="cases-dot" data-case-dot="3" aria-label="Кейс 4"></button>
       </div>
-      <span class="cases-swipe-label" aria-hidden="true">Гортай →</span>
+      <span class="cases-swipe-label" aria-hidden="true" data-i18n="results.swipe">Гортай →</span>
     </div>
 
-    <p class="cases-disclaimer">
+    <p class="cases-disclaimer" data-i18n="results.disclaimer">
       Результати індивідуальні й залежать від регулярності тренувань, харчування та вихідних даних.
     </p>
   </section>
@@ -618,27 +625,27 @@
        8. PERSONAL COACHING
        ======================================================================== -->
   <section id="personal" class="section section-tight-top">
-    <p class="eyebrow">Індивідуальний супровід</p>
-    <h2 class="title"><span class="ul">ПЕРСОНАЛЬНО</span> <span class="red">З ЛІЗОЮ</span></h2>
-    <p class="sub">Якщо потрібен індивідуальний розбір техніки, робота з особливостями спини чи відновлення після пологів.</p>
+    <p class="eyebrow" data-i18n="personal.eyebrow">Індивідуальний супровід</p>
+    <h2 class="title" data-i18n-html="personal.h2"><span class="ul">ПЕРСОНАЛЬНО</span> <span class="red">З ЛІЗОЮ</span></h2>
+    <p class="sub" data-i18n="personal.sub">Якщо потрібен індивідуальний розбір техніки, робота з особливостями спини чи відновлення після пологів.</p>
 
     <div class="grid3">
       <article class="feature-card">
-        <h3>Онлайн 1:1</h3>
-        <p>Персональні тренування по відеозв’язку. Бачу твою техніку в реальному часі та одразу коригую кожен рух під твою ціль.</p>
+        <h3 data-i18n="personal.c1Title">Онлайн 1:1</h3>
+        <p data-i18n="personal.c1Desc">Персональні тренування по відеозв’язку. Бачу твою техніку в реальному часі та одразу коригую кожен рух під твою ціль.</p>
       </article>
       <article class="feature-card">
-        <h3>План з відео</h3>
-        <p>Індивідуальна програма для занять вдома або в тренажерному залі з детальними відеоприкладами кожної вправи.</p>
+        <h3 data-i18n="personal.c2Title">План з відео</h3>
+        <p data-i18n="personal.c2Desc">Індивідуальна програма для занять вдома або в тренажерному залі з детальними відеоприкладами кожної вправи.</p>
       </article>
       <article class="feature-card">
-        <h3>Відновлення після пологів</h3>
-        <p>М’яка та безпечна робота з тазовим дном, діастазом і глибоким кором після дозволу лікаря.</p>
+        <h3 data-i18n="personal.c3Title">Відновлення після пологів</h3>
+        <p data-i18n="personal.c3Desc">М’яка та безпечна робота з тазовим дном, діастазом і глибоким кором після дозволу лікаря.</p>
       </article>
     </div>
 
     <div class="section-cta">
-      <button type="button" class="btn" data-buy="personal">Підібрати персональний формат</button>
+      <button type="button" class="btn" data-buy="personal" data-i18n="personal.cta">Підібрати персональний формат</button>
     </div>
   </section>
 
@@ -647,48 +654,48 @@
        ======================================================================== -->
   <section id="offline" class="section dark">
     <div class="section-inner">
-      <p class="eyebrow">Офлайн-практика у Харкові</p>
-      <h2 class="title"><span class="ul">ГРУПОВІ</span> <span class="red">ТРЕНУВАННЯ</span></h2>
-      <p class="sub">Живеш у Харкові? Приходь на офлайн-заняття у фітнес-клуби — підберу навантаження під твій рівень.</p>
+      <p class="eyebrow" data-i18n="offline.eyebrow">Офлайн-практика у Харкові</p>
+      <h2 class="title" data-i18n-html="offline.h2"><span class="ul">ГРУПОВІ</span> <span class="red">ТРЕНУВАННЯ</span></h2>
+      <p class="sub" data-i18n="offline.sub">Живеш у Харкові? Приходь на офлайн-заняття у фітнес-клуби — підберу навантаження під твій рівень.</p>
 
       <div class="dir-grid">
         <article class="dir-card">
           <img src="img/dir-step.jpg" alt="Functional Step — групові тренування у Харкові" width="800" height="1000" loading="lazy" decoding="async">
           <h3>FUNCTIONAL <span class="red">STEP</span></h3>
-          <p>Витривалість, координація та драйв на степ-платформі.</p>
+          <p data-i18n="offline.d1Desc">Витривалість, координація та драйв на степ-платформі.</p>
         </article>
         <article class="dir-card">
           <img src="img/dir-pilates.jpg" alt="Pilates — групові тренування у Харкові" width="800" height="1000" loading="lazy" decoding="async">
           <h3>PILATES</h3>
-          <p>Активація м’язів центру, постава та контроль руху.</p>
+          <p data-i18n="offline.d2Desc">Активація м’язів центру, постава та контроль руху.</p>
         </article>
         <article class="dir-card">
           <img src="img/dir-group.jpg" alt="TRX та Інтенсив — групові тренування у Харкові" width="800" height="1000" loading="lazy" decoding="async">
-          <h3>TRX <span class="red">&amp; ІНТЕНСИВ</span></h3>
-          <p>Сила, тонус і енергія групи. Підходить і новачкам.</p>
+          <h3 data-i18n-html="offline.d3H3">TRX <span class="red">&amp; ІНТЕНСИВ</span></h3>
+          <p data-i18n="offline.d3Desc">Сила, тонус і енергія групи. Підходить і новачкам.</p>
         </article>
         <article class="dir-card">
           <img src="img/dir-pump.jpg" alt="Body Pump — силові тренування зі штангою у Харкові" width="800" height="1002" loading="lazy" decoding="async">
           <h3>BODY <span class="red">PUMP</span></h3>
-          <p>Силове тренування зі штангою під музику для рельєфу.</p>
+          <p data-i18n="offline.d4Desc">Силове тренування зі штангою під музику для рельєфу.</p>
         </article>
       </div>
 
       <div class="clubs-grid">
         <div class="club-box">
-          <h3>Gym4Fit <span class="red">Салтівка</span></h3>
+          <h3 data-i18n-html="offline.gym4fitH3">Gym4Fit <span class="red">Салтівка</span></h3>
           <table class="schedule">
-            <tr><th>Вт / Чт</th><td>17:00</td><td>TRX</td></tr>
+            <tr><th data-i18n="offline.dayTueThu">Вт / Чт</th><td>17:00</td><td>TRX</td></tr>
             <tr><th></th><td>18:00</td><td>Pilates</td></tr>
             <tr><th></th><td>19:00</td><td>Body Pump</td></tr>
-            <tr><th>Сб</th><td>10:00</td><td>TRX</td></tr>
+            <tr><th data-i18n="offline.daySat">Сб</th><td>10:00</td><td>TRX</td></tr>
             <tr><th></th><td>17:30</td><td>Functional Training</td></tr>
           </table>
-          <button type="button" class="btn btn-sm" data-buy="offline_gym4fit">Записатись у Gym4Fit</button>
+          <button type="button" class="btn btn-sm" data-buy="offline_gym4fit" data-i18n="offline.gym4fitCta">Записатись у Gym4Fit</button>
         </div>
 
         <div class="club-box">
-          <h3>Клуб <span class="red">Тетра</span></h3>
+          <h3 data-i18n-html="offline.tetraH3">Клуб <span class="red">Тетра</span></h3>
           <ul class="tags">
             <li>Body Pump</li>
             <li>Morning Workout</li>
@@ -696,10 +703,10 @@
             <li>Cycle</li>
             <li>Functional Step</li>
           </ul>
-          <p class="club-note">
+          <p class="club-note" data-i18n="offline.tetraNote">
             Актуальний розклад та запис на тренування в Тетрі — через особисті повідомлення в Telegram або Instagram.
           </p>
-          <button type="button" class="btn btn-ghost btn-sm" data-buy="offline_tetra">Дізнатись розклад у Тетрі</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-buy="offline_tetra" data-i18n="offline.tetraCta">Дізнатись розклад у Тетрі</button>
         </div>
       </div>
     </div>
@@ -709,35 +716,35 @@
        10. FAQ ACCORDION (OBJECTION HANDLING + SEO SCHEMA MATCH)
        ======================================================================== -->
   <section id="faq" class="section">
-    <p class="eyebrow">Відповіді на запитання</p>
-    <h2 class="title"><span class="ul">ЧАСТІ</span> <span class="red">ПИТАННЯ</span></h2>
-    <p class="sub">Все, що варто знати перед стартом онлайн-тренувань.</p>
+    <p class="eyebrow" data-i18n="faq.eyebrow">Відповіді на запитання</p>
+    <h2 class="title" data-i18n-html="faq.h2"><span class="ul">ЧАСТІ</span> <span class="red">ПИТАННЯ</span></h2>
+    <p class="sub" data-i18n="faq.sub">Все, що варто знати перед стартом онлайн-тренувань.</p>
 
     <div class="faq-list">
       <details class="faq-item" open>
-        <summary>Чи підійдуть онлайн-курси, якщо я новачок або давно не тренувалась?</summary>
-        <div class="faq-answer">
+        <summary data-i18n="faq.q1">Чи підійдуть онлайн-курси, якщо я новачок або давно не тренувалась?</summary>
+        <div class="faq-answer" data-i18n="faq.a1">
           Так, абсолютно. У кожному уроці я детально проговорюю техніку безпеки та показую варіанти спрощення вправ. Ти можеш ставити відео на паузу, відпочивати у своєму ритмі та поступово збільшувати навантаження.
         </div>
       </details>
 
       <details class="faq-item">
-        <summary>Який інвентар потрібен для занять вдома?</summary>
-        <div class="faq-answer">
+        <summary data-i18n="faq.q2">Який інвентар потрібен для занять вдома?</summary>
+        <div class="faq-answer" data-i18n-html="faq.a2">
           Для старту достатньо звичайного фітнес-килимка. У частині уроків <strong>Pilates</strong> використовуються легкі гантелі, мінібол або фітбол (можна замінити подушкою чи м’ячем). Для <strong>Body Pump</strong> знадобляться гантелі або звичайні пляшки з водою по 1.5–2 л.
         </div>
       </details>
 
       <details class="faq-item">
-        <summary>Як відбувається оплата та відкриття доступу до курсу?</summary>
-        <div class="faq-answer">
+        <summary data-i18n="faq.q3">Як відбувається оплата та відкриття доступу до курсу?</summary>
+        <div class="faq-answer" data-i18n="faq.a3">
           Натискай кнопку «Придбати курс» та переходь у Telegram або Instagram Direct — я надішлю реквізити та додам тебе в закритий канал курсу протягом кількох хвилин після оплати.
         </div>
       </details>
 
       <details class="faq-item">
-        <summary>Де знаходяться уроки і скільки часу діє доступ?</summary>
-        <div class="faq-answer">
+        <summary data-i18n="faq.q4">Де знаходяться уроки і скільки часу діє доступ?</summary>
+        <div class="faq-answer" data-i18n="faq.a4">
           Усі тренування завантажені у високій якості в закритий Telegram-канал зі зручною навігацією. Доступ залишається з тобою назавжди — ти можеш проходити курс повторно у будь-який зручний час.
         </div>
       </details>
@@ -750,23 +757,23 @@
      11. FOOTER
      ======================================================================== -->
 <footer class="footer">
-  <a class="logo" href="#top">ЛІЗА <span>ІВАНЧЕНКО</span></a>
+  <a class="logo" href="#top" data-i18n-html="brand.logo">ЛІЗА <span>ІВАНЧЕНКО</span></a>
   <div class="footer-links">
     <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">Instagram @coach_liz__</a>
-    <a href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener">Безкоштовний канал</a>
-    <a href="https://t.me/coach_liz_pilates_prv" target="_blank" rel="noopener">Прев’ю Pilates</a>
-    <a href="https://t.me/coach_liz_body_pump_prv" target="_blank" rel="noopener">Прев’ю Body Pump</a>
-    <a href="offer.html">Умови доступу до онлайн-курсів</a>
+    <a href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener" data-i18n="footer.free">Безкоштовний канал</a>
+    <a href="https://t.me/coach_liz_pilates_prv" target="_blank" rel="noopener" data-i18n="footer.prevPilates">Прев’ю Pilates</a>
+    <a href="https://t.me/coach_liz_body_pump_prv" target="_blank" rel="noopener" data-i18n="footer.prevPump">Прев’ю Body Pump</a>
+    <a href="offer.html" data-local-link data-i18n="footer.terms">Умови доступу до онлайн-курсів</a>
   </div>
-  <p class="footer-copy">© 2026 Ліза Іванченко. Усі права захищені.</p>
+  <p class="footer-copy" data-i18n="footer.copy">© 2026 Ліза Іванченко. Усі права захищені.</p>
 </footer>
 
 <!-- ========================================================================
      12. STICKY MOBILE BOTTOM BAR
      ======================================================================== -->
 <div class="sticky-mobile-bar" id="stickyBar">
-  <a class="btn" href="#courses">Обрати курс</a>
-  <a class="btn btn-tg" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener" data-track="free_tg" data-track-label="sticky_bar">Безкоштовний канал</a>
+  <a class="btn" href="#courses" data-i18n="sticky.choose">Обрати курс</a>
+  <a class="btn btn-tg" href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener" data-track="free_tg" data-track-label="sticky_bar" data-i18n="sticky.free">Безкоштовний канал</a>
 </div>
 
 <!-- ========================================================================
@@ -812,13 +819,13 @@
 
       <a class="btn btn-dark btn-full" id="modalIgLink" href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">
         <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        Написати в Instagram Direct
+        <span data-i18n="modal.igBtn">Написати в Instagram Direct</span>
       </a>
     </div>
 
     <div class="copy-helper">
       <span id="copyPreviewText">«Привіт! Хочу доступ до курсу Pilates Online»</span>
-      <button type="button" class="copy-btn" id="copyMsgBtn">Скопіювати текст</button>
+      <button type="button" class="copy-btn" id="copyMsgBtn" data-i18n="modal.copyBtn">Скопіювати текст</button>
     </div>
   </div>
 </div>
@@ -833,8 +840,9 @@
   </figure>
 </div>
 
-<script src="config.js?v=20261207"></script>
-<script src="app.js?v=20261207"></script>
+<script src="config.js?v=20261207b"></script>
+<script src="i18n.js?v=20261207b"></script>
+<script src="app.js?v=20261207b"></script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1663168182155294&ev=PageView&noscript=1" alt=""></noscript>
 </body>
 </html>

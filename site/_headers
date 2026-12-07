@@ -12,5 +12,8 @@
 /app.js
   Cache-Control: public, max-age=86400
 
+/i18n.js
+  Cache-Control: public, max-age=86400
+
 /config.js
   Cache-Control: public, max-age=3600

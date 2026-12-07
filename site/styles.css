@@ -206,8 +206,8 @@ h1, h2, h3, .logo, .display-font {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 12px 20px;
+  gap: 10px;
+  padding: 10px 14px;
   background: rgba(23, 17, 15, 0.94);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -215,16 +215,30 @@ h1, h2, h3, .logo, .display-font {
   border-bottom: 1px solid var(--line-dark);
 }
 
-@media (min-width: 960px) {
+@media (min-width: 600px) {
   .nav {
+    gap: 16px;
+    padding: 12px 20px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .nav {
+    gap: 20px;
     padding: 14px 32px;
   }
 }
 
 .logo {
-  font-size: 24px;
+  font-size: 19px;
   text-decoration: none;
   white-space: nowrap;
+}
+
+@media (min-width: 480px) {
+  .logo {
+    font-size: 24px;
+  }
 }
 
 .logo span {
@@ -233,12 +247,13 @@ h1, h2, h3, .logo, .display-font {
 
 .nav-links {
   display: none;
-  gap: 22px;
+  gap: 18px;
   font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1100px) {
   .nav-links {
     display: flex;
   }
@@ -253,6 +268,68 @@ h1, h2, h3, .logo, .display-font {
 .nav-links a:hover {
   opacity: 1;
   color: var(--red);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 600px) {
+  .nav-right {
+    gap: 12px;
+  }
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 248, 239, 0.08);
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.lang-btn {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 5px 7px;
+  min-height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 248, 239, 0.72);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.lang-btn:hover {
+  color: #fff;
+}
+
+.lang-btn.is-active {
+  background: var(--red);
+  color: #fff;
+}
+
+.nav-cta {
+  padding: 8px 12px;
+  font-size: 12px;
+  min-height: 34px;
+  white-space: nowrap;
+}
+
+@media (min-width: 480px) {
+  .nav-cta {
+    padding: 10px 18px;
+    font-size: 14px;
+    min-height: 40px;
+  }
 }
 
 /* ==========================================================================

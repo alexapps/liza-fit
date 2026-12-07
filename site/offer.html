@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uk">
+<html lang="uk" data-page="offer">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,95 +11,103 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wdth,wght@0,75..100,400..800;1,75..100,700..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261207">
+  <link rel="stylesheet" href="styles.css?v=20261207b">
 </head>
 <body>
 
 <header class="nav">
-  <a class="logo" href="index.html">ЛІЗА <span>ІВАНЧЕНКО</span></a>
-  <a class="btn btn-sm btn-ghost" href="index.html">На головну</a>
+  <a class="logo" href="index.html" data-local-link data-i18n-html="brand.logo">ЛІЗА <span>ІВАНЧЕНКО</span></a>
+  <div class="nav-right">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn is-active" data-lang="uk" aria-pressed="true">UA</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+    <a class="btn btn-sm btn-ghost nav-cta" href="index.html" data-local-link data-i18n="nav.home">На головну</a>
+  </div>
 </header>
 
 <main class="section doc-page">
-  <p class="eyebrow">Інформація для учасниць</p>
-  <h1 class="title">УМОВИ ДОСТУПУ ДО <span class="red">ОНЛАЙН-КУРСІВ</span></h1>
-  <p class="doc-updated">Актуально з 06.12.2026</p>
+  <p class="eyebrow" data-i18n="offer.eyebrow">Інформація для учасниць</p>
+  <h1 class="title" data-i18n-html="offer.title">УМОВИ ДОСТУПУ ДО <span class="red">ОНЛАЙН-КУРСІВ</span></h1>
+  <p class="doc-updated" data-i18n="offer.updated">Актуально з 06.12.2026</p>
 
   <article class="doc-card">
-    <p>
+    <p data-i18n-html="offer.intro">
       Ці умови пояснюють, як працюють онлайн-курси тренерки Лізи Іванченко (Instagram <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">@coach_liz__</a>): що ти отримуєш, як відкривається доступ і як ним користуватися.
     </p>
-    <p class="doc-note">
+    <p class="doc-note" data-i18n="offer.note">
       Повний текст публічної оферти з’явиться на цій сторінці після реєстрації ФОП і підключення онлайн-оплати.
     </p>
 
-    <h2>1. Які курси доступні</h2>
+    <h2 data-i18n="offer.h1">1. Які курси доступні</h2>
     <ul>
-      <li><strong>PILATES ONLINE</strong>: 8 тренувань по 50 хвилин у записі.</li>
-      <li><strong>BODY PUMP ONLINE</strong>: 6 тренувань по 50 хвилин у записі.</li>
+      <li data-i18n-html="offer.c1"><strong>PILATES ONLINE</strong>: 8 тренувань по 50 хвилин у записі.</li>
+      <li data-i18n-html="offer.c2"><strong>BODY PUMP ONLINE</strong>: 6 тренувань по 50 хвилин у записі.</li>
     </ul>
-    <p>Перед покупкою можна безкоштовно переглянути прев’ю кожного курсу:</p>
+    <p data-i18n="offer.previewsIntro">Перед покупкою можна безкоштовно переглянути прев’ю кожного курсу:</p>
     <ul>
       <li>Pilates: <a href="https://t.me/coach_liz_pilates_prv" target="_blank" rel="noopener">t.me/coach_liz_pilates_prv</a></li>
       <li>Body Pump: <a href="https://t.me/coach_liz_body_pump_prv" target="_blank" rel="noopener">t.me/coach_liz_body_pump_prv</a></li>
     </ul>
 
-    <h2>2. Як отримати доступ</h2>
+    <h2 data-i18n="offer.h2">2. Як отримати доступ</h2>
     <ol>
-      <li>Напиши в <a href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">Instagram Direct (@coach_liz__)</a> або в <a href="https://t.me/Yelyzaveta_Ivanchenko" target="_blank" rel="noopener">Telegram</a> і вкажи, який курс обираєш.</li>
-      <li>У відповідь отримаєш вартість та інструкцію щодо оплати.</li>
-      <li>Після підтвердження оплати протягом 24 годин ти отримаєш запрошення в закритий Telegram-канал курсу.</li>
+      <li data-i18n-html="offer.s2_1">Напиши в <a href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">Instagram Direct (@coach_liz__)</a> або в <a href="https://t.me/Yelyzaveta_Ivanchenko" target="_blank" rel="noopener">Telegram</a> і вкажи, який курс обираєш.</li>
+      <li data-i18n="offer.s2_2">У відповідь отримаєш вартість та інструкцію щодо оплати.</li>
+      <li data-i18n="offer.s2_3">Після підтвердження оплати протягом 24 годин ти отримаєш запрошення в закритий Telegram-канал курсу.</li>
     </ol>
 
-    <h2>3. Як працює доступ</h2>
+    <h2 data-i18n="offer.h3">3. Як працює доступ</h2>
     <ul>
-      <li>Усі тренування знаходяться в закритому Telegram-каналі.</li>
-      <li>Доступ безстроковий. Канал не видаляється, тож ти можеш повертатися до тренувань у будь-який час.</li>
-      <li>Доступ особистий. Не можна передавати запрошення іншим людям, записувати чи копіювати відео або публікувати їх у відкритому доступі. Якщо правило порушено, доступ може бути закрито.</li>
+      <li data-i18n="offer.s3_1">Усі тренування знаходяться в закритому Telegram-каналі.</li>
+      <li data-i18n="offer.s3_2">Доступ безстроковий. Канал не видаляється, тож ти можеш повертатися до тренувань у будь-який час.</li>
+      <li data-i18n="offer.s3_3">Доступ особистий. Не можна передавати запрошення іншим людям, записувати чи копіювати відео або публікувати їх у відкритому доступі. Якщо правило порушено, доступ може бути закрито.</li>
     </ul>
 
-    <h2>4. Здоров’я та безпека</h2>
+    <h2 data-i18n="offer.h4">4. Здоров’я та безпека</h2>
     <ul>
-      <li>Тренування не є медичною послугою і не замінюють консультацію лікаря.</li>
-      <li>Якщо маєш хронічні захворювання, травми, вагітність, нещодавні пологи або операції, перед початком порадься з лікарем.</li>
-      <li>Виконуй вправи у своєму темпі та обирай навантаження відповідно до свого самопочуття. Відповідальність за самостійні заняття ти несеш сама.</li>
+      <li data-i18n="offer.s4_1">Тренування не є медичною послугою і не замінюють консультацію лікаря.</li>
+      <li data-i18n="offer.s4_2">Якщо маєш хронічні захворювання, травми, вагітність, нещодавні пологи або операції, перед початком порадься з лікарем.</li>
+      <li data-i18n="offer.s4_3">Виконуй вправи у своєму темпі та обирай навантаження відповідно до свого самопочуття. Відповідальність за самостійні заняття ти несеш сама.</li>
     </ul>
 
-    <h2>5. Повернення коштів</h2>
-    <p>
+    <h2 data-i18n="offer.h5">5. Повернення коштів</h2>
+    <p data-i18n="offer.s5">
       Якщо доступ не було надано протягом 24 годин після оплати, кошти повертаються в повному обсязі. Після того як доступ до каналу відкрито, повернення не здійснюється, оскільки цифровий контент уже надано. Ти можеш оцінити формат заздалегідь за безкоштовними прев’ю.
     </p>
 
-    <h2>6. Персональні дані</h2>
-    <p>
+    <h2 data-i18n="offer.h6">6. Персональні дані</h2>
+    <p data-i18n="offer.s6">
       Для надання доступу використовується лише твоє ім’я користувача в Telegram/Instagram. Ці дані не передаються третім особам і не використовуються для розсилок без твоєї згоди.
     </p>
 
-    <h2>7. Контакти</h2>
+    <h2 data-i18n="offer.h7">7. Контакти</h2>
     <p class="doc-contacts">
       <span>Instagram: <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">@coach_liz__</a></span>
       <span>·</span>
       <span>Telegram: <a href="https://t.me/Yelyzaveta_Ivanchenko" target="_blank" rel="noopener">@Yelyzaveta_Ivanchenko</a></span>
       <span>·</span>
-      <span>Сайт: <a href="https://coachliz.fitness/">coachliz.fitness</a></span>
+      <span><span data-i18n="offer.siteLabel">Сайт:</span> <a href="https://coachliz.fitness/">coachliz.fitness</a></span>
     </p>
   </article>
 </main>
 
 <footer class="footer">
-  <a class="logo" href="index.html">ЛІЗА <span>ІВАНЧЕНКО</span></a>
+  <a class="logo" href="index.html" data-local-link data-i18n-html="brand.logo">ЛІЗА <span>ІВАНЧЕНКО</span></a>
   <div class="footer-links">
     <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">Instagram @coach_liz__</a>
-    <a href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener">Безкоштовний канал</a>
-    <a href="https://t.me/coach_liz_pilates_prv" target="_blank" rel="noopener">Прев’ю Pilates</a>
-    <a href="https://t.me/coach_liz_body_pump_prv" target="_blank" rel="noopener">Прев’ю Body Pump</a>
-    <a href="index.html">На головну</a>
+    <a href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener" data-i18n="footer.free">Безкоштовний канал</a>
+    <a href="https://t.me/coach_liz_pilates_prv" target="_blank" rel="noopener" data-i18n="footer.prevPilates">Прев’ю Pilates</a>
+    <a href="https://t.me/coach_liz_body_pump_prv" target="_blank" rel="noopener" data-i18n="footer.prevPump">Прев’ю Body Pump</a>
+    <a href="index.html" data-local-link data-i18n="nav.home">На головну</a>
   </div>
-  <p class="footer-copy">© 2026 Ліза Іванченко. Усі права захищені.</p>
+  <p class="footer-copy" data-i18n="footer.copy">© 2026 Ліза Іванченко. Усі права захищені.</p>
 </footer>
 
-<script src="config.js?v=20261207"></script>
-<script src="app.js?v=20261207"></script>
+<script src="config.js?v=20261207b"></script>
+<script src="i18n.js?v=20261207b"></script>
+<script src="app.js?v=20261207b"></script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1663168182155294&ev=PageView&noscript=1" alt=""></noscript>
 </body>
 </html>

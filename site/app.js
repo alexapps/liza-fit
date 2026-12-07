@@ -78,6 +78,75 @@
     }
   }
 
+  // 1. Локалізація (UA / EN / RU)
+  var LANG_STORAGE_KEY = "coachliz_lang";
+  var SUPPORTED_LANGS = ["uk", "en", "ru"];
+  var currentLang = "uk";
+
+  function normalizeLang(val) {
+    if (!val) return "";
+    var low = String(val).toLowerCase().trim();
+    if (low === "ua") return "uk";
+    return SUPPORTED_LANGS.indexOf(low) !== -1 ? low : "";
+  }
+
+  function detectInitialLang() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var fromUrl = normalizeLang(params.get("lang"));
+      if (fromUrl) return fromUrl;
+    } catch (e) {}
+    try {
+      var saved = normalizeLang(localStorage.getItem(LANG_STORAGE_KEY));
+      if (saved) return saved;
+    } catch (e) {}
+    return "uk";
+  }
+
+  function getBundle(lang) {
+    if (typeof I18N === "undefined") return null;
+    return I18N[lang] || I18N.uk || null;
+  }
+
+  function t(key, fallback) {
+    var b = getBundle(currentLang);
+    if (b && b.text && Object.prototype.hasOwnProperty.call(b.text, key)) {
+      return b.text[key];
+    }
+    return fallback || "";
+  }
+
+  function tHtml(key, fallback) {
+    var b = getBundle(currentLang);
+    if (b && b.html && Object.prototype.hasOwnProperty.call(b.html, key)) {
+      return b.html[key];
+    }
+    return fallback || "";
+  }
+
+  function getLocalizedPrice(key) {
+    var b = getBundle(currentLang);
+    if (b && b.prices && Object.prototype.hasOwnProperty.call(b.prices, key)) {
+      return b.prices[key];
+    }
+    return SITE.prices ? SITE.prices[key] : null;
+  }
+
+  function getLocalizedProduct(key) {
+    var base = (SITE.products && SITE.products[key]) || SITE.products.pilates;
+    var b = getBundle(currentLang);
+    var loc = b && b.products && b.products[key];
+    if (!loc) return base;
+    return {
+      title: loc.title || base.title,
+      subtitle: loc.subtitle || base.subtitle,
+      message: loc.message || base.message,
+      value: base.value,
+      botStart: base.botStart,
+      showQuickPay: base.showQuickPay
+    };
+  }
+
   function renderPrice(el, priceCfg, fallbackText, compact) {
     el.textContent = "";
     if (!priceCfg) {
@@ -116,13 +185,98 @@
     }
   }
 
-  // 1. Підставляємо ціни з конфігу на картки курсів
-  document.querySelectorAll("[data-price]").forEach(function (el) {
-    var key = el.getAttribute("data-price");
-    if (SITE.prices && SITE.prices[key]) {
-      renderPrice(el, SITE.prices[key], el.textContent, false);
+  function updateLocalLinks(lang) {
+    document.querySelectorAll("[data-local-link]").forEach(function (a) {
+      var raw = a.getAttribute("data-base-href") || a.getAttribute("href");
+      if (!a.getAttribute("data-base-href")) {
+        a.setAttribute("data-base-href", raw.split("?")[0]);
+        raw = a.getAttribute("data-base-href");
+      }
+      a.setAttribute("href", lang === "uk" ? raw : raw + "?lang=" + lang);
+    });
+  }
+
+  function applyLanguage(lang, persist) {
+    var normalized = normalizeLang(lang) || "uk";
+    currentLang = normalized;
+    var bundle = getBundle(normalized);
+
+    document.documentElement.lang = normalized;
+
+    document.querySelectorAll("[data-lang]").forEach(function (btn) {
+      var active = btn.getAttribute("data-lang") === normalized;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    if (bundle) {
+      var pageType = document.documentElement.getAttribute("data-page") || "index";
+      if (bundle.meta) {
+        var nextTitle = pageType === "offer" ? bundle.meta.offerTitle : bundle.meta.indexTitle;
+        var nextDesc = pageType === "offer" ? bundle.meta.offerDesc : bundle.meta.indexDesc;
+        if (nextTitle) document.title = nextTitle;
+        var descMeta = document.querySelector('meta[name="description"]');
+        if (descMeta && nextDesc) descMeta.setAttribute("content", nextDesc);
+      }
+
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (bundle.text && Object.prototype.hasOwnProperty.call(bundle.text, key)) {
+          el.textContent = bundle.text[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n-html");
+        if (bundle.html && Object.prototype.hasOwnProperty.call(bundle.html, key)) {
+          el.innerHTML = bundle.html[key];
+        }
+      });
+
+      document.querySelectorAll("[data-case-more]").forEach(function (btn) {
+        var expanded = btn.getAttribute("aria-expanded") === "true";
+        btn.textContent = expanded ? t("results.less", "Згорнути") : t("results.more", "Детальніше");
+      });
     }
+
+    // Оновлюємо ціни на картках курсів
+    document.querySelectorAll("[data-price]").forEach(function (el) {
+      var key = el.getAttribute("data-price");
+      var priceCfg = getLocalizedPrice(key);
+      if (priceCfg) {
+        renderPrice(el, priceCfg, el.textContent, false);
+      }
+    });
+
+    updateLocalLinks(normalized);
+
+    if (persist) {
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, normalized);
+      } catch (e) {}
+      try {
+        var url = new URL(window.location.href);
+        if (normalized === "uk") {
+          url.searchParams.delete("lang");
+        } else {
+          url.searchParams.set("lang", normalized);
+        }
+        window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+      } catch (e) {}
+    }
+  }
+
+  document.querySelectorAll("[data-lang]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var next = btn.getAttribute("data-lang");
+      if (next === currentLang) return;
+      applyLanguage(next, true);
+      trackEvent("select_language", { language: next });
+    });
   });
+
+  // Ініціалізуємо мову одразу при завантаженні
+  applyLanguage(detectInitialLang(), false);
 
   // 2. Елементи модального вікна
   var modal = document.getElementById("checkoutModal");
@@ -156,19 +310,23 @@
 
   function openCheckoutModal(productKey) {
     if (!modal) return;
-    var item = (SITE.products && SITE.products[productKey]) || SITE.products.pilates;
-    var priceCfg = SITE.prices && SITE.prices[productKey];
-    var priceFallback = item.showQuickPay ? "Оформлення в ЛС" : "Запис у ЛС";
+    var item = getLocalizedProduct(productKey);
+    var priceCfg = getLocalizedPrice(productKey);
+    var priceFallback = item.showQuickPay
+      ? t("modal.priceFallbackCourse", "Оформлення в ЛС")
+      : t("modal.priceFallbackInquiry", "Запис у ЛС");
 
     lastFocusedEl = document.activeElement;
 
     if (modalEyebrow) {
-      modalEyebrow.textContent = item.showQuickPay ? "Оформлення доступу" : "Швидкий зв’язок";
+      modalEyebrow.textContent = item.showQuickPay
+        ? t("modal.eyebrowAccess", "Оформлення доступу")
+        : t("modal.eyebrowContact", "Швидкий зв’язок");
     }
     if (modalTitle) {
       modalTitle.innerHTML = item.showQuickPay
-        ? 'ОТРИМАТИ <span class="red">ДОСТУП</span>'
-        : 'ЗАЛИШИТИ <span class="red">ЗАЯВКУ</span>';
+        ? tHtml("modal.titleAccess", 'ОТРИМАТИ <span class="red">ДОСТУП</span>')
+        : tHtml("modal.titleContact", 'ЗАЛИШИТИ <span class="red">ЗАЯВКУ</span>');
     }
 
     modalProductName.textContent = item.title;
@@ -191,12 +349,14 @@
 
     modalTgLink.href = buildTelegramUrl(item, currentMessage);
     if (modalTgLabel) {
-      modalTgLabel.textContent = SITE.telegramManager ? "Написати в Telegram" : "Відкрити Telegram-бот";
+      modalTgLabel.textContent = SITE.telegramManager
+        ? t("modal.tgDmBtn", "Написати в Telegram")
+        : t("modal.tgBotBtn", "Відкрити Telegram-бот");
     }
     modalIgLink.href = SITE.instagramDirectUrl;
 
     copyPreviewText.textContent = "«" + currentMessage + "»";
-    copyMsgBtn.textContent = "Скопіювати текст";
+    copyMsgBtn.textContent = t("modal.copyBtn", "Скопіювати текст");
 
     if (sandboxNotice) {
       sandboxNotice.innerHTML = defaultNoticeHTML;
@@ -243,10 +403,10 @@
     payBtn.addEventListener("click", function () {
       if (!sandboxNotice) return;
       var method = payBtn.getAttribute("data-sandbox-pay");
-      var tgButtonText = modalTgLabel ? modalTgLabel.textContent : "Написати в Telegram";
+      var tgButtonText = modalTgLabel ? modalTgLabel.textContent : t("modal.tgDmBtn", "Написати в Telegram");
       sandboxNotice.innerHTML =
-        "<strong>Тестовий режим (" + method + "):</strong> онлайн-еквайринг зараз проходить перевірку банку.<br>" +
-        "Натисни кнопку <strong>«" + tgButtonText + "»</strong> або <strong>«Instagram Direct»</strong> нижче — оформлення займає 5 хвилин!";
+        "<strong>" + method + ":</strong> " +
+        tgButtonText + " / Instagram Direct";
       sandboxNotice.classList.remove("highlight");
       void sandboxNotice.offsetWidth;
       sandboxNotice.classList.add("highlight");
@@ -264,9 +424,9 @@
     tempInput.select();
     try {
       document.execCommand("copy");
-      copyMsgBtn.textContent = "Скопійовано ✓";
+      copyMsgBtn.textContent = t("modal.copied", "Скопійовано ✓");
     } catch (err) {
-      copyMsgBtn.textContent = "Виділіть вручну";
+      copyMsgBtn.textContent = t("modal.copyFallback", "Виділіть вручну");
     }
     document.body.removeChild(tempInput);
   }
@@ -312,7 +472,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(currentMessage).then(
           function () {
-            copyMsgBtn.textContent = "Скопійовано ✓";
+            copyMsgBtn.textContent = t("modal.copied", "Скопійовано ✓");
           },
           function () {
             fallbackCopy(currentMessage);
@@ -334,10 +494,10 @@
           img.src = tab.getAttribute("data-case-src");
           img.alt = tab.getAttribute("data-case-alt") || img.alt;
           img.classList.toggle("is-contain", tab.getAttribute("data-case-contain") === "true");
-          tabs.forEach(function (t) {
-            var active = t === tab;
-            t.classList.toggle("is-active", active);
-            t.setAttribute("aria-selected", active ? "true" : "false");
+          tabs.forEach(function (tBtn) {
+            var active = tBtn === tab;
+            tBtn.classList.toggle("is-active", active);
+            tBtn.setAttribute("aria-selected", active ? "true" : "false");
           });
         });
       });
@@ -348,7 +508,7 @@
     if (desc && moreBtn) {
       moreBtn.addEventListener("click", function () {
         var expanded = desc.classList.toggle("is-expanded");
-        moreBtn.textContent = expanded ? "Згорнути" : "Детальніше";
+        moreBtn.textContent = expanded ? t("results.less", "Згорнути") : t("results.more", "Детальніше");
         moreBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
       });
     }
