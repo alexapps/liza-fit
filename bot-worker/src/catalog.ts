@@ -1,0 +1,55 @@
+// Editable bot content: courses, schedule, texts. Edit src/content/catalog.json.
+// Every text is either a plain string or {"uk": "...", "en": "..."}.
+import raw from "./content/catalog.json";
+
+export type Text = string | Record<string, string>;
+
+export interface Course {
+	id: string; // deep link: t.me/<bot>?start=<id>
+	title: Text;
+	description: Text; // Telegram HTML subset
+	price?: Text;
+	amount_uah?: number; // charged via acquiring; 0/absent = not sold through the bot
+	pay_url?: string; // manual mode: where "Buy" leads
+	preview_url?: string; // public preview channel
+	channel_id?: number; // private channel with the videos
+	waitlist?: boolean; // not on sale yet
+}
+
+export interface Catalog {
+	default_lang: string;
+	welcome: Text;
+	groups: Text;
+	personal: Text;
+	personal_url: string;
+	free_channel_url?: string;
+	site_url?: string;
+	waitlist: Text;
+	paid_thanks: Text;
+	access_granted: Text;
+	courses: Course[];
+}
+
+export function txt(v: Text | undefined, lang: string, def: string): string {
+	if (v === undefined) return "";
+	if (typeof v === "string") return v;
+	return v[lang] ?? v[def] ?? Object.values(v)[0] ?? "";
+}
+
+export function validate(c: Catalog): Catalog {
+	const seen = new Set<string>();
+	for (const cr of c.courses) {
+		if (!cr.id || seen.has(cr.id))
+			throw new Error(`catalog: empty or duplicate course id "${cr.id}"`);
+		seen.add(cr.id);
+		if (!cr.waitlist && !cr.channel_id)
+			throw new Error(`catalog: course "${cr.id}" needs channel_id or waitlist`);
+	}
+	return c;
+}
+
+export const catalog: Catalog = validate(raw as Catalog);
+
+export const courseById = (c: Catalog, id: string) => c.courses.find((x) => x.id === id);
+export const courseByChannel = (c: Catalog, chatId: number) =>
+	c.courses.find((x) => x.channel_id !== undefined && x.channel_id === chatId);
