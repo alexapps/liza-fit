@@ -227,7 +227,7 @@
     if (bundle) {
       var pageType = document.documentElement.getAttribute("data-page") || "index";
       var baseUrl = pageType === "offer"
-        ? "https://coachliz.fitness/offer.html"
+        ? "https://coachliz.fitness/offer"
         : "https://coachliz.fitness/";
       var localizedUrl = normalized === "uk" ? baseUrl : baseUrl + "?lang=" + normalized;
 
