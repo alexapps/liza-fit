@@ -84,6 +84,13 @@ describe("menu and previews", () => {
 		await bot.handle(msg(CUSTOMER, "/start pilates-en-instagram", "uk-UA"));
 		expect(api.last().kb!.inline_keyboard[2][0].callback_data).toBe("paid:pilates");
 		expect(api.last().text).toContain("8 workouts");
+
+		await bot.handle(msg(CUSTOMER, "/start bodypump-uk-instagram", "en-US"));
+		const m = api.last();
+		expect(m.text).toContain("POWER SCULPT ONLINE");
+		expect(m.kb!.inline_keyboard[0][0].url).toBe("https://t.me/coach_liz_power_sculpt_prv");
+		expect(m.kb!.inline_keyboard[1][0].url).toContain("Power%20Sculpt%20Online");
+		expect(m.kb!.inline_keyboard[2][0].callback_data).toBe("paid:bodypump");
 	});
 
 	it("waitlist course offers the waitlist instead of buying", async () => {
