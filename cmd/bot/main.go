@@ -15,7 +15,7 @@
 //
 //	PAYMENT_PROVIDER   "" (manual: admin confirms), "sandbox" (local test) or "monobank"
 //	MONO_TOKEN         monobank acquiring X-Token (for PAYMENT_PROVIDER=monobank)
-//	BOT_USERNAME       default liza_fit_bot (customer returns here after paying)
+//	BOT_USERNAME       default coach_liz_bot (customer returns here after paying)
 package main
 
 import (
@@ -90,7 +90,7 @@ func main() {
 
 	addr := os.Getenv("HTTP_ADDR")
 	publicURL := strings.TrimRight(os.Getenv("PUBLIC_URL"), "/")
-	botURL := "https://t.me/" + env("BOT_USERNAME", "liza_fit_bot")
+	botURL := "https://t.me/" + env("BOT_USERNAME", "coach_liz_bot")
 
 	api := tg.New(token)
 	b := bot.New(api, cat, st, tr, admins)

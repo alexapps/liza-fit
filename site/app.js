@@ -311,7 +311,7 @@
     if (!usesBot(item)) {
       return "https://t.me/" + SITE.telegramManager + "?text=" + encodeURIComponent(message);
     }
-    var botName = SITE.bot || "liza_fit_bot";
+    var botName = SITE.bot || "coach_liz_bot";
     // Мова сайту передається боту: ?start=pilates-ru (лише [A-Za-z0-9_-]).
     var payload = item.botStart ? item.botStart + "-" + currentLang : currentLang;
     return "https://t.me/" + botName + "?start=" + encodeURIComponent(payload);

@@ -179,7 +179,7 @@ export class Bot {
 	private async onMessage(m: Message) {
 		const from = m.from!;
 		const [rawCmd = "", ...rest] = (m.text ?? "").trim().split(/\s+/);
-		const cmd = rawCmd.split("@")[0]; // /start@liza_fit_bot
+		const cmd = rawCmd.split("@")[0]; // /start@coach_liz_bot
 		const arg = rest.join(" ").trim();
 		await this.store.touch(from.id, displayName(from), from.username ?? "");
 

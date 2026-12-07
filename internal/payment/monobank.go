@@ -24,7 +24,7 @@ import (
 type Monobank struct {
 	Token       string // X-Token from the merchant cabinet (keep in env, never in git)
 	WebhookURL  string // public URL of /pay/monobank/webhook
-	RedirectURL string // where the customer returns after paying, e.g. https://t.me/liza_fit_bot
+	RedirectURL string // where the customer returns after paying, e.g. https://t.me/coach_liz_bot
 	BaseURL     string // default https://api.monobank.ua
 	HTTP        *http.Client
 

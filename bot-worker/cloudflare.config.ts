@@ -26,7 +26,7 @@ export default defineConfig({
 			// "sandbox" = fake payments for testing. NEVER deploy sandbox with the
 			// real bot: anyone could "pay" with the test button.
 			PAYMENT_PROVIDER: bindings.text(process.env.PAYMENT_PROVIDER ?? ""),
-			BOT_USERNAME: bindings.text(process.env.BOT_USERNAME ?? "liza_fit_bot"),
+			BOT_USERNAME: bindings.text(process.env.BOT_USERNAME ?? "coach_liz_bot"),
 			// Public base URL of this Worker (webhooks are registered against it).
 			PUBLIC_URL: bindings.text(process.env.PUBLIC_URL ?? "https://bot.coachliz.fitness"),
 

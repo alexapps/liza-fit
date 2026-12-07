@@ -62,7 +62,7 @@ func TestSandboxPaymentFlow(t *testing.T) {
 	api := &recAPI{}
 	sb := &payment.Sandbox{BaseURL: "http://local", Secret: "s"}
 	b := bot.New(api, cat, st, tr, []int64{1}).WithPayments(sb)
-	h := routes(b, sb, sb, "tgsecret", "https://t.me/liza_fit_bot")
+	h := routes(b, sb, sb, "tgsecret", "https://t.me/coach_liz_bot")
 
 	b.Handle(context.Background(), tg.Update{CallbackQuery: &tg.CallbackQuery{ID: "q",
 		From: tg.User{ID: 42}, Message: &tg.Message{Chat: tg.Chat{ID: 42}}, Data: "buy:bodypump"}})

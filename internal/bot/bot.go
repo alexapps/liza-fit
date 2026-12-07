@@ -198,7 +198,7 @@ func (b *Bot) onMessage(ctx context.Context, m *tg.Message) error {
 	from := *m.From
 	text := strings.TrimSpace(m.Text)
 	cmd, arg, _ := strings.Cut(text, " ")
-	cmd, _, _ = strings.Cut(cmd, "@") // /start@liza_fit_bot
+	cmd, _, _ = strings.Cut(cmd, "@") // /start@coach_liz_bot
 	arg = strings.TrimSpace(arg)
 	if err := b.store.Touch(from.ID, displayName(from), from.Username); err != nil {
 		return err
