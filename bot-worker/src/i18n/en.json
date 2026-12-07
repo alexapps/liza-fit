@@ -1,6 +1,6 @@
 {
 	"lang.name": "🇬🇧 English",
-	"lang.choose": "Обери мову / Choose language:",
+	"lang.choose": "Обери мову / Choose language / Выбери язык:",
 	"lang.set": "Done, language changed ✅",
 	"cmd.start": "Main menu",
 	"cmd.lang": "Change language",
@@ -10,7 +10,7 @@
 	"btn.personal": "💪 Personal / online 1:1",
 	"btn.free_channel": "🎁 Free channel: flat belly",
 	"btn.site": "🌐 Website coachliz.fitness",
-	"btn.lang": "🌍 Мова / Language",
+	"btn.lang": "🌍 Language / Мова / Язык",
 	"btn.menu": "⬅️ Menu",
 	"btn.watch_preview": "▶️ Watch the preview in Telegram",
 	"btn.buy": "💳 Buy the course · %s",

@@ -111,6 +111,13 @@ export class Bot {
 		return [link(t(lang, "btn.write_liza"), this.cat.personal_url)];
 	}
 
+	private siteUrl(lang: string) {
+		if (!this.cat.site_url) return "";
+		if (lang === this.cat.default_lang) return this.cat.site_url;
+		const sep = this.cat.site_url.includes("?") ? "&" : "?";
+		return `${this.cat.site_url}${sep}lang=${encodeURIComponent(lang)}`;
+	}
+
 	// ---------- screens ----------
 
 	welcome(lang: string): [string, Keyboard] {
@@ -121,7 +128,7 @@ export class Bot {
 		if (this.cat.free_channel_url)
 			rows.push([link(t(lang, "btn.free_channel"), this.cat.free_channel_url)]);
 		rows.push([btn(t(lang, "btn.groups"), "groups")], [btn(t(lang, "btn.personal"), "personal")]);
-		if (this.cat.site_url) rows.push([link(t(lang, "btn.site"), this.cat.site_url)]);
+		if (this.cat.site_url) rows.push([link(t(lang, "btn.site"), this.siteUrl(lang))]);
 		if (LANGS.length > 1) rows.push([btn(t(lang, "btn.lang"), "lang")]);
 		return [text, kb(...rows)];
 	}
@@ -145,7 +152,7 @@ export class Bot {
 			rows.push([btn(t(lang, "btn.buy", this.priceLabel(lang, c)), `buy:${c.id}`)]);
 		} else if (c.pay_url) {
 			rows.push(
-				[link(t(lang, "btn.buy", this.priceLabel(lang, c)), c.pay_url)],
+				[link(t(lang, "btn.buy", this.priceLabel(lang, c)), this.txt(lang, c.pay_url))],
 				[btn(t(lang, "btn.paid"), `paid:${c.id}`)],
 			);
 		} else {

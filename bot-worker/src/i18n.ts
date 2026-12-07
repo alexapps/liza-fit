@@ -1,10 +1,11 @@
 // Interface strings (buttons, system replies). Course content is in the catalog.
 // To add a language: add src/i18n/<code>.json with the same keys and list it here.
 import en from "./i18n/en.json";
+import ru from "./i18n/ru.json";
 import uk from "./i18n/uk.json";
 
 export type Key = keyof typeof uk;
-const locales: Record<string, Partial<Record<Key, string>>> = { uk, en };
+const locales: Record<string, Partial<Record<Key, string>>> = { uk, en, ru };
 
 export const DEFAULT_LANG = "uk";
 export const LANGS = [

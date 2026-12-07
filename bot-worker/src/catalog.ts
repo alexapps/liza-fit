@@ -10,7 +10,7 @@ export interface Course {
 	description: Text; // Telegram HTML subset
 	price?: Text;
 	amount_uah?: number; // charged via acquiring; 0/absent = not sold through the bot
-	pay_url?: string; // manual mode: where "Buy" leads
+	pay_url?: Text; // manual mode: where "Buy" leads
 	preview_url?: string; // public preview channel
 	channel_id?: number; // private channel with the videos
 	waitlist?: boolean; // not on sale yet

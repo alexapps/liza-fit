@@ -68,9 +68,34 @@ describe("language", () => {
 		expect(api.last().text).toMatch(/^Hi!/);
 		expect(api.last().kb!.inline_keyboard[0][0].text).toBe("1️⃣ Pilates Online · preview");
 
-		await bot.handle(cb(CUSTOMER, "setlang:uk"));
+		await bot.handle(cb(CUSTOMER, "setlang:ru"));
 		await bot.handle(msg(CUSTOMER, "/start", "en-GB"));
+		expect(api.last().text).toMatch(/^Привет!/);
+		expect(api.last().kb!.inline_keyboard[0][0].text).toBe("1️⃣ Pilates Online · превью");
+
+		await bot.handle(cb(CUSTOMER, "setlang:uk"));
+		await bot.handle(msg(CUSTOMER, "/start", "ru-RU"));
 		expect(api.last().text).toMatch(/^Привіт!/);
+	});
+
+	it("supports Russian Telegram app language and passes ?lang to site_url", async () => {
+		const { api, bot } = setup();
+		await bot.handle(msg(CUSTOMER, "/start", "ru-RU"));
+		expect(api.last().text).toMatch(/^Привет!/);
+		const urls = api
+			.last()
+			.kb!.inline_keyboard.flat()
+			.map((b) => b.url)
+			.filter(Boolean);
+		expect(urls).toContain("https://coachliz.fitness/?lang=ru");
+
+		await bot.handle(cb(CUSTOMER, "setlang:en"));
+		const enUrls = api
+			.last()
+			.kb!.inline_keyboard.flat()
+			.map((b) => b.url)
+			.filter(Boolean);
+		expect(enUrls).toContain("https://coachliz.fitness/?lang=en");
 	});
 });
 

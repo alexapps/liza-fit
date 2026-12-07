@@ -1,6 +1,6 @@
 {
 	"lang.name": "🇺🇦 Українська",
-	"lang.choose": "Обери мову / Choose language:",
+	"lang.choose": "Обери мову / Choose language / Выбери язык:",
 	"lang.set": "Готово, мову змінено ✅",
 	"cmd.start": "Головне меню",
 	"cmd.lang": "Змінити мову",
@@ -10,7 +10,7 @@
 	"btn.personal": "💪 Персонально / онлайн 1:1",
 	"btn.free_channel": "🎁 Безкоштовний канал: плаский живіт",
 	"btn.site": "🌐 Сайт coachliz.fitness",
-	"btn.lang": "🌍 Мова / Language",
+	"btn.lang": "🌍 Мова / Language / Язык",
 	"btn.menu": "⬅️ Меню",
 	"btn.watch_preview": "▶️ Дивитись прев'ю в Telegram",
 	"btn.buy": "💳 Купити курс · %s",
