@@ -34,6 +34,14 @@ const link = (text: string, url: string): InlineButton => ({ text, url });
 const kb = (...rows: InlineButton[][]): Keyboard => ({ inline_keyboard: rows });
 const displayName = (u: User) => [u.first_name, u.last_name].filter(Boolean).join(" ").trim();
 
+/** "pilates-ru" → ["pilates", "ru"], "ru" → ["", "ru"], "pilates" → ["pilates", ""]. */
+export function splitStartArg(arg: string): [string, string] {
+	if (hasLang(arg)) return ["", arg];
+	const i = arg.lastIndexOf("-");
+	if (i > 0 && hasLang(arg.slice(i + 1))) return [arg.slice(0, i), arg.slice(i + 1)];
+	return [arg, ""];
+}
+
 export interface BotDeps {
 	api: BotApi;
 	store: Store;
@@ -177,12 +185,18 @@ export class Bot {
 
 		if (this.admins.has(from.id) && (await this.adminCommand(m.chat.id, cmd, arg))) return;
 
-		const lang = await this.lang(from);
+		let lang = await this.lang(from);
 		if (cmd === "/lang")
 			return this.api.sendMessage(m.chat.id, t(lang, "lang.choose"), this.langPicker());
 		if (cmd === "/start" && arg) {
-			// Deep link from the site / Instagram: t.me/<bot>?start=pilates
-			const c = courseById(this.cat, arg);
+			// Deep link from the site / Instagram: t.me/<bot>?start=pilates,
+			// optionally with the site's language: pilates-ru, or just ru.
+			const [id, siteLang] = splitStartArg(arg);
+			if (siteLang) {
+				lang = siteLang;
+				await this.store.setLang(from.id, siteLang);
+			}
+			const c = id ? courseById(this.cat, id) : undefined;
 			if (c?.waitlist) return this.joinWaitlist(m.chat.id, from, c);
 			if (c) {
 				const [text, keyboard] = await this.courseCard(lang, c, from.id);

@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
-import { Bot } from "../src/bot.ts";
+import { Bot, splitStartArg } from "../src/bot.ts";
 import { catalog, courseById } from "../src/catalog.ts";
 import type { PaymentOrder, PaymentProvider } from "../src/payment/types.ts";
 import { Store } from "../src/store.ts";
@@ -52,6 +52,29 @@ describe("menu and previews", () => {
 		expect(m.kb!.inline_keyboard[0][0].url).toBe("https://t.me/coach_liz_pilates_prv");
 		expect(m.kb!.inline_keyboard[1][0].url).toMatch(/^https:\/\/t\.me\/Yelyzaveta_Ivanchenko/);
 		expect(m.kb!.inline_keyboard[2][0].callback_data).toBe("paid:pilates");
+	});
+
+	it("deep link carries the site language and remembers it", async () => {
+		const { api, bot } = setup();
+		await bot.handle(msg(CUSTOMER, "/start pilates-ru", "uk-UA"));
+		expect(api.last().kb!.inline_keyboard[2][0].callback_data).toBe("paid:pilates");
+		const ruCard = api.last().text;
+
+		await bot.handle(msg(CUSTOMER, "/start", "uk-UA"));
+		expect(api.last().text).toMatch(/^Привет!/);
+
+		await bot.handle(msg(CUSTOMER, "/start en", "uk-UA"));
+		expect(api.last().text).toMatch(/^Hi!/);
+
+		await bot.handle(msg(CUSTOMER, "/start pilates", "uk-UA"));
+		expect(api.last().text).not.toBe(ruCard); // stays English
+	});
+
+	it("splits start payloads", () => {
+		expect(splitStartArg("bodypump-en")).toEqual(["bodypump", "en"]);
+		expect(splitStartArg("uk")).toEqual(["", "uk"]);
+		expect(splitStartArg("core")).toEqual(["core", ""]);
+		expect(splitStartArg("core-xx")).toEqual(["core-xx", ""]);
 	});
 
 	it("waitlist course offers the waitlist instead of buying", async () => {

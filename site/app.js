@@ -300,12 +300,21 @@
   var currentProduct = null;
   var lastFocusedEl = null;
 
+  // Продукти з botStart (онлайн-курси, лист очікування) ведуть у бота: він видає
+  // доступ і записує в лист очікування. Решта (персональні, групи) — в особисті
+  // повідомлення тренеру з готовим текстом.
+  function usesBot(item) {
+    return !!(SITE.bot && item.botStart) || !SITE.telegramManager;
+  }
+
   function buildTelegramUrl(item, message) {
-    if (SITE.telegramManager) {
+    if (!usesBot(item)) {
       return "https://t.me/" + SITE.telegramManager + "?text=" + encodeURIComponent(message);
     }
     var botName = SITE.bot || "liza_fit_bot";
-    return "https://t.me/" + botName + (item.botStart ? "?start=" + encodeURIComponent(item.botStart) : "");
+    // Мова сайту передається боту: ?start=pilates-ru (лише [A-Za-z0-9_-]).
+    var payload = item.botStart ? item.botStart + "-" + currentLang : currentLang;
+    return "https://t.me/" + botName + "?start=" + encodeURIComponent(payload);
   }
 
   function openCheckoutModal(productKey) {
@@ -349,9 +358,9 @@
 
     modalTgLink.href = buildTelegramUrl(item, currentMessage);
     if (modalTgLabel) {
-      modalTgLabel.textContent = SITE.telegramManager
-        ? t("modal.tgDmBtn", "Написати в Telegram")
-        : t("modal.tgBotBtn", "Відкрити Telegram-бот");
+      modalTgLabel.textContent = usesBot(item)
+        ? t("modal.tgBotBtn", "Відкрити Telegram-бот")
+        : t("modal.tgDmBtn", "Написати в Telegram");
     }
     modalIgLink.href = SITE.instagramDirectUrl;
 
@@ -434,7 +443,7 @@
   if (modalTgLink) {
     modalTgLink.addEventListener("click", function () {
       trackEvent("generate_lead", {
-        method: SITE.telegramManager ? "telegram_dm" : "telegram_bot",
+        method: currentProduct && usesBot(currentProduct) ? "telegram_bot" : "telegram_dm",
         item_id: currentProductKey,
         item_name: currentProduct ? currentProduct.title : "",
         value: currentProduct && currentProduct.value ? currentProduct.value : 0,
