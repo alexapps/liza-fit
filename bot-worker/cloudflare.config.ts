@@ -21,7 +21,8 @@ export default defineConfig({
 			DB: bindings.d1({ name: "coachliz-bot" }),
 
 			// Telegram user ids allowed to use admin commands (comma-separated).
-			ADMIN_IDS: bindings.text(process.env.ADMIN_IDS ?? ""),
+			// Defaults to Liza and Alexandr so a plain `npx cf deploy` keeps them.
+			ADMIN_IDS: bindings.text(process.env.ADMIN_IDS || "92850147,5027087653"),
 			// "" = manual (admin confirms "I paid"), "monobank" = real acquiring,
 			// "sandbox" = fake payments for testing. NEVER deploy sandbox with the
 			// real bot: anyone could "pay" with the test button.

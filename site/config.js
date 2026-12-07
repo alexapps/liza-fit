@@ -48,12 +48,12 @@ var SITE = {
       message: "Привіт, Лізо! Хочу придбати курс Pilates Online. Підкажи, будь ласка, реквізити для оплати."
     },
     bodypump: {
-      title: "BODY PUMP ONLINE",
+      title: "POWER SCULPT ONLINE",
       subtitle: "6 тренувань × 50 хв • Доступ у Telegram",
       value: 790,
       botStart: "bodypump",
       showQuickPay: true,
-      message: "Привіт, Лізо! Хочу придбати курс Body Pump Online. Підкажи, будь ласка, реквізити для оплати."
+      message: "Привіт, Лізо! Хочу придбати курс Power Sculpt Online. Підкажи, будь ласка, реквізити для оплати."
     },
     core: {
       title: "DEEP CORE CHALLENGE",
@@ -71,7 +71,7 @@ var SITE = {
     },
     offline_gym4fit: {
       title: "ГРУПИ: GYM4FIT САЛТІВКА",
-      subtitle: "TRX • Pilates • Body Pump • Functional",
+      subtitle: "TRX • Pilates • Power Sculpt • Functional",
       botStart: "",
       showQuickPay: false,
       message: "Привіт! Хочу записатись на групове тренування в Gym4Fit (Салтівка)."

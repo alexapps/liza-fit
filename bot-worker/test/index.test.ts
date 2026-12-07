@@ -31,7 +31,7 @@ describe("http", () => {
 				userId: 42,
 				courseId: "bodypump",
 				amountKop: 79000,
-				description: "Body Pump",
+				description: "Power Sculpt",
 			},
 		);
 		const page = await SELF.fetch(inv.url.replace(env.PUBLIC_URL, "https://bot.example"));

@@ -2,10 +2,10 @@
 var I18N = {
   uk: {
     meta: {
-      indexTitle: "Онлайн-курси Pilates і Body Pump вдома — Ліза Іванченко",
-      indexDesc: "Онлайн-курси Pilates (990 грн) та Body Pump (790 грн) вдома з Лізою Іванченко + безкоштовний Telegram-канал «Плаский живіт». Групи у Харкові та 1:1.",
+      indexTitle: "Онлайн-курси Pilates і Power Sculpt вдома — Ліза Іванченко",
+      indexDesc: "Онлайн-курси Pilates (990 грн) та Power Sculpt (790 грн) вдома з Лізою Іванченко + безкоштовний Telegram-канал «Плаский живіт». Групи у Харкові та 1:1.",
       offerTitle: "Умови доступу до онлайн-курсів — Ліза Іванченко",
-      offerDesc: "Умови доступу до онлайн-курсів Pilates Online та Body Pump Online від Лізи Іванченко (@coach_liz__): як отримати доступ, правила користування, безпека та контакти."
+      offerDesc: "Умови доступу до онлайн-курсів Pilates Online та Power Sculpt Online від Лізи Іванченко (@coach_liz__): як отримати доступ, правила користування, безпека та контакти."
     },
     text: {
       "nav.courses": "Онлайн-курси",
@@ -18,7 +18,7 @@ var I18N = {
       "nav.cta": "Обрати курс",
       "nav.home": "На головну",
 
-      "hero.eyebrow": "Онлайн-тренування • Pilates • Body Pump",
+      "hero.eyebrow": "Онлайн-тренування • Pilates • Power Sculpt",
       "hero.lead": "Повноцінні 50-хвилинні тренування вдома без жорстких дієт та виснаження. Допомагаю підтягнути фігуру, прибрати живіт, зміцнити спину та відчути контроль над кожним рухом.",
       "hero.b1": "Займайся у зручний час",
       "hero.b2": "Доступ назавжди у Telegram",
@@ -65,7 +65,7 @@ var I18N = {
 
       "about.eyebrow": "Хто тебе тренує",
       "about.lead": "Привіт! Я Ліза Іванченко — персональний тренер та тренер групових програм.",
-      "about.p1": "Мій підхід — це сильне, функціональне та підтягнуте тіло без жорстких дієт і насильства над собою. Я поєдную силові навантаження (Body Pump, TRX) з розумним рухом та пілатесом, щоб ти не просто «спалювала калорії», а отримувала здорову поставу, круглі сідниці, плаский живіт та легкість у спині.",
+      "about.p1": "Мій підхід — це сильне, функціональне та підтягнуте тіло без жорстких дієт і насильства над собою. Я поєдную силові навантаження (Power Sculpt, TRX) з розумним рухом та пілатесом, щоб ти не просто «спалювала калорії», а отримувала здорову поставу, круглі сідниці, плаский живіт та легкість у спині.",
       "about.p2": "Щодня ділюся розборами техніки, короткими комплексами та закуліссям тренувань у своєму Instagram.",
       "about.stat1Val": "50 хв",
       "about.stat1Lbl": "повноцінний формат кожного уроку",
@@ -129,13 +129,13 @@ var I18N = {
       "faq.a1": "Так, абсолютно. У кожному уроці я детально проговорюю техніку безпеки та показую варіанти спрощення вправ. Ти можеш ставити відео на паузу, відпочивати у своєму ритмі та поступово збільшувати навантаження.",
       "faq.q2": "Який інвентар потрібен для занять вдома?",
       "faq.q3": "Як відбувається оплата та відкриття доступу до курсу?",
-      "faq.a3": "Натискай кнопку «Придбати курс» та переходь у Telegram-бот або Instagram Direct — ти одразу отримаєш інструкцію з оплати та доступ у закритий канал курсу.",
+      "faq.a3": "Натискай кнопку «Придбати курс» та переходь у Telegram-бот або Instagram Direct — ти одразу отримаєш інструкцію з оплати, а після підтвердження оплати — посилання в закритий канал курсу.",
       "faq.q4": "Де знаходяться уроки і скільки часу діє доступ?",
       "faq.a4": "Усі тренування завантажені у високій якості в закритий Telegram-канал зі зручною навігацією. Доступ залишається з тобою назавжди — ти можеш проходити курс повторно у будь-який зручний час.",
 
       "footer.free": "Безкоштовний канал",
       "footer.prevPilates": "Прев’ю Pilates",
-      "footer.prevPump": "Прев’ю Body Pump",
+      "footer.prevPump": "Прев’ю Power Sculpt",
       "footer.terms": "Умови доступу до онлайн-курсів",
       "footer.copy": "© 2026 Ліза Іванченко. Усі права захищені.",
 
@@ -204,13 +204,13 @@ var I18N = {
       "offline.gym4fitH3": 'Gym4Fit <span class="red">Салтівка</span>',
       "offline.tetraH3": 'Клуб <span class="red">Тетра</span>',
       "faq.h2": '<span class="ul">ЧАСТІ</span> <span class="red">ПИТАННЯ</span>',
-      "faq.a2": "Для старту достатньо звичайного фітнес-килимка. У частині уроків <strong>Pilates</strong> використовуються легкі гантелі, мінібол або фітбол (можна замінити подушкою чи м’ячем). Для <strong>Body Pump</strong> знадобляться гантелі або звичайні пляшки з водою по 1.5–2 л.",
+      "faq.a2": "Для старту достатньо звичайного фітнес-килимка. У частині уроків <strong>Pilates</strong> використовуються легкі гантелі, мінібол або фітбол (можна замінити подушкою чи м’ячем). Для <strong>Power Sculpt</strong> знадобляться гантелі або звичайні пляшки з водою по 1.5–2 л.",
       "modal.titleAccess": 'ОТРИМАТИ <span class="red">ДОСТУП</span>',
       "modal.titleContact": 'ЗАЛИШИТИ <span class="red">ЗАЯВКУ</span>',
       "offer.title": 'УМОВИ ДОСТУПУ ДО <span class="red">ОНЛАЙН-КУРСІВ</span>',
       "offer.intro": 'Ці умови пояснюють, як працюють онлайн-курси тренерки Лізи Іванченко (Instagram <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">@coach_liz__</a>): що ти отримуєш, як відкривається доступ і як ним користуватися.',
       "offer.c1": "<strong>PILATES ONLINE</strong>: 8 тренувань по 50 хвилин у записі.",
-      "offer.c2": "<strong>BODY PUMP ONLINE</strong>: 6 тренувань по 50 хвилин у записі.",
+      "offer.c2": "<strong>POWER SCULPT ONLINE</strong>: 6 тренувань по 50 хвилин у записі.",
       "offer.s2_1": 'Відкрий <a href="https://t.me/coach_liz_bot" target="_blank" rel="noopener">Telegram-бот (@coach_liz_bot)</a> або напиши в <a href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">Instagram Direct (@coach_liz__)</a> чи в <a href="https://t.me/Yelyzaveta_Ivanchenko" target="_blank" rel="noopener">Telegram</a> і обери потрібний курс.'
     },
     prices: {
@@ -225,9 +225,9 @@ var I18N = {
         message: "Привіт, Лізо! Хочу придбати курс Pilates Online. Підкажи, будь ласка, реквізити для оплати."
       },
       bodypump: {
-        title: "BODY PUMP ONLINE",
+        title: "POWER SCULPT ONLINE",
         subtitle: "6 тренувань × 50 хв • Доступ у Telegram",
-        message: "Привіт, Лізо! Хочу придбати курс Body Pump Online. Підкажи, будь ласка, реквізити для оплати."
+        message: "Привіт, Лізо! Хочу придбати курс Power Sculpt Online. Підкажи, будь ласка, реквізити для оплати."
       },
       core: {
         title: "DEEP CORE CHALLENGE",
@@ -241,7 +241,7 @@ var I18N = {
       },
       offline_gym4fit: {
         title: "ГРУПИ: GYM4FIT САЛТІВКА",
-        subtitle: "TRX • Pilates • Body Pump • Functional",
+        subtitle: "TRX • Pilates • Power Sculpt • Functional",
         message: "Привіт! Хочу записатись на групове тренування в Gym4Fit (Салтівка)."
       },
       offline_tetra: {
@@ -254,10 +254,10 @@ var I18N = {
 
   en: {
     meta: {
-      indexTitle: "Online Pilates & Body Pump Home Workouts — Liza Ivanchenko",
-      indexDesc: "Online Pilates (990 UAH) & Body Pump (790 UAH) home courses by Liza Ivanchenko + free Flat Belly Telegram channel. Personal 1:1 coaching & Kharkiv classes.",
+      indexTitle: "Online Pilates & Power Sculpt Home Workouts — Liza Ivanchenko",
+      indexDesc: "Online Pilates (990 UAH) & Power Sculpt (790 UAH) home courses by Liza Ivanchenko + free Flat Belly Telegram channel. Personal 1:1 coaching & Kharkiv classes.",
       offerTitle: "Online Courses Access Terms — Liza Ivanchenko",
-      offerDesc: "Access terms for Pilates Online and Body Pump Online courses by Liza Ivanchenko (@coach_liz__): how to get access, usage rules, safety and contacts."
+      offerDesc: "Access terms for Pilates Online and Power Sculpt Online courses by Liza Ivanchenko (@coach_liz__): how to get access, usage rules, safety and contacts."
     },
     text: {
       "nav.courses": "Online Courses",
@@ -270,7 +270,7 @@ var I18N = {
       "nav.cta": "Choose a Course",
       "nav.home": "Back to Home",
 
-      "hero.eyebrow": "Online Workouts • Pilates • Body Pump",
+      "hero.eyebrow": "Online Workouts • Pilates • Power Sculpt",
       "hero.lead": "Full 50-minute home workouts without strict diets or exhaustion. I help you tone your body, flatten your belly, strengthen your back and feel in control of every movement.",
       "hero.b1": "Train on your own schedule",
       "hero.b2": "Lifetime Telegram access",
@@ -317,7 +317,7 @@ var I18N = {
 
       "about.eyebrow": "Meet Your Coach",
       "about.lead": "Hi! I’m Liza Ivanchenko — personal trainer and group fitness coach.",
-      "about.p1": "My approach is a strong, functional and toned body without strict diets or burnout. I combine strength training (Body Pump, TRX) with mindful movement and Pilates so you don’t just burn calories — you build healthy posture, strong glutes, a flat belly and an easy, pain-free back.",
+      "about.p1": "My approach is a strong, functional and toned body without strict diets or burnout. I combine strength training (Power Sculpt, TRX) with mindful movement and Pilates so you don’t just burn calories — you build healthy posture, strong glutes, a flat belly and an easy, pain-free back.",
       "about.p2": "Every day I share technique breakdowns, short routines and behind-the-scenes training on my Instagram.",
       "about.stat1Val": "50 min",
       "about.stat1Lbl": "full-length format of every session",
@@ -381,13 +381,13 @@ var I18N = {
       "faq.a1": "Absolutely. In every session I explain safe form step by step and show easier modifications. You can pause anytime, rest at your own pace and build up gradually.",
       "faq.q2": "What equipment do I need at home?",
       "faq.q3": "How do payment and course access work?",
-      "faq.a3": "Click “Get the course” and open our Telegram bot or Instagram Direct — you will immediately receive payment instructions and access to the private course channel.",
+      "faq.a3": "Click “Get the course” and open our Telegram bot or Instagram Direct — you will immediately receive payment instructions, and once your payment is confirmed, a link to the private course channel.",
       "faq.q4": "Where are the lessons hosted and how long does access last?",
       "faq.a4": "All workouts are uploaded in HD inside a structured private Telegram channel. Your access is lifetime — you can repeat the course whenever you like.",
 
       "footer.free": "Free Channel",
       "footer.prevPilates": "Pilates Preview",
-      "footer.prevPump": "Body Pump Preview",
+      "footer.prevPump": "Power Sculpt Preview",
       "footer.terms": "Online Courses Access Terms",
       "footer.copy": "© 2026 Liza Ivanchenko. All rights reserved.",
 
@@ -456,13 +456,13 @@ var I18N = {
       "offline.gym4fitH3": 'Gym4Fit <span class="red">Saltivka</span>',
       "offline.tetraH3": 'Tetra <span class="red">Club</span>',
       "faq.h2": '<span class="ul">FREQUENT</span> <span class="red">QUESTIONS</span>',
-      "faq.a2": "A regular fitness mat is enough to start. Some <strong>Pilates</strong> sessions use light dumbbells, a mini ball or a fitball (can be replaced with a pillow or ball). For <strong>Body Pump</strong>, dumbbells or 1.5–2 L water bottles work great.",
+      "faq.a2": "A regular fitness mat is enough to start. Some <strong>Pilates</strong> sessions use light dumbbells, a mini ball or a fitball (can be replaced with a pillow or ball). For <strong>Power Sculpt</strong>, dumbbells or 1.5–2 L water bottles work great.",
       "modal.titleAccess": 'GET <span class="red">ACCESS</span>',
       "modal.titleContact": 'SEND A <span class="red">REQUEST</span>',
       "offer.title": 'ONLINE COURSES <span class="red">ACCESS TERMS</span>',
       "offer.intro": 'These terms explain how online courses by coach Liza Ivanchenko (Instagram <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">@coach_liz__</a>) work: what you receive, how access is granted and how to use it.',
       "offer.c1": "<strong>PILATES ONLINE</strong>: 8 recorded workouts × 50 minutes.",
-      "offer.c2": "<strong>BODY PUMP ONLINE</strong>: 6 recorded workouts × 50 minutes.",
+      "offer.c2": "<strong>POWER SCULPT ONLINE</strong>: 6 recorded workouts × 50 minutes.",
       "offer.s2_1": 'Open our <a href="https://t.me/coach_liz_bot" target="_blank" rel="noopener">Telegram bot (@coach_liz_bot)</a> or message <a href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">Instagram Direct (@coach_liz__)</a> / <a href="https://t.me/Yelyzaveta_Ivanchenko" target="_blank" rel="noopener">Telegram</a> and pick the course you want.'
     },
     prices: {
@@ -477,9 +477,9 @@ var I18N = {
         message: "Hi Liza! I’d like to buy the Pilates Online course. Could you please send payment details?"
       },
       bodypump: {
-        title: "BODY PUMP ONLINE",
+        title: "POWER SCULPT ONLINE",
         subtitle: "6 workouts × 50 min • Telegram access",
-        message: "Hi Liza! I’d like to buy the Body Pump Online course. Could you please send payment details?"
+        message: "Hi Liza! I’d like to buy the Power Sculpt Online course. Could you please send payment details?"
       },
       core: {
         title: "DEEP CORE CHALLENGE",
@@ -493,7 +493,7 @@ var I18N = {
       },
       offline_gym4fit: {
         title: "GROUPS: GYM4FIT SALTIVKA",
-        subtitle: "TRX • Pilates • Body Pump • Functional",
+        subtitle: "TRX • Pilates • Power Sculpt • Functional",
         message: "Hi! I’d like to sign up for a group class at Gym4Fit (Saltivka)."
       },
       offline_tetra: {
@@ -506,10 +506,10 @@ var I18N = {
 
   ru: {
     meta: {
-      indexTitle: "Онлайн-курсы Pilates и Body Pump дома — Лиза Иванченко",
-      indexDesc: "Онлайн-курсы Pilates (990 грн) и Body Pump (790 грн) дома с Лизой Иванченко + бесплатный Telegram-канал «Плоский живот». Группы в Харькове и 1:1.",
+      indexTitle: "Онлайн-курсы Pilates и Power Sculpt дома — Лиза Иванченко",
+      indexDesc: "Онлайн-курсы Pilates (990 грн) и Power Sculpt (790 грн) дома с Лизой Иванченко + бесплатный Telegram-канал «Плоский живот». Группы в Харькове и 1:1.",
       offerTitle: "Условия доступа к онлайн-курсам — Лиза Иванченко",
-      offerDesc: "Условия доступа к онлайн-курсам Pilates Online и Body Pump Online от Лизы Иванченко (@coach_liz__): как получить доступ, правила, безопасность и контакты."
+      offerDesc: "Условия доступа к онлайн-курсам Pilates Online и Power Sculpt Online от Лизы Иванченко (@coach_liz__): как получить доступ, правила, безопасность и контакты."
     },
     text: {
       "nav.courses": "Онлайн-курсы",
@@ -522,7 +522,7 @@ var I18N = {
       "nav.cta": "Выбрать курс",
       "nav.home": "На главную",
 
-      "hero.eyebrow": "Онлайн-тренировки • Pilates • Body Pump",
+      "hero.eyebrow": "Онлайн-тренировки • Pilates • Power Sculpt",
       "hero.lead": "Полноценные 50-минутные тренировки дома без жёстких диет и истощения. Помогаю подтянуть фигуру, убрать живот, укрепить спину и почувствовать контроль над каждым движением.",
       "hero.b1": "Занимайся в удобное время",
       "hero.b2": "Доступ навсегда в Telegram",
@@ -569,7 +569,7 @@ var I18N = {
 
       "about.eyebrow": "Кто тебя тренирует",
       "about.lead": "Привет! Я Лиза Иванченко — персональный тренер и тренер групповых программ.",
-      "about.p1": "Мой подход — это сильное, функциональное и подтянутое тело без жёстких диет и насилия над собой. Я сочетаю силовые нагрузки (Body Pump, TRX) с умным движением и пилатесом, чтобы ты не просто «сжигала калории», а получала здоровую осанку, округлые ягодицы, плоский живот и лёгкость в спине.",
+      "about.p1": "Мой подход — это сильное, функциональное и подтянутое тело без жёстких диет и насилия над собой. Я сочетаю силовые нагрузки (Power Sculpt, TRX) с умным движением и пилатесом, чтобы ты не просто «сжигала калории», а получала здоровую осанку, округлые ягодицы, плоский живот и лёгкость в спине.",
       "about.p2": "Каждый день делюсь разборами техники, короткими комплексами и закулисьем тренировок в своём Instagram.",
       "about.stat1Val": "50 мин",
       "about.stat1Lbl": "полноценный формат каждого урока",
@@ -633,13 +633,13 @@ var I18N = {
       "faq.a1": "Да, абсолютно. В каждом уроке я подробно проговариваю технику безопасности и показываю варианты упрощения упражнений. Ты можешь ставить видео на паузу, отдыхать в своём ритме и постепенно увеличивать нагрузку.",
       "faq.q2": "Какой инвентарь нужен для занятий дома?",
       "faq.q3": "Как происходит оплата и открытие доступа к курсу?",
-      "faq.a3": "Нажимай кнопку «Приобрести курс» и переходи в Telegram-бот или Instagram Direct — ты сразу получишь инструкцию по оплате и доступ в закрытый канал курса.",
+      "faq.a3": "Нажимай кнопку «Приобрести курс» и переходи в Telegram-бот или Instagram Direct — ты сразу получишь инструкцию по оплате, а после подтверждения оплаты — ссылку в закрытый канал курса.",
       "faq.q4": "Где находятся уроки и сколько действует доступ?",
       "faq.a4": "Все тренировки загружены в высоком качестве в закрытый Telegram-канал с удобной навигацией. Доступ остаётся с тобой навсегда — ты можешь проходить курс повторно в любое удобное время.",
 
       "footer.free": "Бесплатный канал",
       "footer.prevPilates": "Превью Pilates",
-      "footer.prevPump": "Превью Body Pump",
+      "footer.prevPump": "Превью Power Sculpt",
       "footer.terms": "Условия доступа к онлайн-курсам",
       "footer.copy": "© 2026 Лиза Иванченко. Все права защищены.",
 
@@ -708,13 +708,13 @@ var I18N = {
       "offline.gym4fitH3": 'Gym4Fit <span class="red">Салтовка</span>',
       "offline.tetraH3": 'Клуб <span class="red">Тетра</span>',
       "faq.h2": '<span class="ul">ЧАСТЫЕ</span> <span class="red">ВОПРОСЫ</span>',
-      "faq.a2": "Для старта достаточно обычного фитнес-коврика. В части уроков <strong>Pilates</strong> используются лёгкие гантели, минибол или фитбол (можно заменить подушкой или мячом). Для <strong>Body Pump</strong> понадобятся гантели или обычные бутылки с водой по 1.5–2 л.",
+      "faq.a2": "Для старта достаточно обычного фитнес-коврика. В части уроков <strong>Pilates</strong> используются лёгкие гантели, минибол или фитбол (можно заменить подушкой или мячом). Для <strong>Power Sculpt</strong> понадобятся гантели или обычные бутылки с водой по 1.5–2 л.",
       "modal.titleAccess": 'ПОЛУЧИТЬ <span class="red">ДОСТУП</span>',
       "modal.titleContact": 'ОСТАВИТЬ <span class="red">ЗАЯВКУ</span>',
       "offer.title": 'УСЛОВИЯ ДОСТУПА К <span class="red">ОНЛАЙН-КУРСАМ</span>',
       "offer.intro": 'Эти условия объясняют, как работают онлайн-курсы тренера Лизы Иванченко (Instagram <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">@coach_liz__</a>): что ты получаешь, как открывается доступ и как им пользоваться.',
       "offer.c1": "<strong>PILATES ONLINE</strong>: 8 тренировок по 50 минут в записи.",
-      "offer.c2": "<strong>BODY PUMP ONLINE</strong>: 6 тренировок по 50 минут в записи.",
+      "offer.c2": "<strong>POWER SCULPT ONLINE</strong>: 6 тренировок по 50 минут в записи.",
       "offer.s2_1": 'Открой <a href="https://t.me/coach_liz_bot" target="_blank" rel="noopener">Telegram-бот (@coach_liz_bot)</a> или напиши в <a href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">Instagram Direct (@coach_liz__)</a> / <a href="https://t.me/Yelyzaveta_Ivanchenko" target="_blank" rel="noopener">Telegram</a> и выбери нужный курс.'
     },
     prices: {
@@ -729,9 +729,9 @@ var I18N = {
         message: "Привет, Лиза! Хочу приобрести курс Pilates Online. Подскажи, пожалуйста, реквизиты для оплаты."
       },
       bodypump: {
-        title: "BODY PUMP ONLINE",
+        title: "POWER SCULPT ONLINE",
         subtitle: "6 тренировок × 50 мин • Доступ в Telegram",
-        message: "Привет, Лиза! Хочу приобрести курс Body Pump Online. Подскажи, пожалуйста, реквизиты для оплаты."
+        message: "Привет, Лиза! Хочу приобрести курс Power Sculpt Online. Подскажи, пожалуйста, реквизиты для оплаты."
       },
       core: {
         title: "DEEP CORE CHALLENGE",
@@ -745,7 +745,7 @@ var I18N = {
       },
       offline_gym4fit: {
         title: "ГРУППЫ: GYM4FIT САЛТОВКА",
-        subtitle: "TRX • Pilates • Body Pump • Functional",
+        subtitle: "TRX • Pilates • Power Sculpt • Functional",
         message: "Привет! Хочу записаться на групповую тренировку в Gym4Fit (Салтовка)."
       },
       offline_tetra: {

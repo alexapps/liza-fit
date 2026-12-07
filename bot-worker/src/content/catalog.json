@@ -9,9 +9,9 @@
 		"ru": "Привет! 👋 Я бот тренера <b>Лизы Иванченко</b>, магистра физической культуры.\n\nПолноценные 50-минутные тренировки дома, без жёстких диет и истощения: подтянутая фигура, плоский живот, сильная спина."
 	},
 	"groups": {
-		"uk": "📍 <b>Gym4Fit Салтівка</b>\nВт / Чт: 17:00 TRX • 18:00 Pilates • 19:00 Body Pump\nСб: 10:00 TRX • 17:30 Functional Training\n\n📍 <b>Клуб Тетра</b>\nBody Pump • Morning Workout • TRX • Cycle • Functional Step\nАктуальний розклад — в особистих повідомленнях.\n\nЩоб записатись, напиши Лізі 👇",
-		"en": "📍 <b>Gym4Fit Saltivka</b>\nTue / Thu: 17:00 TRX • 18:00 Pilates • 19:00 Body Pump\nSat: 10:00 TRX • 17:30 Functional Training\n\n📍 <b>Tetra club</b>\nBody Pump • Morning Workout • TRX • Cycle • Functional Step\nAsk Liza for the current schedule.\n\nTo sign up, message Liza 👇",
-		"ru": "📍 <b>Gym4Fit Салтовка</b>\nВт / Чт: 17:00 TRX • 18:00 Pilates • 19:00 Body Pump\nСб: 10:00 TRX • 17:30 Functional Training\n\n📍 <b>Клуб Тетра</b>\nBody Pump • Morning Workout • TRX • Cycle • Functional Step\nАктуальное расписание — в личных сообщениях.\n\nЧтобы записаться, напиши Лизе 👇"
+		"uk": "📍 <b>Gym4Fit Салтівка</b>\nВт / Чт: 17:00 TRX • 18:00 Pilates • 19:00 Power Sculpt\nСб: 10:00 TRX • 17:30 Functional Training\n\n📍 <b>Клуб Тетра</b>\nPower Sculpt • Morning Workout • TRX • Cycle • Functional Step\nАктуальний розклад — в особистих повідомленнях.\n\nЩоб записатись, напиши Лізі 👇",
+		"en": "📍 <b>Gym4Fit Saltivka</b>\nTue / Thu: 17:00 TRX • 18:00 Pilates • 19:00 Power Sculpt\nSat: 10:00 TRX • 17:30 Functional Training\n\n📍 <b>Tetra club</b>\nPower Sculpt • Morning Workout • TRX • Cycle • Functional Step\nAsk Liza for the current schedule.\n\nTo sign up, message Liza 👇",
+		"ru": "📍 <b>Gym4Fit Салтовка</b>\nВт / Чт: 17:00 TRX • 18:00 Pilates • 19:00 Power Sculpt\nСб: 10:00 TRX • 17:30 Functional Training\n\n📍 <b>Клуб Тетра</b>\nPower Sculpt • Morning Workout • TRX • Cycle • Functional Step\nАктуальное расписание — в личных сообщениях.\n\nЧтобы записаться, напиши Лизе 👇"
 	},
 	"personal": {
 		"uk": "💪 <b>Персонально з Лізою</b>\n\n• Онлайн-тренування 1:1 по відеозв'язку\n• Персональний план для самостійних тренувань з відео вправ\n• Відновлення після пологів — індивідуально\n\nНапиши Лізі, щоб підібрати формат 👇",
@@ -63,14 +63,14 @@
 		{
 			"id": "bodypump",
 			"title": {
-				"uk": "Body Pump Online",
-				"en": "Body Pump Online",
-				"ru": "Body Pump Online"
+				"uk": "Power Sculpt Online",
+				"en": "Power Sculpt Online",
+				"ru": "Power Sculpt Online"
 			},
 			"description": {
-				"uk": "🔥 <b>BODY PUMP ONLINE</b> — 6 тренувань × 50 хв під музику\nРельєф • Тонус • Жироспалювання\n\n• Full Body Workout (2) — комплексне пропрацювання всього тіла\n• Upper Body (2) — руки, плечі та підтягнута спина\n• ABT: прес, сідниці, ноги (2) — акцент на нижню частину тіла\n• Висока витрата калорій без виснажливого бігу\n• Контроль техніки та темпу на кожному підході\n\nРівень: базовий та середній\nІнвентар: гантелі або пляшки з водою\nДоступ у закритому Telegram-каналі, назавжди.",
-				"en": "🔥 <b>BODY PUMP ONLINE</b> — 6 workouts × 50 min to music\nDefinition • Tone • Fat burning\n\n• Full Body Workout (2) — the whole body\n• Upper Body (2) — arms, shoulders and a toned back\n• ABT: abs, glutes, legs (2) — lower body focus\n• High calorie burn without exhausting runs\n• Technique and tempo control on every set\n\nLevel: beginner to intermediate\nEquipment: dumbbells or water bottles\nLifetime access in a private Telegram channel.",
-				"ru": "🔥 <b>BODY PUMP ONLINE</b> — 6 тренировок × 50 мин под музыку\nРельеф • Тонус • Жиросжигание\n\n• Full Body Workout (2) — комплексная проработка всего тела\n• Upper Body (2) — руки, плечи и подтянутая спина\n• ABT: пресс, ягодицы, ноги (2) — акцент на нижнюю часть тела\n• Высокий расход калорий без изнурительного бега\n• Контроль техники и темпа в каждом подходе\n\nУровень: базовый и средний\nИнвентарь: гантели или бутылки с водой\nДоступ в закрытом Telegram-канале, навсегда."
+				"uk": "🔥 <b>POWER SCULPT ONLINE</b> — 6 тренувань × 50 хв під музику\nРельєф • Тонус • Жироспалювання\n\n• Full Body Workout (2) — комплексне пропрацювання всього тіла\n• Upper Body (2) — руки, плечі та підтягнута спина\n• ABT: прес, сідниці, ноги (2) — акцент на нижню частину тіла\n• Висока витрата калорій без виснажливого бігу\n• Контроль техніки та темпу на кожному підході\n\nРівень: базовий та середній\nІнвентар: гантелі або пляшки з водою\nДоступ у закритому Telegram-каналі, назавжди.",
+				"en": "🔥 <b>POWER SCULPT ONLINE</b> — 6 workouts × 50 min to music\nDefinition • Tone • Fat burning\n\n• Full Body Workout (2) — the whole body\n• Upper Body (2) — arms, shoulders and a toned back\n• ABT: abs, glutes, legs (2) — lower body focus\n• High calorie burn without exhausting runs\n• Technique and tempo control on every set\n\nLevel: beginner to intermediate\nEquipment: dumbbells or water bottles\nLifetime access in a private Telegram channel.",
+				"ru": "🔥 <b>POWER SCULPT ONLINE</b> — 6 тренировок × 50 мин под музыку\nРельеф • Тонус • Жиросжигание\n\n• Full Body Workout (2) — комплексная проработка всего тела\n• Upper Body (2) — руки, плечи и подтянутая спина\n• ABT: пресс, ягодицы, ноги (2) — акцент на нижнюю часть тела\n• Высокий расход калорий без изнурительного бега\n• Контроль техники и темпа в каждом подходе\n\nУровень: базовый и средний\nИнвентарь: гантели или бутылки с водой\nДоступ в закрытом Telegram-канале, навсегда."
 			},
 			"price": {
 				"uk": "790 грн (ціна на старті, замість 1090)",

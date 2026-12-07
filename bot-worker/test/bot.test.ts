@@ -38,7 +38,7 @@ describe("menu and previews", () => {
 		const rows = api.last().kb!.inline_keyboard;
 		expect(rows.slice(0, 3).map((r) => r[0].text)).toEqual([
 			"1️⃣ Pilates Online · прев'ю",
-			"2️⃣ Body Pump Online · прев'ю",
+			"2️⃣ Power Sculpt Online · прев'ю",
 			"3️⃣ Deep Core Challenge · прев'ю",
 		]);
 		expect(rows[0][0].callback_data).toBe("c:pilates");
