@@ -129,7 +129,7 @@ var I18N = {
       "faq.a1": "Так, абсолютно. У кожному уроці я детально проговорюю техніку безпеки та показую варіанти спрощення вправ. Ти можеш ставити відео на паузу, відпочивати у своєму ритмі та поступово збільшувати навантаження.",
       "faq.q2": "Який інвентар потрібен для занять вдома?",
       "faq.q3": "Як відбувається оплата та відкриття доступу до курсу?",
-      "faq.a3": "Натискай кнопку «Придбати курс» та переходь у Telegram або Instagram Direct — я надішлю реквізити та додам тебе в закритий канал курсу протягом кількох хвилин після оплати.",
+      "faq.a3": "Натискай кнопку «Придбати курс» та переходь у Telegram-бот або Instagram Direct — ти одразу отримаєш інструкцію з оплати та доступ у закритий канал курсу.",
       "faq.q4": "Де знаходяться уроки і скільки часу діє доступ?",
       "faq.a4": "Усі тренування завантажені у високій якості в закритий Telegram-канал зі зручною навігацією. Доступ залишається з тобою назавжди — ти можеш проходити курс повторно у будь-який зручний час.",
 
@@ -146,6 +146,7 @@ var I18N = {
       "modal.tgDmBtn": "Написати в Telegram",
       "modal.tgBotBtn": "Відкрити Telegram-бот",
       "modal.copyBtn": "Скопіювати текст",
+      "modal.copyHintIg": "Для Instagram Direct — скопіюй текст:",
       "modal.copied": "Скопійовано ✓",
       "modal.copyFallback": "Виділіть вручну",
       "modal.eyebrowAccess": "Оформлення доступу",
@@ -210,7 +211,7 @@ var I18N = {
       "offer.intro": 'Ці умови пояснюють, як працюють онлайн-курси тренерки Лізи Іванченко (Instagram <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">@coach_liz__</a>): що ти отримуєш, як відкривається доступ і як ним користуватися.',
       "offer.c1": "<strong>PILATES ONLINE</strong>: 8 тренувань по 50 хвилин у записі.",
       "offer.c2": "<strong>BODY PUMP ONLINE</strong>: 6 тренувань по 50 хвилин у записі.",
-      "offer.s2_1": 'Напиши в <a href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">Instagram Direct (@coach_liz__)</a> або в <a href="https://t.me/Yelyzaveta_Ivanchenko" target="_blank" rel="noopener">Telegram</a> і вкажи, який курс обираєш.'
+      "offer.s2_1": 'Відкрий <a href="https://t.me/coach_liz_bot" target="_blank" rel="noopener">Telegram-бот (@coach_liz_bot)</a> або напиши в <a href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">Instagram Direct (@coach_liz__)</a> чи в <a href="https://t.me/Yelyzaveta_Ivanchenko" target="_blank" rel="noopener">Telegram</a> і обери потрібний курс.'
     },
     prices: {
       pilates: { old: "1290", current: "990 грн", note: "ціна на старті" },
@@ -380,7 +381,7 @@ var I18N = {
       "faq.a1": "Absolutely. In every session I explain safe form step by step and show easier modifications. You can pause anytime, rest at your own pace and build up gradually.",
       "faq.q2": "What equipment do I need at home?",
       "faq.q3": "How do payment and course access work?",
-      "faq.a3": "Click “Get the course” and message me in Telegram or Instagram Direct — I’ll send payment details and add you to the private course channel within minutes after payment.",
+      "faq.a3": "Click “Get the course” and open our Telegram bot or Instagram Direct — you will immediately receive payment instructions and access to the private course channel.",
       "faq.q4": "Where are the lessons hosted and how long does access last?",
       "faq.a4": "All workouts are uploaded in HD inside a structured private Telegram channel. Your access is lifetime — you can repeat the course whenever you like.",
 
@@ -397,6 +398,7 @@ var I18N = {
       "modal.tgDmBtn": "Message on Telegram",
       "modal.tgBotBtn": "Open Telegram Bot",
       "modal.copyBtn": "Copy message",
+      "modal.copyHintIg": "For Instagram Direct — copy message:",
       "modal.copied": "Copied ✓",
       "modal.copyFallback": "Select manually",
       "modal.eyebrowAccess": "Course Access",
@@ -461,7 +463,7 @@ var I18N = {
       "offer.intro": 'These terms explain how online courses by coach Liza Ivanchenko (Instagram <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">@coach_liz__</a>) work: what you receive, how access is granted and how to use it.',
       "offer.c1": "<strong>PILATES ONLINE</strong>: 8 recorded workouts × 50 minutes.",
       "offer.c2": "<strong>BODY PUMP ONLINE</strong>: 6 recorded workouts × 50 minutes.",
-      "offer.s2_1": 'Message <a href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">Instagram Direct (@coach_liz__)</a> or <a href="https://t.me/Yelyzaveta_Ivanchenko" target="_blank" rel="noopener">Telegram</a> and let me know which course you choose.'
+      "offer.s2_1": 'Open our <a href="https://t.me/coach_liz_bot" target="_blank" rel="noopener">Telegram bot (@coach_liz_bot)</a> or message <a href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">Instagram Direct (@coach_liz__)</a> / <a href="https://t.me/Yelyzaveta_Ivanchenko" target="_blank" rel="noopener">Telegram</a> and pick the course you want.'
     },
     prices: {
       pilates: { old: "1290", current: "990 UAH", note: "launch price" },
@@ -631,7 +633,7 @@ var I18N = {
       "faq.a1": "Да, абсолютно. В каждом уроке я подробно проговариваю технику безопасности и показываю варианты упрощения упражнений. Ты можешь ставить видео на паузу, отдыхать в своём ритме и постепенно увеличивать нагрузку.",
       "faq.q2": "Какой инвентарь нужен для занятий дома?",
       "faq.q3": "Как происходит оплата и открытие доступа к курсу?",
-      "faq.a3": "Нажимай кнопку «Приобрести курс» и переходи в Telegram или Instagram Direct — я пришлю реквизиты и добавлю тебя в закрытый канал курса в течение нескольких минут после оплаты.",
+      "faq.a3": "Нажимай кнопку «Приобрести курс» и переходи в Telegram-бот или Instagram Direct — ты сразу получишь инструкцию по оплате и доступ в закрытый канал курса.",
       "faq.q4": "Где находятся уроки и сколько действует доступ?",
       "faq.a4": "Все тренировки загружены в высоком качестве в закрытый Telegram-канал с удобной навигацией. Доступ остаётся с тобой навсегда — ты можешь проходить курс повторно в любое удобное время.",
 
@@ -648,6 +650,7 @@ var I18N = {
       "modal.tgDmBtn": "Написать в Telegram",
       "modal.tgBotBtn": "Открыть Telegram-бот",
       "modal.copyBtn": "Скопировать текст",
+      "modal.copyHintIg": "Для Instagram Direct — скопируй текст:",
       "modal.copied": "Скопировано ✓",
       "modal.copyFallback": "Выделите вручную",
       "modal.eyebrowAccess": "Оформление доступа",
@@ -712,7 +715,7 @@ var I18N = {
       "offer.intro": 'Эти условия объясняют, как работают онлайн-курсы тренера Лизы Иванченко (Instagram <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">@coach_liz__</a>): что ты получаешь, как открывается доступ и как им пользоваться.',
       "offer.c1": "<strong>PILATES ONLINE</strong>: 8 тренировок по 50 минут в записи.",
       "offer.c2": "<strong>BODY PUMP ONLINE</strong>: 6 тренировок по 50 минут в записи.",
-      "offer.s2_1": 'Напиши в <a href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">Instagram Direct (@coach_liz__)</a> или в <a href="https://t.me/Yelyzaveta_Ivanchenko" target="_blank" rel="noopener">Telegram</a> и укажи, какой курс выбираешь.'
+      "offer.s2_1": 'Открой <a href="https://t.me/coach_liz_bot" target="_blank" rel="noopener">Telegram-бот (@coach_liz_bot)</a> или напиши в <a href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">Instagram Direct (@coach_liz__)</a> / <a href="https://t.me/Yelyzaveta_Ivanchenko" target="_blank" rel="noopener">Telegram</a> и выбери нужный курс.'
     },
     prices: {
       pilates: { old: "1290", current: "990 грн", note: "цена на старте" },

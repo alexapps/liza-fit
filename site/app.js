@@ -78,10 +78,25 @@
     }
   }
 
-  // 1. Локалізація (UA / EN / RU)
+  // 1. Локалізація (UA / EN / RU) та збереження UTM-джерела
   var LANG_STORAGE_KEY = "coachliz_lang";
+  var SRC_STORAGE_KEY = "coachliz_src";
   var SUPPORTED_LANGS = ["uk", "en", "ru"];
+  var OG_LOCALES = { uk: "uk_UA", en: "en_US", ru: "ru_RU" };
   var currentLang = "uk";
+
+  (function captureTrafficSource() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var raw = params.get("utm_source");
+      if (!raw && params.get("fbclid")) raw = "meta";
+      if (!raw && params.get("gclid")) raw = "google";
+      if (raw) {
+        var clean = String(raw).toLowerCase().replace(/[^a-z0-9_]/g, "").slice(0, 16);
+        if (clean) sessionStorage.setItem(SRC_STORAGE_KEY, clean);
+      }
+    } catch (e) {}
+  })();
 
   function normalizeLang(val) {
     if (!val) return "";
@@ -211,12 +226,32 @@
 
     if (bundle) {
       var pageType = document.documentElement.getAttribute("data-page") || "index";
+      var baseUrl = pageType === "offer"
+        ? "https://coachliz.fitness/offer.html"
+        : "https://coachliz.fitness/";
+      var localizedUrl = normalized === "uk" ? baseUrl : baseUrl + "?lang=" + normalized;
+
+      var canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (canonicalEl) canonicalEl.setAttribute("href", localizedUrl);
+
+      var ogUrlEl = document.querySelector('meta[property="og:url"]');
+      if (ogUrlEl) ogUrlEl.setAttribute("content", localizedUrl);
+
+      var ogLocaleEl = document.querySelector('meta[property="og:locale"]');
+      if (ogLocaleEl && OG_LOCALES[normalized]) {
+        ogLocaleEl.setAttribute("content", OG_LOCALES[normalized]);
+      }
+
       if (bundle.meta) {
         var nextTitle = pageType === "offer" ? bundle.meta.offerTitle : bundle.meta.indexTitle;
         var nextDesc = pageType === "offer" ? bundle.meta.offerDesc : bundle.meta.indexDesc;
         if (nextTitle) document.title = nextTitle;
         var descMeta = document.querySelector('meta[name="description"]');
         if (descMeta && nextDesc) descMeta.setAttribute("content", nextDesc);
+        var ogTitleEl = document.querySelector('meta[property="og:title"]');
+        if (ogTitleEl && nextTitle) ogTitleEl.setAttribute("content", nextTitle);
+        var ogDescEl = document.querySelector('meta[property="og:description"]');
+        if (ogDescEl && nextDesc) ogDescEl.setAttribute("content", nextDesc);
       }
 
       document.querySelectorAll("[data-i18n]").forEach(function (el) {
@@ -290,6 +325,7 @@
   var modalTgLink = document.getElementById("modalTgLink");
   var modalTgLabel = document.getElementById("modalTgLabel");
   var modalIgLink = document.getElementById("modalIgLink");
+  var copyHelperLabel = document.getElementById("copyHelperLabel");
   var copyPreviewText = document.getElementById("copyPreviewText");
   var copyMsgBtn = document.getElementById("copyMsgBtn");
   var sandboxNotice = document.getElementById("sandboxNotice");
@@ -312,8 +348,16 @@
       return "https://t.me/" + SITE.telegramManager + "?text=" + encodeURIComponent(message);
     }
     var botName = SITE.bot || "coach_liz_bot";
-    // Мова сайту передається боту: ?start=pilates-ru (лише [A-Za-z0-9_-]).
-    var payload = item.botStart ? item.botStart + "-" + currentLang : currentLang;
+    var src = "";
+    try {
+      src = sessionStorage.getItem(SRC_STORAGE_KEY) || "";
+    } catch (e) {}
+    // Мова сайту та джерело (UTM) передаються боту: ?start=pilates-uk-instagram (макс. 64 символи).
+    var parts = [];
+    if (item.botStart) parts.push(item.botStart);
+    parts.push(currentLang);
+    if (src) parts.push(src);
+    var payload = parts.join("-").slice(0, 64);
     return "https://t.me/" + botName + "?start=" + encodeURIComponent(payload);
   }
 
@@ -357,13 +401,18 @@
     }
 
     modalTgLink.href = buildTelegramUrl(item, currentMessage);
+    var isBot = usesBot(item);
     if (modalTgLabel) {
-      modalTgLabel.textContent = usesBot(item)
+      modalTgLabel.textContent = isBot
         ? t("modal.tgBotBtn", "Відкрити Telegram-бот")
         : t("modal.tgDmBtn", "Написати в Telegram");
     }
     modalIgLink.href = SITE.instagramDirectUrl;
 
+    if (copyHelperLabel) {
+      copyHelperLabel.textContent = t("modal.copyHintIg", "Для Instagram Direct — скопіюй текст:");
+      copyHelperLabel.classList.toggle("is-hidden", !isBot);
+    }
     copyPreviewText.textContent = "«" + currentMessage + "»";
     copyMsgBtn.textContent = t("modal.copyBtn", "Скопіювати текст");
 

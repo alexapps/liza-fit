@@ -1,15 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://coachliz.fitness/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://coachliz.fitness/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coachliz.fitness/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://coachliz.fitness/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coachliz.fitness/"/>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://coachliz.fitness/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://coachliz.fitness/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coachliz.fitness/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://coachliz.fitness/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coachliz.fitness/"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coachliz.fitness/?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://coachliz.fitness/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coachliz.fitness/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://coachliz.fitness/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coachliz.fitness/"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://coachliz.fitness/offer.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://coachliz.fitness/offer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coachliz.fitness/offer.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://coachliz.fitness/offer.html?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coachliz.fitness/offer.html"/>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://coachliz.fitness/offer.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://coachliz.fitness/offer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coachliz.fitness/offer.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://coachliz.fitness/offer.html?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coachliz.fitness/offer.html"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://coachliz.fitness/offer.html?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://coachliz.fitness/offer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coachliz.fitness/offer.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://coachliz.fitness/offer.html?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coachliz.fitness/offer.html"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>

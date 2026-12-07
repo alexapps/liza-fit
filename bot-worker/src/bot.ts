@@ -35,11 +35,19 @@ const kb = (...rows: InlineButton[][]): Keyboard => ({ inline_keyboard: rows });
 const displayName = (u: User) => [u.first_name, u.last_name].filter(Boolean).join(" ").trim();
 
 /** "pilates-ru" → ["pilates", "ru"], "ru" → ["", "ru"], "pilates" → ["pilates", ""]. */
-export function splitStartArg(arg: string): [string, string] {
-	if (hasLang(arg)) return ["", arg];
-	const i = arg.lastIndexOf("-");
-	if (i > 0 && hasLang(arg.slice(i + 1))) return [arg.slice(0, i), arg.slice(i + 1)];
-	return [arg, ""];
+export function splitStartArg(arg: string): [string, string, string] {
+	const parts = arg.split("-");
+	if (parts.length === 1) {
+		return hasLang(arg) ? ["", arg, ""] : [arg, "", ""];
+	}
+	if (hasLang(parts[0])) {
+		return ["", parts[0], parts.slice(1).join("-")];
+	}
+	const langIdx = parts.findIndex((p, idx) => idx > 0 && hasLang(p));
+	if (langIdx > 0) {
+		return [parts.slice(0, langIdx).join("-"), parts[langIdx], parts.slice(langIdx + 1).join("-")];
+	}
+	return [arg, "", ""];
 }
 
 export interface BotDeps {
@@ -190,8 +198,11 @@ export class Bot {
 			return this.api.sendMessage(m.chat.id, t(lang, "lang.choose"), this.langPicker());
 		if (cmd === "/start" && arg) {
 			// Deep link from the site / Instagram: t.me/<bot>?start=pilates,
-			// optionally with the site's language: pilates-ru, or just ru.
-			const [id, siteLang] = splitStartArg(arg);
+			// optionally with language and UTM source: pilates-ru, pilates-uk-instagram, or en-meta.
+			const [id, siteLang, source] = splitStartArg(arg);
+			if (source) {
+				this.log(`start user=${from.id} course=${id || "-"} lang=${siteLang || "-"} src=${source}`);
+			}
 			if (siteLang) {
 				lang = siteLang;
 				await this.store.setLang(from.id, siteLang);

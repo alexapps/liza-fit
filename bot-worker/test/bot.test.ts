@@ -71,10 +71,19 @@ describe("menu and previews", () => {
 	});
 
 	it("splits start payloads", () => {
-		expect(splitStartArg("bodypump-en")).toEqual(["bodypump", "en"]);
-		expect(splitStartArg("uk")).toEqual(["", "uk"]);
-		expect(splitStartArg("core")).toEqual(["core", ""]);
-		expect(splitStartArg("core-xx")).toEqual(["core-xx", ""]);
+		expect(splitStartArg("bodypump-en")).toEqual(["bodypump", "en", ""]);
+		expect(splitStartArg("pilates-uk-instagram")).toEqual(["pilates", "uk", "instagram"]);
+		expect(splitStartArg("en-meta")).toEqual(["", "en", "meta"]);
+		expect(splitStartArg("uk")).toEqual(["", "uk", ""]);
+		expect(splitStartArg("core")).toEqual(["core", "", ""]);
+		expect(splitStartArg("core-xx")).toEqual(["core-xx", "", ""]);
+	});
+
+	it("deep link with UTM source opens the right course and language", async () => {
+		const { api, bot } = setup();
+		await bot.handle(msg(CUSTOMER, "/start pilates-en-instagram", "uk-UA"));
+		expect(api.last().kb!.inline_keyboard[2][0].callback_data).toBe("paid:pilates");
+		expect(api.last().text).toContain("8 workouts");
 	});
 
 	it("waitlist course offers the waitlist instead of buying", async () => {
