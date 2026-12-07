@@ -2,12 +2,15 @@ package bot
 
 import (
 	"context"
+	"net/http"
 	"path/filepath"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/alexapps/liza-fit/internal/catalog"
+	"github.com/alexapps/liza-fit/internal/i18n"
+	"github.com/alexapps/liza-fit/internal/payment"
 	"github.com/alexapps/liza-fit/internal/store"
 	tg "github.com/alexapps/liza-fit/internal/telegram"
 )
@@ -63,16 +66,28 @@ const (
 
 func setup(t *testing.T) (*Bot, *fakeAPI, *store.Store) {
 	t.Helper()
+	T := func(s string) catalog.Text { return catalog.Text{"": s} }
 	cat := &catalog.Catalog{
-		Welcome: "hi", PaidThanks: "thanks", AccessGranted: "granted", Waitlist: "wait",
-		Courses: []catalog.Course{{ID: "pilates", Title: "Pilates", Price: "100 грн", PayURL: "https://pay", ChannelID: pilatesC}},
+		DefaultLang: "uk", Welcome: catalog.Text{"uk": "привіт", "en": "hello"},
+		PaidThanks: T("thanks"), AccessGranted: T("granted"), Waitlist: T("wait"),
+		FreeChannelURL: "https://t.me/free",
+		Courses: []catalog.Course{
+			{ID: "pilates", Title: catalog.Text{"uk": "Пілатес", "en": "Pilates"}, Price: T("100 грн"), AmountUAH: 100,
+				PayURL: "https://pay", PreviewURL: "https://t.me/pilates_prv", ChannelID: pilatesC},
+			{ID: "bodypump", Title: T("Body Pump"), PreviewURL: "https://t.me/pump_prv", ChannelID: -100222},
+			{ID: "core", Title: T("Deep Core"), Waitlist: true},
+		},
+	}
+	tr, err := i18n.Load("uk")
+	if err != nil {
+		t.Fatal(err)
 	}
 	st, err := store.Open(filepath.Join(t.TempDir(), "c.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	api := &fakeAPI{}
-	return New(api, cat, st, []int64{admin}), api, st
+	return New(api, cat, st, tr, []int64{admin}), api, st
 }
 
 func msg(from int64, text string) tg.Update {
@@ -91,8 +106,11 @@ func TestDeepLinkOpensCourseCard(t *testing.T) {
 	if !strings.Contains(m.text, "100 грн") {
 		t.Fatalf("expected course card with price, got %q", m.text)
 	}
-	if m.kb.Rows[0][0].URL != "https://pay" {
-		t.Fatalf("first button should be the payment link: %+v", m.kb.Rows[0])
+	if m.kb.Rows[0][0].URL != "https://t.me/pilates_prv" {
+		t.Fatalf("first button should be the preview: %+v", m.kb.Rows[0])
+	}
+	if m.kb.Rows[1][0].URL != "https://pay" {
+		t.Fatalf("second button should be the payment link (manual mode): %+v", m.kb.Rows[1])
 	}
 }
 
@@ -181,5 +199,109 @@ func TestWaitlistNotifiesAdminOnce(t *testing.T) {
 	b.Handle(ctx, cb(customer, "wait"))
 	if n := len(api.to(admin)); n != 1 {
 		t.Fatalf("admin should be notified once, got %d", n)
+	}
+}
+
+func TestWelcomeShowsNumberedPreviews(t *testing.T) {
+	b, api, _ := setup(t)
+	b.Handle(context.Background(), msg(customer, "/start"))
+	m := api.last()
+	want := []string{"1️⃣ Пілатес · прев'ю", "2️⃣ Body Pump · прев'ю", "3️⃣ Deep Core · прев'ю"}
+	for i, w := range want {
+		if got := m.kb.Rows[i][0]; got.Text != w || got.CallbackData == "" {
+			t.Errorf("row %d = %+v, want %q", i, got, w)
+		}
+	}
+}
+
+func TestLanguageFromTelegramAndExplicitChoice(t *testing.T) {
+	b, api, _ := setup(t)
+	ctx := context.Background()
+	en := msg(customer, "/start")
+	en.Message.From.LanguageCode = "en-GB"
+	b.Handle(ctx, en)
+	if m := api.last(); !strings.HasPrefix(m.text, "hello") || m.kb.Rows[0][0].Text != "1️⃣ Pilates · preview" {
+		t.Fatalf("expected English menu, got %q / %q", m.text, m.kb.Rows[0][0].Text)
+	}
+	b.Handle(ctx, cb(customer, "setlang:uk")) // explicit choice wins over app language
+	b.Handle(ctx, en)
+	if m := api.last(); !strings.HasPrefix(m.text, "привіт") {
+		t.Fatalf("expected Ukrainian after /lang, got %q", m.text)
+	}
+}
+
+func TestWaitlistCourseCard(t *testing.T) {
+	b, api, _ := setup(t)
+	b.Handle(context.Background(), cb(customer, "c:core"))
+	m := api.last()
+	if m.kb.Rows[0][0].CallbackData != "wait:core" {
+		t.Fatalf("waitlist course should offer the waitlist: %+v", m.kb.Rows)
+	}
+}
+
+type fakePay struct{ orders []payment.Order }
+
+func (f *fakePay) Name() string { return "fake" }
+func (f *fakePay) CreateInvoice(_ context.Context, o payment.Order) (payment.Invoice, error) {
+	f.orders = append(f.orders, o)
+	return payment.Invoice{URL: "https://pay.test/" + o.ID, Ref: "ref-" + o.ID}, nil
+}
+func (f *fakePay) ParseWebhook(*http.Request) (payment.Event, error) { return payment.Event{}, nil }
+
+func TestAutomaticPaymentGrantsOnce(t *testing.T) {
+	b, api, st := setup(t)
+	pay := &fakePay{}
+	b.WithPayments(pay)
+	ctx := context.Background()
+
+	b.Handle(ctx, cb(customer, "c:pilates"))
+	if got := api.last().kb.Rows[1][0].CallbackData; got != "buy:pilates" {
+		t.Fatalf("acquiring mode should show buy callback, got %q", got)
+	}
+	b.Handle(ctx, cb(customer, "buy:pilates"))
+	if len(pay.orders) != 1 || pay.orders[0].AmountKop != 10000 {
+		t.Fatalf("invoice not created correctly: %+v", pay.orders)
+	}
+	o := pay.orders[0]
+	if got := api.last().kb.Rows[0][0].URL; got != "https://pay.test/"+o.ID {
+		t.Fatalf("customer should get the pay link, got %q", got)
+	}
+
+	// wrong amount: no access
+	if err := b.OnPayment(ctx, payment.Event{OrderID: o.ID, Status: payment.StatusPaid, AmountKop: 1}); err == nil {
+		t.Fatal("amount mismatch should fail")
+	}
+	if st.HasAccess(customer, "pilates") {
+		t.Fatal("access granted for wrong amount")
+	}
+
+	ev := payment.Event{OrderID: o.ID, Status: payment.StatusPaid, AmountKop: 10000}
+	for i := 0; i < 2; i++ { // providers retry webhooks
+		if err := b.OnPayment(ctx, ev); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if !st.HasAccess(customer, "pilates") {
+		t.Fatal("paid order should grant access")
+	}
+	if len(api.invites) != 1 {
+		t.Fatalf("invite should be sent once, got %d", len(api.invites))
+	}
+	if got, _ := st.Order(o.ID); got.Status != "paid" || got.Ref != "ref-"+o.ID {
+		t.Fatalf("order = %+v", got)
+	}
+}
+
+func TestFailedPaymentOffersRetry(t *testing.T) {
+	b, api, st := setup(t)
+	pay := &fakePay{}
+	b.WithPayments(pay)
+	ctx := context.Background()
+	b.Handle(ctx, cb(customer, "buy:pilates"))
+	if err := b.OnPayment(ctx, payment.Event{OrderID: pay.orders[0].ID, Status: payment.StatusFailed}); err != nil {
+		t.Fatal(err)
+	}
+	if st.HasAccess(customer, "pilates") || api.last().kb.Rows[0][0].CallbackData != "buy:pilates" {
+		t.Fatalf("failed payment should offer retry: %+v", api.last())
 	}
 }

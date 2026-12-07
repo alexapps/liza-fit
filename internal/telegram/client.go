@@ -65,10 +65,11 @@ func (c *Client) call(ctx context.Context, method string, params any, out any) e
 // ---- Types (only the fields we use) ----
 
 type User struct {
-	ID        int64  `json:"id"`
-	FirstName string `json:"first_name"`
-	LastName  string `json:"last_name"`
-	Username  string `json:"username"`
+	ID           int64  `json:"id"`
+	FirstName    string `json:"first_name"`
+	LastName     string `json:"last_name"`
+	Username     string `json:"username"`
+	LanguageCode string `json:"language_code"` // from the user's Telegram app settings
 }
 
 type Chat struct {
@@ -123,7 +124,7 @@ func (c *Client) GetUpdates(ctx context.Context, offset int) ([]Update, error) {
 	err := c.call(ctx, "getUpdates", map[string]any{
 		"offset":          offset,
 		"timeout":         50,
-		"allowed_updates": []string{"message", "callback_query", "chat_join_request"},
+		"allowed_updates": allowedUpdates,
 	}, &ups)
 	return ups, err
 }
@@ -167,4 +168,34 @@ func (c *Client) RemoveMember(ctx context.Context, chatID, userID int64) error {
 		return err
 	}
 	return c.call(ctx, "unbanChatMember", map[string]any{"chat_id": chatID, "user_id": userID, "only_if_banned": true}, nil)
+}
+
+type BotCommand struct {
+	Command     string `json:"command"`
+	Description string `json:"description"`
+}
+
+// SetCommands sets the "/" menu. lang "" is the default for all users;
+// a language code ("en") overrides it for users with that app language.
+func (c *Client) SetCommands(ctx context.Context, cmds []BotCommand, lang string) error {
+	p := map[string]any{"commands": cmds}
+	if lang != "" {
+		p["language_code"] = lang
+	}
+	return c.call(ctx, "setMyCommands", p, nil)
+}
+
+var allowedUpdates = []string{"message", "callback_query", "chat_join_request"}
+
+// SetWebhook switches the bot to webhook mode. Telegram will send the secret
+// in the X-Telegram-Bot-Api-Secret-Token header of every update.
+func (c *Client) SetWebhook(ctx context.Context, url, secret string) error {
+	return c.call(ctx, "setWebhook", map[string]any{
+		"url": url, "secret_token": secret, "allowed_updates": allowedUpdates,
+	}, nil)
+}
+
+// DeleteWebhook switches back to getUpdates (long polling).
+func (c *Client) DeleteWebhook(ctx context.Context) error {
+	return c.call(ctx, "deleteWebhook", map[string]any{}, nil)
 }
