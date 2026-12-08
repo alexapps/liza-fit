@@ -6,6 +6,9 @@
 /img/*
   Cache-Control: public, max-age=2592000, immutable
 
+/video/*
+  Cache-Control: public, max-age=2592000, immutable
+
 /styles.css
   Cache-Control: public, max-age=86400
 

@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wdth,wght@0,75..100,400..800;1,75..100,700..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261207h">
+  <link rel="stylesheet" href="styles.css?v=20261208b">
 
   <!-- JSON-LD Мікророзмітка (Schema.org: Person, Courses, FAQPage) для SEO -->
   <script type="application/ld+json">
@@ -112,7 +112,7 @@
             "item": {
               "@type": "Course",
               "name": "Pilates Online",
-              "url": "https://coachliz.fitness/#courses",
+              "url": "https://coachliz.fitness/pilates-online",
               "inLanguage": "uk",
               "description": "8 повноцінних тренувань по 50 хвилин у записі: активація м’язів центру, мобільність грудного відділу, ТБС та сідниці, Strong Core & Glutes.",
               "offers": {
@@ -120,7 +120,7 @@
                 "price": "990",
                 "priceCurrency": "UAH",
                 "availability": "https://schema.org/InStock",
-                "url": "https://coachliz.fitness/#courses"
+                "url": "https://coachliz.fitness/pilates-online"
               },
               "provider": {
                 "@type": "Person",
@@ -134,7 +134,7 @@
             "item": {
               "@type": "Course",
               "name": "Power Sculpt Online",
-              "url": "https://coachliz.fitness/#courses",
+              "url": "https://coachliz.fitness/power-sculpt",
               "inLanguage": "uk",
               "description": "6 силових тренувань по 50 хвилин у записі під музику: Full Body, Upper Body та ABT (прес, сідниці, ноги).",
               "offers": {
@@ -142,7 +142,7 @@
                 "price": "790",
                 "priceCurrency": "UAH",
                 "availability": "https://schema.org/InStock",
-                "url": "https://coachliz.fitness/#courses"
+                "url": "https://coachliz.fitness/power-sculpt"
               },
               "provider": {
                 "@type": "Person",
@@ -185,6 +185,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Усі уроки розміщені в закритому структурованому Telegram-каналі у високій якості. Доступ залишається з тобою назавжди — ти можеш займатися у власному темпі."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Що таке тренування Power Sculpt і чим вони відрізняються від звичайного фітнесу?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Power Sculpt — це структуроване силове тренування з власною вагою або гантелями під музику, спрямоване на створення підтягнутого рельєфу, тонус м’язів та активне жироспалювання без виснажливого бігу. На відміну від хаотичних вправ, кожен урок побудований на чіткому контролі техніки та темпу з акцентом на спину, руки, прес і сідниці."
             }
           }
         ]
@@ -312,6 +320,7 @@
             <li data-i18n="pilates.l4">Full Body тренування з гантелею, мініболом і фітболом</li>
             <li data-i18n="pilates.l5">Програма Strong Core &amp; Glutes для підтягнутого силуету</li>
           </ul>
+          <a class="course-details-link" href="pilates-online" data-local-link data-i18n="courses.detailsLink">Детальніше про програму та відео-прев’ю →</a>
           <div class="course-footer">
             <div class="course-price-row">
               <span class="course-price" data-price="pilates"><s class="price-old">1290</s><span class="price-arrow" aria-hidden="true">→</span><span class="price-current">990 грн</span><span class="price-note">ціна на старті</span></span>
@@ -347,6 +356,7 @@
             <li data-i18n="pump.l4">Висока витрата калорій без виснажливого бігу</li>
             <li data-i18n="pump.l5">Чіткий контроль техніки та темпу на кожному підході</li>
           </ul>
+          <a class="course-details-link" href="power-sculpt" data-local-link data-i18n="courses.detailsLink">Детальніше про програму та відео-прев’ю →</a>
           <div class="course-footer">
             <div class="course-price-row">
               <span class="course-price" data-price="bodypump"><s class="price-old">1090</s><span class="price-arrow" aria-hidden="true">→</span><span class="price-current">790 грн</span><span class="price-note">ціна на старті</span></span>
@@ -752,6 +762,13 @@
           Усі тренування завантажені у високій якості в закритий Telegram-канал зі зручною навігацією. Доступ залишається з тобою назавжди — ти можеш проходити курс повторно у будь-який зручний час.
         </div>
       </details>
+
+      <details class="faq-item">
+        <summary data-i18n="faq.q5">Що таке тренування Power Sculpt і чим вони відрізняються від звичайного фітнесу?</summary>
+        <div class="faq-answer" data-i18n="faq.a5">
+          Power Sculpt — це структуроване силове тренування з власною вагою або гантелями під музику, спрямоване на створення підтягнутого рельєфу, тонус м’язів та активне жироспалювання без виснажливого бігу. На відміну від хаотичних вправ, кожен урок побудований на чіткому контролі техніки та темпу з акцентом на спину, руки, прес і сідниці.
+        </div>
+      </details>
     </div>
   </section>
 
@@ -763,6 +780,8 @@
 <footer class="footer">
   <a class="logo" href="#top" data-i18n-html="brand.logo">ЛІЗА <span>ІВАНЧЕНКО</span></a>
   <div class="footer-links">
+    <a href="pilates-online" data-local-link>Pilates Online</a>
+    <a href="power-sculpt" data-local-link>Power Sculpt Online</a>
     <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">Instagram @coach_liz__</a>
     <a href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener" data-i18n="footer.free">Безкоштовний канал</a>
     <a href="https://t.me/coach_liz_pilates_prv" target="_blank" rel="noopener" data-i18n="footer.prevPilates">Прев’ю Pilates</a>
@@ -847,8 +866,8 @@
   </figure>
 </div>
 
-<script src="config.js?v=20261207h"></script>
-<script src="i18n.js?v=20261207h"></script>
-<script src="app.js?v=20261207h"></script>
+<script src="config.js?v=20261208b"></script>
+<script src="i18n.js?v=20261208b"></script>
+<script src="app.js?v=20261208b"></script>
 </body>
 </html>

@@ -204,12 +204,32 @@
     document.querySelectorAll("[data-local-link]").forEach(function (a) {
       var raw = a.getAttribute("data-base-href") || a.getAttribute("href");
       if (!a.getAttribute("data-base-href")) {
-        a.setAttribute("data-base-href", raw.split("?")[0]);
+        var hashSplit = raw.split("#");
+        var cleanPath = hashSplit[0].split("?")[0];
+        var hash = hashSplit.length > 1 ? "#" + hashSplit.slice(1).join("#") : "";
+        a.setAttribute("data-base-href", cleanPath + hash);
         raw = a.getAttribute("data-base-href");
       }
-      a.setAttribute("href", lang === "uk" ? raw : raw + "?lang=" + lang);
+      var parts = raw.split("#");
+      var path = parts[0];
+      var suffix = parts.length > 1 ? "#" + parts.slice(1).join("#") : "";
+      a.setAttribute("href", (lang === "uk" ? path : path + "?lang=" + lang) + suffix);
     });
   }
+
+  var PAGE_URLS = {
+    index: "https://coachliz.fitness/",
+    offer: "https://coachliz.fitness/offer",
+    pilates: "https://coachliz.fitness/pilates-online",
+    powersculpt: "https://coachliz.fitness/power-sculpt"
+  };
+
+  var PAGE_META_KEYS = {
+    index: ["indexTitle", "indexDesc"],
+    offer: ["offerTitle", "offerDesc"],
+    pilates: ["pilatesTitle", "pilatesDesc"],
+    powersculpt: ["powerSculptTitle", "powerSculptDesc"]
+  };
 
   function applyLanguage(lang, persist) {
     var normalized = normalizeLang(lang) || "uk";
@@ -226,9 +246,7 @@
 
     if (bundle) {
       var pageType = document.documentElement.getAttribute("data-page") || "index";
-      var baseUrl = pageType === "offer"
-        ? "https://coachliz.fitness/offer"
-        : "https://coachliz.fitness/";
+      var baseUrl = PAGE_URLS[pageType] || PAGE_URLS.index;
       var localizedUrl = normalized === "uk" ? baseUrl : baseUrl + "?lang=" + normalized;
 
       var canonicalEl = document.querySelector('link[rel="canonical"]');
@@ -243,8 +261,9 @@
       }
 
       if (bundle.meta) {
-        var nextTitle = pageType === "offer" ? bundle.meta.offerTitle : bundle.meta.indexTitle;
-        var nextDesc = pageType === "offer" ? bundle.meta.offerDesc : bundle.meta.indexDesc;
+        var metaKeys = PAGE_META_KEYS[pageType] || PAGE_META_KEYS.index;
+        var nextTitle = bundle.meta[metaKeys[0]];
+        var nextDesc = bundle.meta[metaKeys[1]];
         if (nextTitle) document.title = nextTitle;
         var descMeta = document.querySelector('meta[name="description"]');
         if (descMeta && nextDesc) descMeta.setAttribute("content", nextDesc);
@@ -252,6 +271,10 @@
         if (ogTitleEl && nextTitle) ogTitleEl.setAttribute("content", nextTitle);
         var ogDescEl = document.querySelector('meta[property="og:description"]');
         if (ogDescEl && nextDesc) ogDescEl.setAttribute("content", nextDesc);
+        var twTitleEl = document.querySelector('meta[name="twitter:title"]');
+        if (twTitleEl && nextTitle) twTitleEl.setAttribute("content", nextTitle);
+        var twDescEl = document.querySelector('meta[name="twitter:description"]');
+        if (twDescEl && nextDesc) twDescEl.setAttribute("content", nextDesc);
       }
 
       document.querySelectorAll("[data-i18n]").forEach(function (el) {
@@ -662,4 +685,51 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
+
+  // 7. Інтерактивні відео-прев’ю уроків (завантажуються лише по кліку)
+  var activeLessonVideo = null;
+  document.querySelectorAll("[data-video-preview]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var wrap = btn.closest(".lesson-preview");
+      if (!wrap) return;
+      var src = btn.getAttribute("data-video-preview");
+      var poster = btn.getAttribute("data-video-poster") || "";
+      var label = btn.getAttribute("data-video-label") || src;
+      if (!src) return;
+
+      if (activeLessonVideo && !activeLessonVideo.paused) {
+        activeLessonVideo.pause();
+      }
+
+      var video = document.createElement("video");
+      video.src = src;
+      if (poster) video.poster = poster;
+      video.controls = true;
+      video.playsInline = true;
+      video.setAttribute("playsinline", "");
+      video.autoplay = true;
+      video.preload = "auto";
+
+      video.addEventListener("play", function () {
+        if (activeLessonVideo && activeLessonVideo !== video && !activeLessonVideo.paused) {
+          activeLessonVideo.pause();
+        }
+        activeLessonVideo = video;
+      });
+
+      wrap.textContent = "";
+      wrap.appendChild(video);
+      activeLessonVideo = video;
+
+      var playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(function () {});
+      }
+
+      trackEvent("play_lesson_preview", {
+        page: document.documentElement.getAttribute("data-page") || "index",
+        lesson: label
+      });
+    });
+  });
 })();
