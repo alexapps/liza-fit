@@ -108,6 +108,23 @@ h1, h2, h3, .logo, .display-font {
   gap: 8px;
 }
 
+.hero-eyebrow-links {
+  flex-wrap: wrap;
+}
+
+.hero-eyebrow-links a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(239, 64, 56, 0.4);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-eyebrow-links a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
 /* ==========================================================================
    3. BUTTONS & INTERACTIVE ELEMENTS
    ========================================================================== */
@@ -681,6 +698,16 @@ h1, h2, h3, .logo, .display-font {
 
 .course-body h3 {
   font-size: clamp(32px, 4vw, 42px);
+}
+
+.course-title-link {
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.2s ease;
+}
+
+.course-title-link:hover {
+  opacity: 0.82;
 }
 
 .course-meta {

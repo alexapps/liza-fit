@@ -6,10 +6,10 @@ var I18N = {
       indexDesc: "Онлайн-курси Pilates (990 грн) та Power Sculpt (790 грн) вдома з Лізою Іванченко + безкоштовний Telegram-канал «Плаский живіт». Групи у Харкові та 1:1.",
       offerTitle: "Умови доступу до онлайн-курсів — Ліза Іванченко",
       offerDesc: "Умови доступу до онлайн-курсів Pilates Online та Power Sculpt Online від Лізи Іванченко (@coach_liz__): як отримати доступ, правила користування, безпека та контакти.",
-      pilatesTitle: "Онлайн-курс Pilates вдома (8 тренувань по 50 хв) — Ліза Іванченко",
-      pilatesDesc: "Онлайн-курс Pilates Online від Лізи Іванченко: 8 тренувань по 50 хвилин у записі для постави, глибокого кору, спини, сідниць та відновлення після пологів. 990 грн, доступ назавжди.",
-      powerSculptTitle: "Power Sculpt Online — 6 силових тренувань по 50 хв вдома | Ліза Іванченко",
-      powerSculptDesc: "Power Sculpt Online від Лізи Іванченко: 6 силових тренувань по 50 хвилин вдома з гантелями під музику (Full Body, Upper Body, ABT) для рельєфу, тонусу й жироспалювання. 790 грн, доступ назавжди."
+      pilatesTitle: "Пілатес онлайн вдома — курс Лізи Іванченко (8 тренувань)",
+      pilatesDesc: "Онлайн-курс Pilates від Лізи Іванченко: 8 тренувань по 50 хв у HD для постави, спини, глибокого кору й сідниць. Відео-прев’ю, 990 грн, доступ назавжди.",
+      powerSculptTitle: "Power Sculpt Online — силові тренування вдома (6 уроків)",
+      powerSculptDesc: "Power Sculpt Online від Лізи Іванченко: 6 силових тренувань по 50 хв вдома (Full Body, Upper Body, ABT) для рельєфу й тонусу. 790 грн, доступ назавжди."
     },
     text: {
       "nav.courses": "Онлайн-курси",
@@ -23,6 +23,7 @@ var I18N = {
       "nav.home": "На головну",
 
       "hero.eyebrow": "Онлайн-тренування • Pilates • Power Sculpt",
+      "hero.eyebrowOnline": "Онлайн-тренування",
       "hero.lead": "Повноцінні 50-хвилинні тренування вдома без жорстких дієт та виснаження. Допомагаю підтягнути фігуру, прибрати живіт, зміцнити спину та відчути контроль над кожним рухом.",
       "hero.b1": "Займайся у зручний час",
       "hero.b2": "Доступ назавжди у Telegram",
@@ -140,6 +141,8 @@ var I18N = {
       "faq.q5": "Що таке тренування Power Sculpt і чим вони відрізняються від звичайного фітнесу?",
       "faq.a5": "Power Sculpt — це структуроване силове тренування з власною вагою або гантелями під музику, спрямоване на створення підтягнутого рельєфу, тонус м’язів та активне жироспалювання без виснажливого бігу. На відміну від хаотичних вправ, кожен урок побудований на чіткому контролі техніки та темпу з акцентом на спину, руки, прес і сідниці.",
 
+      "footer.coursePilates": "Курс Pilates Online",
+      "footer.courseSculpt": "Курс Power Sculpt Online",
       "footer.free": "Безкоштовний канал",
       "footer.prevPilates": "Прев’ю Pilates",
       "footer.prevPump": "Прев’ю Power Sculpt",
@@ -380,10 +383,10 @@ var I18N = {
       indexDesc: "Online Pilates (990 UAH) & Power Sculpt (790 UAH) home courses by Liza Ivanchenko + free Flat Belly Telegram channel. Personal 1:1 coaching & Kharkiv classes.",
       offerTitle: "Online Courses Access Terms — Liza Ivanchenko",
       offerDesc: "Access terms for Pilates Online and Power Sculpt Online courses by Liza Ivanchenko (@coach_liz__): how to get access, usage rules, safety and contacts.",
-      pilatesTitle: "Pilates Online Home Course (8 Workouts × 50 min) — Liza Ivanchenko",
-      pilatesDesc: "Pilates Online by Liza Ivanchenko: 8 full 50-minute HD home workouts for posture, deep core, back relief, glutes and postpartum recovery. 990 UAH, lifetime Telegram access.",
-      powerSculptTitle: "Power Sculpt Online — 6 Strength Home Workouts × 50 min | Liza Ivanchenko",
-      powerSculptDesc: "Power Sculpt Online by Liza Ivanchenko: 6 strength workouts × 50 minutes at home with dumbbells to music (Full Body, Upper Body, ABT) for lean tone and fat burning. 790 UAH, lifetime access."
+      pilatesTitle: "Pilates Online at Home — 8 Workouts by Liza Ivanchenko",
+      pilatesDesc: "Pilates Online by Liza Ivanchenko: 8 HD 50-min home workouts for posture, back relief, deep core and glutes. Video previews, 990 UAH, lifetime access.",
+      powerSculptTitle: "Power Sculpt Online — 6 Home Strength Workouts (50 min)",
+      powerSculptDesc: "Power Sculpt Online by Liza Ivanchenko: 6 home strength workouts × 50 min (Full Body, Upper Body, ABT) for lean tone and fat burning. 790 UAH, lifetime."
     },
     text: {
       "nav.courses": "Online Courses",
@@ -397,6 +400,7 @@ var I18N = {
       "nav.home": "Back to Home",
 
       "hero.eyebrow": "Online Workouts • Pilates • Power Sculpt",
+      "hero.eyebrowOnline": "Online Workouts",
       "hero.lead": "Full 50-minute home workouts without strict diets or exhaustion. I help you tone your body, flatten your belly, strengthen your back and feel in control of every movement.",
       "hero.b1": "Train on your own schedule",
       "hero.b2": "Lifetime Telegram access",
@@ -514,6 +518,8 @@ var I18N = {
       "faq.q5": "What is Power Sculpt and how is it different from regular fitness workouts?",
       "faq.a5": "Power Sculpt is a structured strength workout using bodyweight or dumbbells to music, designed to build lean muscle definition, overall tone and high calorie burn without exhausting running. Unlike random routines, every session focuses on strict technique and tempo control targeting your back, arms, abs and glutes.",
 
+      "footer.coursePilates": "Pilates Online Course",
+      "footer.courseSculpt": "Power Sculpt Online Course",
       "footer.free": "Free Channel",
       "footer.prevPilates": "Pilates Preview",
       "footer.prevPump": "Power Sculpt Preview",
@@ -754,10 +760,10 @@ var I18N = {
       indexDesc: "Онлайн-курсы Pilates (990 грн) и Power Sculpt (790 грн) дома с Лизой Иванченко + бесплатный Telegram-канал «Плоский живот». Группы в Харькове и 1:1.",
       offerTitle: "Условия доступа к онлайн-курсам — Лиза Иванченко",
       offerDesc: "Условия доступа к онлайн-курсам Pilates Online и Power Sculpt Online от Лизы Иванченко (@coach_liz__): как получить доступ, правила, безопасность и контакты.",
-      pilatesTitle: "Онлайн-курс Pilates дома (8 тренировок по 50 мин) — Лиза Иванченко",
-      pilatesDesc: "Онлайн-курс Pilates Online от Лизы Иванченко: 8 тренировок по 50 минут в записи для осанки, глубокого кора, спины, ягодиц и восстановления после родов. 990 грн, доступ навсегда.",
-      powerSculptTitle: "Power Sculpt Online — 6 силовых тренировок по 50 мин дома | Лиза Иванченко",
-      powerSculptDesc: "Power Sculpt Online от Лизы Иванченко: 6 силовых тренировок по 50 минут дома с гантелями под музыку (Full Body, Upper Body, ABT) для рельефа, тонуса и жиросжигания. 790 грн, доступ навсегда."
+      pilatesTitle: "Пилатес онлайн дома — курс Лизы Иванченко (8 тренировок)",
+      pilatesDesc: "Онлайн-курс Pilates от Лизы Иванченко: 8 тренировок по 50 мин в HD для осанки, спины, глубокого кора и ягодиц. Видео-превью, 990 грн, доступ навсегда.",
+      powerSculptTitle: "Power Sculpt Online — силовые тренировки дома (6 уроков)",
+      powerSculptDesc: "Power Sculpt Online от Лизы Иванченко: 6 силовых тренировок по 50 мин дома (Full Body, Upper Body, ABT) для рельефа и тонуса. 790 грн, доступ навсегда."
     },
     text: {
       "nav.courses": "Онлайн-курсы",
@@ -771,6 +777,7 @@ var I18N = {
       "nav.home": "На главную",
 
       "hero.eyebrow": "Онлайн-тренировки • Pilates • Power Sculpt",
+      "hero.eyebrowOnline": "Онлайн-тренировки",
       "hero.lead": "Полноценные 50-минутные тренировки дома без жёстких диет и истощения. Помогаю подтянуть фигуру, убрать живот, укрепить спину и почувствовать контроль над каждым движением.",
       "hero.b1": "Занимайся в удобное время",
       "hero.b2": "Доступ навсегда в Telegram",
@@ -888,6 +895,8 @@ var I18N = {
       "faq.q5": "Что такое тренировки Power Sculpt и чем они отличаются от обычного фитнеса?",
       "faq.a5": "Power Sculpt — это структурированная силовая тренировка с собственным весом или гантелями под музыку, направленная на создание подтянутого рельефа, тонус мышц и активное жиросжигание без изнурительного бега. В отличие от хаотичных упражнений, каждый урок построен на чётком контроле техники и темпа с акцентом на спину, руки, пресс и ягодицы.",
 
+      "footer.coursePilates": "Курс Pilates Online",
+      "footer.courseSculpt": "Курс Power Sculpt Online",
       "footer.free": "Бесплатный канал",
       "footer.prevPilates": "Превью Pilates",
       "footer.prevPump": "Превью Power Sculpt",

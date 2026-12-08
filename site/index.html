@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wdth,wght@0,75..100,400..800;1,75..100,700..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261208b">
+  <link rel="stylesheet" href="styles.css?v=20261208f">
 
   <!-- JSON-LD Мікророзмітка (Schema.org: Person, Courses, FAQPage) для SEO -->
   <script type="application/ld+json">
@@ -168,7 +168,7 @@
             "name": "Який інвентар потрібен для тренувань вдома?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Для старту достатньо килимка. У частині тренувань Pilates використовуються легкі гантелі, мінібол або фітбол, а для Power Sculpt — гантелі, бодібар або звичайні пляшки з водою як альтернатива."
+              "text": "Для старту достатньо килимка. У частині тренувань Pilates використовуються легкі гантелі, мінібол або фітбол, а для Power Sculpt — гантелі або звичайні пляшки з водою по 1.5–2 л як альтернатива."
             }
           },
           {
@@ -234,7 +234,13 @@
        ======================================================================== -->
   <section class="hero">
     <div class="hero-content">
-      <p class="eyebrow" data-i18n="hero.eyebrow">Онлайн-тренування • Pilates • Power Sculpt</p>
+      <p class="eyebrow hero-eyebrow-links">
+        <a href="#courses" data-i18n="hero.eyebrowOnline">Онлайн-тренування</a>
+        <span aria-hidden="true">•</span>
+        <a href="pilates-online" data-local-link>Pilates</a>
+        <span aria-hidden="true">•</span>
+        <a href="power-sculpt" data-local-link>Power Sculpt</a>
+      </p>
       <h1 data-i18n-html="hero.h1"><span class="ul">СИЛЬНЕ ТІЛО.</span><br><span class="red">ВПЕВНЕНА ТИ.</span></h1>
       <p class="hero-lead" data-i18n="hero.lead">
         Повноцінні 50-хвилинні тренування вдома без жорстких дієт та виснаження. Допомагаю підтягнути фігуру, прибрати живіт, зміцнити спину та відчути контроль над кожним рухом.
@@ -307,7 +313,7 @@
           <span class="course-pill" data-i18n="pilates.pill">Постава • Глибокий кор • Сідниці</span>
         </div>
         <div class="course-body">
-          <h3>PILATES <span class="red">ONLINE</span></h3>
+          <h3><a class="course-title-link" href="pilates-online" data-local-link>PILATES <span class="red">ONLINE</span></a></h3>
           <p class="course-meta" data-i18n="pilates.meta">8 тренувань × 50 хв • Запис у HD</p>
           <div class="course-specs">
             <span class="spec-chip" data-i18n="pilates.spec1">Рівень: будь-який</span>
@@ -343,7 +349,7 @@
           <span class="course-pill" data-i18n="pump.pill">Рельєф • Тонус • Жироспалювання</span>
         </div>
         <div class="course-body">
-          <h3>POWER SCULPT <span class="red">ONLINE</span></h3>
+          <h3><a class="course-title-link" href="power-sculpt" data-local-link>POWER SCULPT <span class="red">ONLINE</span></a></h3>
           <p class="course-meta" data-i18n="pump.meta">6 тренувань × 50 хв • Драйв під музику</p>
           <div class="course-specs">
             <span class="spec-chip" data-i18n="pump.spec1">Рівень: базовий та середній</span>
@@ -780,8 +786,8 @@
 <footer class="footer">
   <a class="logo" href="#top" data-i18n-html="brand.logo">ЛІЗА <span>ІВАНЧЕНКО</span></a>
   <div class="footer-links">
-    <a href="pilates-online" data-local-link>Pilates Online</a>
-    <a href="power-sculpt" data-local-link>Power Sculpt Online</a>
+    <a href="pilates-online" data-local-link data-i18n="footer.coursePilates">Курс Pilates Online</a>
+    <a href="power-sculpt" data-local-link data-i18n="footer.courseSculpt">Курс Power Sculpt Online</a>
     <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">Instagram @coach_liz__</a>
     <a href="https://t.me/+-FxhaYKIolE2NTI6" target="_blank" rel="noopener" data-i18n="footer.free">Безкоштовний канал</a>
     <a href="https://t.me/coach_liz_pilates_prv" target="_blank" rel="noopener" data-i18n="footer.prevPilates">Прев’ю Pilates</a>
@@ -866,8 +872,8 @@
   </figure>
 </div>
 
-<script src="config.js?v=20261208b"></script>
-<script src="i18n.js?v=20261208b"></script>
-<script src="app.js?v=20261208b"></script>
+<script src="config.js?v=20261208f"></script>
+<script src="i18n.js?v=20261208f"></script>
+<script src="app.js?v=20261208f"></script>
 </body>
 </html>
