@@ -1,0 +1,2423 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Deep Core Challenge — Telegram Mini App Prototype (Coach Liz)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="theme-color" content="#17110f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wdth,wght@0,75..100,400..800;1,75..100,700..800&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================================================
+       COACH LIZ FITNESS — DEEP CORE CHALLENGE MINI APP PROTOTYPE
+       Brand tokens aligned with coachliz.fitness
+       ======================================================================== */
+    :root {
+      --red: #ef4038;
+      --red-hover: #d8342d;
+      --red-soft: rgba(239, 64, 56, 0.14);
+      --cream: #fff8ef;
+      --cream-soft: #f5ece0;
+      --ink: #17110f;
+      --ink-2: #221917;
+      --ink-3: #2d221f;
+      --ink-card: #1f1715;
+      --ink-muted: #a69891;
+      --line: rgba(255, 248, 239, 0.10);
+      --line-strong: rgba(255, 248, 239, 0.18);
+      --gold: #f5b041;
+      --gold-soft: rgba(245, 176, 65, 0.16);
+      --green: #2ecc71;
+      --green-soft: rgba(46, 204, 113, 0.15);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.15);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --radius-lg: 22px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Open Sans", system-ui, -apple-system, sans-serif;
+      background: #0d0a09;
+      color: var(--cream);
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .display {
+      font-style: italic;
+      font-weight: 800;
+      font-stretch: 75%;
+      font-variation-settings: "wdth" 75;
+      letter-spacing: 0.015em;
+      line-height: 1.05;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: 0;
+      background: none;
+    }
+
+    /* Desktop preview shell */
+    .stage {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 18px 14px 28px;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(239, 64, 56, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(245, 176, 65, 0.09), transparent 45%),
+        #0d0a09;
+    }
+
+    /* Demo controls bar (visible on desktop & collapsible on mobile) */
+    .demo-bar {
+      width: 100%;
+      max-width: 430px;
+      margin-bottom: 12px;
+      background: rgba(34, 25, 23, 0.92);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 8px 10px;
+      backdrop-filter: blur(10px);
+    }
+    .demo-bar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .demo-pill-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .demo-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+    .demo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .demo-bar.collapsed .demo-controls { display: none; }
+    .demo-btn {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(255, 248, 239, 0.07);
+      border: 1px solid var(--line);
+      color: var(--cream);
+      transition: 0.15s;
+    }
+    .demo-btn:hover { background: rgba(255, 248, 239, 0.14); }
+    .demo-btn.active {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #ff9c97;
+    }
+    .demo-btn.good {
+      background: var(--green-soft);
+      border-color: rgba(46, 204, 113, 0.5);
+      color: #86efac;
+    }
+
+    /* Phone container */
+    .phone {
+      width: 100%;
+      max-width: 430px;
+      min-height: 780px;
+      max-height: 860px;
+      height: calc(100dvh - 110px);
+      background: var(--ink);
+      border-radius: 30px;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), 0 0 0 6px rgba(255, 248, 239, 0.03);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @media (max-width: 500px) {
+      .stage { padding: 0; }
+      .demo-bar {
+        margin: 0;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+        border-top: 0;
+        max-width: none;
+      }
+      .phone {
+        max-width: none;
+        max-height: none;
+        min-height: calc(100dvh - 42px);
+        height: auto;
+        border-radius: 0;
+        border: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Fake Telegram Mini App Top Bar */
+    .tg-header {
+      background: #130e0c;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .tg-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .tg-logo-badge {
+      width: 30px; height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--red), #b91c1c);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-style: italic;
+      font-size: 13px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(239, 64, 56, 0.35);
+    }
+    .tg-title-wrap { min-width: 0; }
+    .tg-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tg-sub {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 248, 239, 0.06);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      color: var(--ink-muted);
+      transition: 0.15s;
+    }
+    .lang-btn.active {
+      background: var(--red);
+      color: #fff;
+    }
+
+    /* Stats Strip */
+    .stats-strip {
+      background: var(--ink-2);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 248, 239, 0.05);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .stat-pill.xp { color: var(--gold); border-color: rgba(245, 176, 65, 0.28); background: var(--gold-soft); }
+    .stat-pill.streak { color: #ff8a65; border-color: rgba(239, 64, 56, 0.28); background: var(--red-soft); }
+    .stat-pill.shield { color: var(--blue); border-color: rgba(56, 189, 248, 0.25); background: var(--blue-soft); }
+
+    /* Scrollable content */
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 14px 26px;
+      scroll-behavior: smooth;
+    }
+    .content::-webkit-scrollbar { width: 4px; }
+    .content::-webkit-scrollbar-thumb { background: rgba(255, 248, 239, 0.14); border-radius: 4px; }
+
+    /* Hero Card */
+    .hero-card {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(239, 64, 56, 0.26), transparent 58%),
+        linear-gradient(155deg, #2a1e1b 0%, #1c1412 100%);
+      border: 1px solid rgba(239, 64, 56, 0.32);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .hero-card h2 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+    .hero-desc {
+      font-size: 12.5px;
+      color: #d6cac2;
+      margin: 0 0 12px;
+      line-height: 1.45;
+    }
+    .progress-wrap {
+      margin-bottom: 12px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .progress-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 248, 239, 0.1);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--red), var(--gold));
+      transition: width 0.45s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #f34c44 0%, #d8342d 100%);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px -8px rgba(239, 64, 56, 0.65);
+      transition: transform 0.12s, filter 0.15s;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-secondary {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: rgba(255, 248, 239, 0.07);
+      border: 1px solid var(--line-strong);
+      color: var(--cream);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: 0.15s;
+    }
+    .btn-secondary:hover { background: rgba(255, 248, 239, 0.12); }
+
+    /* Weekly chest strip */
+    .chest-banner {
+      background: linear-gradient(135deg, rgba(245, 176, 65, 0.12), rgba(239, 64, 56, 0.08));
+      border: 1px solid rgba(245, 176, 65, 0.28);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+    }
+    .chest-icon {
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .chest-info { flex: 1; min-width: 0; }
+    .chest-title { font-size: 12.5px; font-weight: 700; color: var(--cream); }
+    .chest-sub { font-size: 11px; color: #d6c5b3; margin-top: 2px; }
+    .chest-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .chest-badge.pending {
+      background: rgba(255, 248, 239, 0.1);
+      color: var(--gold);
+    }
+
+    /* Stage Header */
+    .stage-block {
+      margin-bottom: 18px;
+    }
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+    .stage-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--red);
+    }
+    .stage-title {
+      font-size: 17px;
+      margin-top: 2px;
+    }
+    .stage-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: rgba(255, 248, 239, 0.06);
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+
+    /* Journey Path */
+    .lesson-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+    .lesson-list::before {
+      content: "";
+      position: absolute;
+      left: 25px;
+      top: 24px;
+      bottom: 24px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(239, 64, 56, 0.45), rgba(255, 248, 239, 0.08));
+      z-index: 0;
+    }
+
+    .lesson-card {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: var(--radius);
+      background: var(--ink-2);
+      border: 1px solid var(--line);
+      transition: transform 0.14s, border-color 0.2s, background 0.2s;
+      text-align: left;
+      width: 100%;
+    }
+    .lesson-card:active { transform: scale(0.985); }
+    .lesson-card.current {
+      background: linear-gradient(135deg, #2a1d1a 0%, #211715 100%);
+      border-color: rgba(239, 64, 56, 0.65);
+      box-shadow: 0 8px 24px -12px rgba(239, 64, 56, 0.55);
+    }
+    .lesson-card.done {
+      border-color: rgba(46, 204, 113, 0.35);
+      background: rgba(46, 204, 113, 0.05);
+    }
+    .lesson-card.locked, .lesson-card.paywall, .lesson-card.cooldown {
+      opacity: 0.78;
+    }
+    .lesson-card.boss {
+      border-color: rgba(245, 176, 65, 0.45);
+      background: linear-gradient(135deg, rgba(245, 176, 65, 0.10), #201815);
+    }
+
+    .node-circle {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+      background: var(--ink-3);
+      border: 2px solid var(--line-strong);
+      color: var(--ink-muted);
+    }
+    .lesson-card.current .node-circle {
+      background: var(--red);
+      border-color: #ff8b85;
+      color: #fff;
+      box-shadow: 0 0 0 4px rgba(239, 64, 56, 0.22);
+    }
+    .lesson-card.done .node-circle {
+      background: var(--green);
+      border-color: #86efac;
+      color: #092413;
+    }
+    .lesson-card.boss .node-circle {
+      background: linear-gradient(135deg, #f5b041, #d97706);
+      border-color: #fde68a;
+      color: #17110f;
+    }
+    .lesson-card.paywall .node-circle {
+      background: #2b1d1b;
+      border-color: rgba(239, 64, 56, 0.4);
+      color: var(--red);
+    }
+
+    .lesson-body { flex: 1; min-width: 0; }
+    .lesson-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+    .lesson-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.25;
+    }
+    .chip {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .chip.free { background: var(--green-soft); color: #86efac; }
+    .chip.boss { background: var(--gold-soft); color: var(--gold); }
+    .chip.pro { background: var(--red-soft); color: #ff9c97; }
+    .chip.cool { background: var(--blue-soft); color: #7dd3fc; }
+
+    .lesson-meta {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lesson-action {
+      font-size: 16px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .lesson-card.current .lesson-action { color: var(--red); }
+    .lesson-card.done .lesson-action { color: var(--green); }
+
+    .soon-card {
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius);
+      padding: 14px;
+      text-align: center;
+      background: rgba(255, 248, 239, 0.02);
+      color: var(--ink-muted);
+      font-size: 12px;
+    }
+    .soon-card strong { color: var(--cream); display: block; margin-bottom: 3px; font-size: 13px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      background: #130e0c;
+      border-top: 1px solid var(--line);
+      padding: 6px 8px calc(8px + var(--safe-bottom));
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 7px 4px;
+      border-radius: 12px;
+      color: var(--ink-muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      transition: 0.15s;
+    }
+    .nav-item span.ico { font-size: 18px; line-height: 1; }
+    .nav-item.active {
+      color: var(--cream);
+      background: rgba(239, 64, 56, 0.14);
+    }
+    .nav-item.active span.ico { transform: scale(1.08); }
+
+    /* Leaderboard */
+    .card {
+      background: var(--ink-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .lb-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      margin-bottom: 6px;
+      background: rgba(255, 248, 239, 0.03);
+      border: 1px solid transparent;
+    }
+    .lb-row.me {
+      background: var(--red-soft);
+      border-color: rgba(239, 64, 56, 0.55);
+    }
+    .lb-rank {
+      width: 24px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .lb-row:nth-child(1) .lb-rank { color: #fbbf24; }
+    .lb-row:nth-child(2) .lb-rank { color: #cbd5e1; }
+    .lb-row:nth-child(3) .lb-rank { color: #d97706; }
+    .lb-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--ink-3);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .lb-name { flex: 1; min-width: 0; }
+    .lb-name strong { font-size: 13px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-name small { font-size: 10.5px; color: var(--ink-muted); }
+    .lb-xp { font-weight: 800; font-size: 13px; color: var(--gold); white-space: nowrap; }
+
+    /* Profile & Badges */
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .profile-ava {
+      width: 56px; height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--red-soft), var(--gold-soft));
+      border: 1px solid rgba(239, 64, 56, 0.45);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .kpi-box {
+      background: rgba(255, 248, 239, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px;
+    }
+    .kpi-val { font-size: 20px; font-weight: 800; color: var(--cream); }
+    .kpi-lbl { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .badge-item {
+      background: rgba(255, 248, 239, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      transition: 0.2s;
+    }
+    .badge-item.unlocked {
+      border-color: rgba(245, 176, 65, 0.45);
+      background: linear-gradient(180deg, rgba(245, 176, 65, 0.14), rgba(255, 248, 239, 0.03));
+    }
+    .badge-item.locked {
+      opacity: 0.45;
+      filter: grayscale(1);
+    }
+    .badge-ico { font-size: 24px; margin-bottom: 4px; }
+    .badge-name { font-size: 10.5px; font-weight: 700; line-height: 1.2; }
+
+    /* Inputs */
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    input[type="text"], input[type="number"] {
+      flex: 1;
+      background: rgba(255, 248, 239, 0.06);
+      border: 1px solid var(--line-strong);
+      border-radius: 11px;
+      padding: 9px 11px;
+      color: var(--cream);
+      font: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    input:focus { border-color: var(--red); }
+
+    /* Modals / Bottom Sheets */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 5, 4, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 40;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      animation: fadeIn 0.16s ease-out;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-height: 92%;
+      overflow-y: auto;
+      background: #1c1412;
+      border-top: 1px solid var(--line-strong);
+      border-radius: 24px 24px 0 0;
+      padding: 14px 16px calc(20px + var(--safe-bottom));
+      animation: slideUp 0.22s cubic-bezier(.22, 1, .36, 1);
+    }
+    .sheet-handle {
+      width: 40px; height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 248, 239, 0.2);
+      margin: 0 auto 12px;
+    }
+    .sheet-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .close-btn {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 248, 239, 0.08);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Video player box */
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0d0a09;
+      border: 1px solid var(--line-strong);
+      margin-bottom: 12px;
+    }
+    .video-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .video-poster {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+    }
+    .video-poster::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(23,17,15,0.2) 0%, rgba(23,17,15,0.68) 100%);
+    }
+    .play-circle {
+      position: relative;
+      z-index: 2;
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: rgba(239, 64, 56, 0.94);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      color: #fff;
+      padding-left: 4px;
+      box-shadow: 0 12px 30px rgba(239, 64, 56, 0.55);
+    }
+    .video-dur {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 2;
+      background: rgba(0,0,0,0.75);
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Rating pills */
+    .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin: 10px 0 14px;
+    }
+    .rate-btn {
+      padding: 10px 4px;
+      border-radius: 12px;
+      background: rgba(255, 248, 239, 0.06);
+      border: 1px solid var(--line);
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      transition: 0.15s;
+    }
+    .rate-btn small { display: block; font-size: 16px; margin-bottom: 2px; }
+    .rate-btn.selected {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .feel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 8px 0 16px;
+    }
+    .feel-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 248, 239, 0.05);
+      border: 1px solid var(--line);
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .feel-btn.selected {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #d1fae5;
+    }
+
+    /* Confetti canvas */
+    #confettiCanvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Story canvas preview */
+    .story-preview-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 10px 0 14px;
+    }
+    #storyCanvas {
+      width: 220px;
+      height: 391px;
+      border-radius: 18px;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    }
+
+    .xp-breakdown {
+      background: rgba(255, 248, 239, 0.05);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+    .xp-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+    .xp-line.total {
+      border-top: 1px solid var(--line);
+      margin-top: 6px;
+      padding-top: 8px;
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 15px;
+    }
+
+    .toast {
+      position: absolute;
+      top: 60px;
+      left: 14px;
+      right: 14px;
+      background: #231917;
+      border: 1px solid var(--gold);
+      color: var(--cream);
+      border-radius: 14px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 70;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      gap: 9px;
+    }
+    .toast.show { display: flex; animation: slideDown 0.2s ease-out; }
+
+    .avatar-picker {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .ava-opt {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: rgba(255,248,239,0.06);
+      border: 1px solid var(--line);
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+    }
+    .ava-opt.selected { border-color: var(--red); background: var(--red-soft); }
+
+    .promo-box {
+      background: linear-gradient(135deg, rgba(239,64,56,0.16), rgba(245,176,65,0.12));
+      border: 1px dashed var(--gold);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .promo-code {
+      font-family: ui-monospace, monospace;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin: 6px 0;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(36px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes slideDown { from { transform: translateY(-16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <!-- Demo Control Bar for Liza & Alexandr -->
+    <div class="demo-bar" id="demoBar">
+      <div class="demo-bar-head">
+        <span class="demo-pill-title"><span class="demo-dot"></span> Prototype Controls</span>
+        <button class="demo-btn" id="toggleDemoBtn" style="padding:2px 8px;">Скрыть ▴</button>
+      </div>
+      <div class="demo-controls">
+        <button class="demo-btn" id="demoPaidBtn">🔒 Режим: Триал</button>
+        <button class="demo-btn" id="demoCoolBtn">⏳ Кулдаун: ВЫКЛ</button>
+        <button class="demo-btn" id="demoMorningBtn">☀️ Утро (+30 XP)</button>
+        <button class="demo-btn" id="demoResetBtn">↺ Сбросить прогресс</button>
+      </div>
+    </div>
+
+    <!-- Phone / Mini App Frame -->
+    <div class="phone" id="phone">
+      <canvas id="confettiCanvas"></canvas>
+      <div class="toast" id="toast"></div>
+
+      <!-- Telegram Mini App Header -->
+      <header class="tg-header">
+        <div class="tg-brand">
+          <div class="tg-logo-badge">CL</div>
+          <div class="tg-title-wrap">
+            <div class="tg-title">DEEP CORE CHALLENGE</div>
+            <div class="tg-sub">@coach_liz_bot • Mini App</div>
+          </div>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn" data-lang="uk">UA</button>
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </header>
+
+      <!-- Live Gamification Stats Strip -->
+      <div class="stats-strip">
+        <button class="stat-pill xp" id="pillXp" title="XP">⚡ <span id="statXp">0</span> XP</button>
+        <button class="stat-pill streak" id="pillStreak" title="Rhythm Streak">🔥 <span id="statStreak">0</span></button>
+        <button class="stat-pill shield" id="pillShield" title="Freeze Shields">🛡️ <span id="statShield">2</span></button>
+      </div>
+
+      <!-- Main Scroll Area -->
+      <main class="content" id="mainContent"></main>
+
+      <!-- Bottom Tab Navigation -->
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-tab="path">
+          <span class="ico">🔥</span>
+          <span data-i18n="nav.path">Путь</span>
+        </button>
+        <button class="nav-item" data-tab="rating">
+          <span class="ico">🏆</span>
+          <span data-i18n="nav.rating">Рейтинг</span>
+        </button>
+        <button class="nav-item" data-tab="profile">
+          <span class="ico">✨</span>
+          <span data-i18n="nav.profile">Профиль</span>
+        </button>
+      </nav>
+
+      <!-- Dynamic Bottom Sheet Container -->
+      <div class="sheet-backdrop" id="sheetBackdrop">
+        <div class="sheet" id="sheetContent"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  // ==========================================================================
+  // 1. REAL 8 YOUTUBE VIDEOS + STUB DESCRIPTIONS (ready for Liza's copy)
+  // ==========================================================================
+  const LESSONS = [
+    {
+      id: 1, stage: 1, yt: "rA4uzkWT6yo", dur: "27:52", free: true, boss: false, xp: 100,
+      title: {
+        uk: "Урок 1 · Дихання та база глибокого кору",
+        ru: "Урок 1 · Дыхание и база глубокого кора",
+        en: "Lesson 1 · Breathing & Deep Core Base"
+      },
+      focus: {
+        uk: "Активація поперечного м’яза живота, зв’язок з диханням і м’який старт без напруги в шиї.",
+        ru: "Активация поперечной мышцы живота, связь с дыханием и мягкий старт без напряжения в шее.",
+        en: "Transverse abdominis activation, breath connection and a safe, neck-free start."
+      },
+      equip: { uk: "Килимок", ru: "Коврик", en: "Mat" }
+    },
+    {
+      id: 2, stage: 1, yt: "V9Xn_Ib8OI0", dur: "30:31", free: false, boss: false, xp: 100,
+      title: {
+        uk: "Урок 2 · Нейтраль таза та контроль попереку",
+        ru: "Урок 2 · Нейтраль таза и контроль поясницы",
+        en: "Lesson 2 · Pelvic Neutral & Lower Back Control"
+      },
+      focus: {
+        uk: "Вчимося тримати живіт пласким під час руху ніг без прогину в попереку.",
+        ru: "Учимся держать живот плоским при движении ног без прогиба в пояснице.",
+        en: "Keeping the belly flat during leg movements without arching the lower back."
+      },
+      equip: { uk: "Килимок", ru: "Коврик", en: "Mat" }
+    },
+    {
+      id: 3, stage: 2, yt: "ooufQTKXg2k", dur: "28:17", free: false, boss: false, xp: 100,
+      title: {
+        uk: "Урок 3 · Стабільність корсета та косі м’язи",
+        ru: "Урок 3 · Стабильность корсета и косые мышцы",
+        en: "Lesson 3 · Core Stability & Obliques"
+      },
+      focus: {
+        uk: "Антиротація, формування лінії талії та контроль центру у зміні положень.",
+        ru: "Антиротация, формирование линии талии и контроль центра при смене положений.",
+        en: "Anti-rotation, waistline sculpting and center control across transitions."
+      },
+      equip: { uk: "Килимок", ru: "Коврик", en: "Mat" }
+    },
+    {
+      id: 4, stage: 2, yt: "srmIyDEw5yk", dur: "30:25", free: false, boss: false, xp: 100,
+      title: {
+        uk: "Урок 4 · Глибокий кор + баланс і координація",
+        ru: "Урок 4 · Глубокий кор + баланс и координация",
+        en: "Lesson 4 · Deep Core + Balance & Control"
+      },
+      focus: {
+        uk: "Поєднуємо роботу рук і ніг зі стабільним центром — включаються найглибші стабілізатори.",
+        ru: "Сочетаем работу рук и ног со стабильным центром — включаются самые глубокие стабилизаторы.",
+        en: "Coordinating arms and legs over a stable center to wake deep stabilizers."
+      },
+      equip: { uk: "Килимок", ru: "Коврик", en: "Mat" }
+    },
+    {
+      id: 5, stage: 2, yt: "znAV0NiBi0I", dur: "30:55", free: false, boss: false, xp: 100,
+      title: {
+        uk: "Урок 5 · Витривалість центру та статика",
+        ru: "Урок 5 · Выносливость центра и статика",
+        en: "Lesson 5 · Core Endurance & Isometric Hold"
+      },
+      focus: {
+        uk: "Плавне підвищення навантаження: утримання напруги, планки та дихання під контролем.",
+        ru: "Плавное повышение нагрузки: удержание напряжения, планки и дыхание под контролем.",
+        en: "Progressive load with controlled holds, planks and steady breathing."
+      },
+      equip: { uk: "Килимок", ru: "Коврик", en: "Mat" }
+    },
+    {
+      id: 6, stage: 3, yt: "6zcu7wM1bL0", dur: "33:00", free: false, boss: false, xp: 100,
+      title: {
+        uk: "Урок 6 · Динамічний кор і рельєф",
+        ru: "Урок 6 · Динамический кор и рельеф",
+        en: "Lesson 6 · Dynamic Core & Definition"
+      },
+      focus: {
+        uk: "Найдовше тренування курсу (33 хв): інтенсивні зв’язки для чіткого рельєфу пресу.",
+        ru: "Самая длинная тренировка курса (33 мин): интенсивные связки для чёткого рельефа пресса.",
+        en: "Longest session (33 min): dynamic flows for visible core tone and definition."
+      },
+      equip: { uk: "Килимок", ru: "Коврик", en: "Mat" }
+    },
+    {
+      id: 7, stage: 3, yt: "FMzKSoh6X4k", dur: "31:45", free: false, boss: false, xp: 100,
+      title: {
+        uk: "Урок 7 · Силовий потік на плаский живіт",
+        ru: "Урок 7 · Силовой поток на плоский живот",
+        en: "Lesson 7 · Power Flow for Flat Belly"
+      },
+      focus: {
+        uk: "Просунутий темп і зв’язки на всі площини кору перед фінальним випробуванням.",
+        ru: "Продвинутый темп и связки на все плоскости кора перед финальным испытанием.",
+        en: "Advanced tempo targeting every plane of the core before the finale."
+      },
+      equip: { uk: "Килимок", ru: "Коврик", en: "Mat" }
+    },
+    {
+      id: 8, stage: 3, yt: "-HULK69SqYE", dur: "30:23", free: false, boss: true, xp: 250,
+      title: {
+        uk: "Урок 8 · ФІНАЛЬНИЙ БОС: Контроль ядра",
+        ru: "Урок 8 · ФИНАЛЬНЫЙ БОСС: Контроль ядра",
+        en: "Lesson 8 · FINAL BOSS: Total Core Control"
+      },
+      focus: {
+        uk: "Контрольне тренування курсу! Пройди до кінця, щоб отримати +250 XP, бейдж випускниці та бонус на наступний курс.",
+        ru: "Контрольная тренировка курса! Пройди до конца, чтобы получить +250 XP, бейдж выпускницы и бонус на следующий курс.",
+        en: "The capstone challenge! Finish to earn +250 XP, the Finisher badge and your course reward."
+      },
+      equip: { uk: "Килимок", ru: "Коврик", en: "Mat" }
+    }
+  ];
+
+  const STAGES = [
+    { id: 1, tag: { uk: "Етап 1", ru: "Этап 1", en: "Stage 1" }, title: { uk: "База і дихання", ru: "База и дыхание", en: "Base & Breath" } },
+    { id: 2, tag: { uk: "Етап 2", ru: "Этап 2", en: "Stage 2" }, title: { uk: "Стабільність корсета", ru: "Стабильность корсета", en: "Corset Stability" } },
+    { id: 3, tag: { uk: "Етап 3", ru: "Этап 3", en: "Stage 3" }, title: { uk: "Динаміка та фінал-бос", ru: "Динамика и финал-босс", en: "Dynamics & Boss" } }
+  ];
+
+  const BADGES = [
+    { id: "first", ico: "🌱", name: { uk: "Перший крок", ru: "Первый шаг", en: "First Step" }, desc: { uk: "Пройшла 1-ше тренування", ru: "Прошла 1-ю тренировку", en: "Completed Lesson 1" } },
+    { id: "early", ico: "☀️", name: { uk: "Рання пташка", ru: "Ранняя пташка", en: "Early Bird" }, desc: { uk: "Тренування до 11:00", ru: "Тренировка до 11:00", en: "Workout before 11:00" } },
+    { id: "streak3", ico: "🔥", name: { uk: "У ритмі ×3", ru: "В ритме ×3", en: "In Rhythm ×3" }, desc: { uk: "Серія 3+ тренувань", ru: "Серия 3+ тренировок", en: "3+ workout streak" } },
+    { id: "waist", ico: "📏", name: { uk: "Фіксація", ru: "Замер прогресса", en: "Tracker" }, desc: { uk: "Додала замір талії", ru: "Добавила замер талии", en: "Logged waist check" } },
+    { id: "half", ico: "⚡", name: { uk: "Екватор", ru: "Экватор", en: "Halfway" }, desc: { uk: "Пройшла 4 уроки", ru: "Прошла 4 урока", en: "Completed 4 lessons" } },
+    { id: "boss", ico: "👑", name: { uk: "Залізний кор", ru: "Железный кор", en: "Iron Core" }, desc: { uk: "Пройшла Фінального боса", ru: "Прошла Финального босса", en: "Beat the Final Boss" } }
+  ];
+
+  const MOCK_LEADERBOARD = [
+    { id: "u1", name: "Олена К.", ava: "🧘‍♀️", xp: 740, streak: 6 },
+    { id: "u2", name: "Марина В.", ava: "🔥", xp: 610, streak: 5 },
+    { id: "u3", name: "Даша П.", ava: "🍑", xp: 520, streak: 4 },
+    { id: "u4", name: "Іра С.", ava: "⚡", xp: 430, streak: 3 },
+    { id: "u5", name: "Катя М.", ava: "🌸", xp: 340, streak: 3 },
+    { id: "u6", name: "Настя Л.", ava: "💪", xp: 250, streak: 2 },
+    { id: "u7", name: "Віка Т.", ava: "✨", xp: 150, streak: 1 },
+    { id: "u8", name: "Юля Д.", ava: "🌿", xp: 100, streak: 1 }
+  ];
+
+  const AVATARS = ["🔥", "🧘‍♀️", "💪", "✨", "🍑", "🌸", "⚡", "👑"];
+
+  // ==========================================================================
+  // 2. LOCALIZATION (UA / RU / EN)
+  // ==========================================================================
+  const T = {
+    ru: {
+      "nav.path": "Путь",
+      "nav.rating": "Рейтинг",
+      "nav.profile": "Профиль",
+      "hero.eyebrow": "Твой прогресс в челлендже",
+      "hero.trialBadge": "Бесплатный триал",
+      "hero.paidBadge": "Полный доступ ✓",
+      "hero.titleStart": "НАЧНИ С 1-ГО УРОКА БЕСПЛАТНО",
+      "hero.titleNext": "ПРОДОЛЖАЙ ДВИЖЕНИЕ",
+      "hero.titleDone": "ВСЕ 8 УРОКОВ ПРОЙДЕНЫ! 👑",
+      "hero.descStart": "Попробуй первую 28-минутную тренировку бесплатно, забери +100 XP и первый бейдж.",
+      "hero.descNext": "Оптимальный ритм — 3–4 тренировки в неделю (раз в 48 часов), чтобы мышцы кора восстанавливались.",
+      "hero.descDone": "Ты прошла весь базовый этап! Повторяй любимые уроки за +25 XP и жди новые уровни.",
+      "hero.prog": "Пройдено уроков",
+      "hero.ctaStart": "▶ Пройти Урок 1 бесплатно",
+      "hero.ctaNext": "▶ Открыть следующий урок",
+      "hero.ctaUnlock": "🔓 Открыть полный доступ (8+ уроков)",
+      "hero.ctaRepeat": "🔁 Повторить любимый урок",
+      "chest.title": "Сундук недели: мини-гайд от Лизы",
+      "chest.subPending": "Закрой 3 тренировки за неделю, чтобы открыть секретный гайд",
+      "chest.subOpen": "Открыто! Нажми, чтобы прочитать гайд «5 шагов против отёков живота»",
+      "chest.open": "Открыть 🎁",
+      "chip.free": "Бесплатно",
+      "chip.boss": "Босс +250 XP",
+      "chip.pro": "Полный доступ",
+      "chip.cool": "Отдых",
+      "soon.title": "Уровень 4 · Уроки 9–12+ (Скоро)",
+      "soon.desc": "Новые видео от Лизы будут появляться здесь автоматически — для купивших курс бесплатно.",
+      "lesson.equip": "Инвентарь",
+      "lesson.watchYt": "Открыть в YouTube / на ТВ ↗",
+      "lesson.completeBtn": "✅ Тренировка выполнена",
+      "lesson.repeatBtn": "🔁 Засчитать повтор (+25 XP)",
+      "lesson.stubNote": "* Текстовое описание-заглушка — заменим на текст от Лизы",
+      "cp.title": "Мини-чекпоинт",
+      "cp.q1": "1. Оцени нагрузку и жжение в коре (1–5):",
+      "cp.q2": "2. Как ощущения в теле?",
+      "cp.f1": "💚 Поясница комфортно, всё супер",
+      "cp.f2": "⚡ Отлично чувствовала глубокий кор",
+      "cp.f3": "🔁 Было тяжело, хочу повторить этот урок позже",
+      "cp.submit": "Забрать XP и завершить ⚡",
+      "cel.title": "ТРЕНИРОВКА ЗАСЧИТАНА!",
+      "cel.base": "Выполнение урока",
+      "cel.repeat": "Повтор урока",
+      "cel.streak": "Бонус за ритм-серию",
+      "cel.early": "Бонус «Ранняя пташка» (до 11:00)",
+      "cel.total": "Итого начислено",
+      "cel.storyBtn": "📸 Сделать карточку в Stories",
+      "cel.doneBtn": "На карту уровней",
+      "pay.title": "СОХРАНИ ПРОГРЕСС И ОТКРОЙ ВЕСЬ КУРС",
+      "pay.desc": "Ты уже в игре! Открой уроки 2–8, финального Босса, рейтинг, еженедельные гайды и все будущие новые уроки курса навсегда.",
+      "pay.keepXp": "Твой накопленный прогресс сохранится",
+      "pay.price": "890 грн",
+      "pay.oldPrice": "1190 грн",
+      "pay.note": "Доступ навсегда • Оплата через @coach_liz_bot",
+      "pay.btn": "💳 Симулировать оплату (демо)",
+      "cool.title": "Мышцам нужно восстановление 💤",
+      "cool.desc": "Чтобы тренировка давала плоский живот без переутомления, следующий новый урок открывается завтра в 07:00. Сегодня ты можешь повторить любой пройденный урок.",
+      "cool.skip": "⚡ Пропустить таймер (для демо)",
+      "cool.ok": "Понятно",
+      "lb.title": "ЛИДЕРЫ НЕДЕЛИ",
+      "lb.sub": "Рейтинг регулярности • Сброс в воскресенье 23:59",
+      "lb.you": "(это ты)",
+      "lb.nickTitle": "Твоё имя в рейтинге (анонимно)",
+      "lb.save": "Сохранить",
+      "prof.level": "Уровень",
+      "prof.totalXp": "Всего XP",
+      "prof.done": "Уроков пройдено",
+      "prof.streak": "Ритм-серия",
+      "prof.shields": "Щитов заморозки",
+      "prof.badges": "Ачивки и бейджи",
+      "prof.waistTitle": "Личный трекер талии (+150 XP / нед)",
+      "prof.waistSub": "Видно только тебе. Помогает фиксировать реальный результат без весов.",
+      "prof.waistPh": "Талия, см (напр. 68)",
+      "prof.waistSave": "Записать",
+      "prof.rewardTitle": "Обмен XP на бонус от Лизы",
+      "prof.rewardSub": "Набери 500 XP (в релизе 1000 XP), чтобы открыть персональную скидку −15% на Pilates Online или Power Sculpt Online.",
+      "prof.rewardUnlocked": "🎉 Бонус открыт! Покажи промокод боту или Лизе:",
+      "prof.storyBtn": "📸 Сгенерировать Stories-карточку",
+      "story.title": "КАРТОЧКА ДЛЯ STORIES",
+      "story.sub": "Отметь @coach_liz__ в Instagram или Telegram Stories!",
+      "story.download": "⬇ Скачать PNG (9:16)",
+      "guide.title": "🎁 ГАЙД: 5 ШАГОВ ПРОТИВ ОТЁКОВ",
+      "guide.body": "• Утренний стакан тёплой воды + 3 минуты диафрагмального дыхания до завтрака.<br>• Ужин минимум за 3 часа до сна, минимум скрытой соли вечером.<br>• 7–8 часов сна — кортизол напрямую удерживает воду в области живота.<br>• 8 000+ шагов в день для лимфотока.<br>• 3 осознанные тренировки на глубокий кор в неделю (как в этом челлендже!).",
+      "shield.info": "🛡️ У тебя {n} щита заморозки. Если пропустишь тренировку больше чем на 72 часа, щит сработает сам и сохранит твою серию!",
+      "streak.info": "🔥 Ритм-серия: тренируйся минимум раз в 48–72 часа (3–4 раза в неделю), чтобы получать до +100 XP бонуса за каждый урок."
+    },
+    uk: {
+      "nav.path": "Шлях",
+      "nav.rating": "Рейтинг",
+      "nav.profile": "Профіль",
+      "hero.eyebrow": "Твій прогрес у челенджі",
+      "hero.trialBadge": "Безкоштовний тріал",
+      "hero.paidBadge": "Повний доступ ✓",
+      "hero.titleStart": "ПОЧНИ З 1-ГО УРОКУ БЕЗКОШТОВНО",
+      "hero.titleNext": "ПРОДОВЖУЙ РУХ",
+      "hero.titleDone": "УСІ 8 УРОКІВ ПРОЙДЕНО! 👑",
+      "hero.descStart": "Спробуй перше 28-хвилинне тренування безкоштовно, забери +100 XP і перший бейдж.",
+      "hero.descNext": "Оптимальний ритм — 3–4 тренування на тиждень (раз на 48 годин), щоб м’язи кору відновлювались.",
+      "hero.descDone": "Ти пройшла весь базовий етап! Повторюй улюблені уроки за +25 XP і чекай нові рівні.",
+      "hero.prog": "Пройдено уроків",
+      "hero.ctaStart": "▶ Пройти Урок 1 безкоштовно",
+      "hero.ctaNext": "▶ Відкрити наступний урок",
+      "hero.ctaUnlock": "🔓 Відкрити повний доступ (8+ уроків)",
+      "hero.ctaRepeat": "🔁 Повторити улюблений урок",
+      "chest.title": "Скриня тижня: міні-гайд від Лізи",
+      "chest.subPending": "Закрий 3 тренування за тиждень, щоб відкрити секретний гайд",
+      "chest.subOpen": "Відкрито! Натисни, щоб прочитати гайд «5 кроків проти набряків живота»",
+      "chest.open": "Відкрити 🎁",
+      "chip.free": "Безкоштовно",
+      "chip.boss": "Бос +250 XP",
+      "chip.pro": "Повний доступ",
+      "chip.cool": "Відпочинок",
+      "soon.title": "Рівень 4 · Уроки 9–12+ (Скоро)",
+      "soon.desc": "Нові відео від Лізи з’являться тут автоматично — для власниць курсу безкоштовно.",
+      "lesson.equip": "Інвентар",
+      "lesson.watchYt": "Відкрити в YouTube / на ТБ ↗",
+      "lesson.completeBtn": "✅ Тренування виконано",
+      "lesson.repeatBtn": "🔁 Зарахувати повтор (+25 XP)",
+      "lesson.stubNote": "* Текстовий опис-заглушка — замінимо на текст від Лізи",
+      "cp.title": "Міні-чекпоїнт",
+      "cp.q1": "1. Оціни навантаження та печіння в корі (1–5):",
+      "cp.q2": "2. Як відчуття в тілі?",
+      "cp.f1": "💚 Поперек комфортно, усе супер",
+      "cp.f2": "⚡ Чудово відчувала глибокий кор",
+      "cp.f3": "🔁 Було складно, хочу повторити цей урок пізніше",
+      "cp.submit": "Забрати XP і завершити ⚡",
+      "cel.title": "ТРЕНУВАННЯ ЗАРАХОВАНО!",
+      "cel.base": "Виконання уроку",
+      "cel.repeat": "Повтор уроку",
+      "cel.streak": "Бонус за ритм-серію",
+      "cel.early": "Бонус «Рання пташка» (до 11:00)",
+      "cel.total": "Усього нараховано",
+      "cel.storyBtn": "📸 Зробити картку в Stories",
+      "cel.doneBtn": "На карту рівнів",
+      "pay.title": "ЗБЕРЕЖИ ПРОГРЕС І ВІДКРИЙ УВЕСЬ КУРС",
+      "pay.desc": "Ти вже в грі! Відкрий уроки 2–8, фінального Боса, рейтинг, щотижневі гайди та всі майбутні нові уроки курсу назавжди.",
+      "pay.keepXp": "Твій накопичений прогрес збережеться",
+      "pay.price": "890 грн",
+      "pay.oldPrice": "1190 грн",
+      "pay.note": "Доступ назавжди • Оплата через @coach_liz_bot",
+      "pay.btn": "💳 Симулювати оплату (демо)",
+      "cool.title": "М’язам потрібне відновлення 💤",
+      "cool.desc": "Щоб тренування давало плаский живіт без перевтоми, наступний новий урок відкривається завтра о 07:00. Сьогодні ти можеш повторити будь-який пройдений урок.",
+      "cool.skip": "⚡ Пропустити таймер (для демо)",
+      "cool.ok": "Зрозуміло",
+      "lb.title": "ЛІДЕРИ ТИЖНЯ",
+      "lb.sub": "Рейтинг регулярності • Скидання у неділю 23:59",
+      "lb.you": "(це ти)",
+      "lb.nickTitle": "Твоє ім’я в рейтингу (анонімно)",
+      "lb.save": "Зберегти",
+      "prof.level": "Рівень",
+      "prof.totalXp": "Усього XP",
+      "prof.done": "Уроків пройдено",
+      "prof.streak": "Ритм-серія",
+      "prof.shields": "Щитів заморозки",
+      "prof.badges": "Ачівки та бейджі",
+      "prof.waistTitle": "Особистий трекер талії (+150 XP / тиж)",
+      "prof.waistSub": "Видно лише тобі. Допомагає фіксувати реальний результат без ваг.",
+      "prof.waistPh": "Талія, см (напр. 68)",
+      "prof.waistSave": "Записати",
+      "prof.rewardTitle": "Обмін XP на бонус від Лізи",
+      "prof.rewardSub": "Набери 500 XP (у релізі 1000 XP), щоб відкрити персональну знижку −15% на Pilates Online або Power Sculpt Online.",
+      "prof.rewardUnlocked": "🎉 Бонус відкрито! Покажи промокод боту або Лізі:",
+      "prof.storyBtn": "📸 Згенерувати Stories-картку",
+      "story.title": "КАРТКА ДЛЯ STORIES",
+      "story.sub": "Познач @coach_liz__ в Instagram або Telegram Stories!",
+      "story.download": "⬇ Завантажити PNG (9:16)",
+      "guide.title": "🎁 ГАЙД: 5 КРОКІВ ПРОТИ НАБРЯКІВ",
+      "guide.body": "• Ранкова склянка теплої води + 3 хвилини діафрагмального дихання до сніданку.<br>• Вечеря щонайменше за 3 години до сну, мінімум прихованої солі ввечері.<br>• 7–8 годин сну — кортизол напряму затримує воду в зоні живота.<br>• 8 000+ кроків щодня для лімфотоку.<br>• 3 усвідомлені тренування на глибокий кор на тиждень.",
+      "shield.info": "🛡️ У тебе {n} щити заморозки. Якщо пропустиш тренування більше ніж на 72 години, щит спрацює сам і збереже серію!",
+      "streak.info": "🔥 Ритм-серія: тренуйся хоча б раз на 48–72 години (3–4 рази на тиждень), щоб отримувати до +100 XP бонусу за урок."
+    },
+    en: {
+      "nav.path": "Path",
+      "nav.rating": "Rating",
+      "nav.profile": "Profile",
+      "hero.eyebrow": "Your Challenge Progress",
+      "hero.trialBadge": "Free Trial",
+      "hero.paidBadge": "Full Access ✓",
+      "hero.titleStart": "START LESSON 1 FOR FREE",
+      "hero.titleNext": "KEEP YOUR MOMENTUM",
+      "hero.titleDone": "ALL 8 LESSONS COMPLETED! 👑",
+      "hero.descStart": "Try the first 28-minute workout for free, earn +100 XP and unlock your first badge.",
+      "hero.descNext": "Healthy rhythm: 3–4 workouts per week (every 48h) so your deep core recovers properly.",
+      "hero.descDone": "You completed the entire base stage! Repeat any lesson for +25 XP while new levels arrive.",
+      "hero.prog": "Lessons completed",
+      "hero.ctaStart": "▶ Start Lesson 1 Free",
+      "hero.ctaNext": "▶ Open Next Lesson",
+      "hero.ctaUnlock": "🔓 Unlock Full Course (8+ Lessons)",
+      "hero.ctaRepeat": "🔁 Repeat a Lesson",
+      "chest.title": "Weekly Chest: Liza's Mini-Guide",
+      "chest.subPending": "Complete 3 workouts this week to unlock the secret guide",
+      "chest.subOpen": "Unlocked! Tap to read «5 Steps Against Belly Bloating»",
+      "chest.open": "Open 🎁",
+      "chip.free": "Free",
+      "chip.boss": "Boss +250 XP",
+      "chip.pro": "Full Access",
+      "chip.cool": "Recovery",
+      "soon.title": "Stage 4 · Lessons 9–12+ (Coming Soon)",
+      "soon.desc": "New workouts from Liza appear here automatically — free for course members.",
+      "lesson.equip": "Equipment",
+      "lesson.watchYt": "Open in YouTube / TV ↗",
+      "lesson.completeBtn": "✅ Workout Completed",
+      "lesson.repeatBtn": "🔁 Log Repeat (+25 XP)",
+      "lesson.stubNote": "* Stub description — will be replaced with Liza's notes",
+      "cp.title": "Quick Check-in",
+      "cp.q1": "1. Rate your core burn / intensity (1–5):",
+      "cp.q2": "2. How does your body feel?",
+      "cp.f1": "💚 Lower back feels comfortable",
+      "cp.f2": "⚡ Felt deep core engagement",
+      "cp.f3": "🔁 Challenging — want to repeat later",
+      "cp.submit": "Claim XP & Finish ⚡",
+      "cel.title": "WORKOUT COMPLETE!",
+      "cel.base": "Lesson completed",
+      "cel.repeat": "Lesson repeat",
+      "cel.streak": "Rhythm streak bonus",
+      "cel.early": "Early Bird bonus (before 11:00)",
+      "cel.total": "Total earned",
+      "cel.storyBtn": "📸 Create Stories Card",
+      "cel.doneBtn": "Back to Map",
+      "pay.title": "KEEP YOUR PROGRESS & UNLOCK ALL",
+      "pay.desc": "You're already in motion! Unlock Lessons 2–8, the Final Boss, weekly guides, leaderboard and all upcoming lessons forever.",
+      "pay.keepXp": "All your earned XP & badges stay saved",
+      "pay.price": "890 UAH",
+      "pay.oldPrice": "1190 UAH",
+      "pay.note": "Lifetime access • Checkout via @coach_liz_bot",
+      "pay.btn": "💳 Simulate Payment (Demo)",
+      "cool.title": "Recovery Window Active 💤",
+      "cool.desc": "For a flat belly without burnout, the next new lesson unlocks tomorrow at 07:00. You can still repeat any completed lesson today.",
+      "cool.skip": "⚡ Skip Cooldown (Demo)",
+      "cool.ok": "Got it",
+      "lb.title": "WEEKLY LEADERS",
+      "lb.sub": "Consistency leaderboard • Resets Sun 23:59",
+      "lb.you": "(you)",
+      "lb.nickTitle": "Your leaderboard nickname (private)",
+      "lb.save": "Save",
+      "prof.level": "Level",
+      "prof.totalXp": "Total XP",
+      "prof.done": "Completed",
+      "prof.streak": "Rhythm Streak",
+      "prof.shields": "Freeze Shields",
+      "prof.badges": "Achievements & Badges",
+      "prof.waistTitle": "Private Waist Tracker (+150 XP / wk)",
+      "prof.waistSub": "Only visible to you. Track real progress without obsessing over scale weight.",
+      "prof.waistPh": "Waist, cm (e.g. 68)",
+      "prof.waistSave": "Log",
+      "prof.rewardTitle": "Redeem XP for Liza's Bonus",
+      "prof.rewardSub": "Reach 500 XP (1000 XP in production) to unlock a personal −15% promo code for Pilates Online or Power Sculpt Online.",
+      "prof.rewardUnlocked": "🎉 Bonus unlocked! Send this code to the bot or Liza:",
+      "prof.storyBtn": "📸 Generate Stories Card",
+      "story.title": "STORIES PROGRESS CARD",
+      "story.sub": "Tag @coach_liz__ in Instagram or Telegram Stories!",
+      "story.download": "⬇ Download PNG (9:16)",
+      "guide.title": "🎁 GUIDE: 5 ANTI-BLOATING STEPS",
+      "guide.body": "• Warm glass of water + 3 min diaphragmatic breathing before breakfast.<br>• Finish dinner 3h before sleep; keep hidden evening sodium low.<br>• 7–8h sleep — cortisol directly holds water around the waist.<br>• 8,000+ daily steps for lymphatic drainage.<br>• 3 mindful deep core workouts per week.",
+      "shield.info": "🛡️ You have {n} Freeze Shields. If you miss more than 72h, a shield activates automatically to protect your streak!",
+      "streak.info": "🔥 Rhythm Streak: train at least once every 48–72h (3–4x/week) to earn up to +100 bonus XP per workout."
+    }
+  };
+
+  // ==========================================================================
+  // 3. STATE MANAGEMENT (persisted in localStorage)
+  // ==========================================================================
+  const STORAGE_KEY = "coachliz_core_proto_v1";
+  const DEFAULT_STATE = {
+    lang: "ru",
+    tab: "path",
+    paid: false,
+    cooldownEnabled: false,
+    cooldownLockedLesson: null,
+    morningMode: true,
+    xp: 0,
+    weeklyXp: 0,
+    weeklyWorkouts: 0,
+    streak: 0,
+    shields: 2,
+    completed: [], // lesson ids
+    ratings: {},   // lessonId -> { diff, feel }
+    badges: [],
+    nickname: "Алина К.",
+    avatar: "🔥",
+    waistLogs: []  // { cm, date }
+  };
+
+  let state = loadState();
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? { ...DEFAULT_STATE, ...JSON.parse(raw) } : { ...DEFAULT_STATE };
+    } catch {
+      return { ...DEFAULT_STATE };
+    }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  const t = (key) => (T[state.lang] && T[state.lang][key]) || T.ru[key] || key;
+  const loc = (obj) => obj[state.lang] || obj.ru || obj.uk;
+
+  function nextLessonId() {
+    for (const l of LESSONS) {
+      if (!state.completed.includes(l.id)) return l.id;
+    }
+    return null;
+  }
+
+  function lessonStatus(lesson) {
+    if (state.completed.includes(lesson.id)) return "done";
+    const next = nextLessonId();
+    if (!lesson.free && !state.paid) {
+      return lesson.id === next ? "paywall" : "locked";
+    }
+    if (lesson.id === next) {
+      if (state.cooldownEnabled && state.cooldownLockedLesson === lesson.id) return "cooldown";
+      return "current";
+    }
+    return "locked";
+  }
+
+  function currentLevelNum() {
+    return Math.floor(state.xp / 250) + 1;
+  }
+
+  // ==========================================================================
+  // 4. TOAST & CONFETTI
+  // ==========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.innerHTML = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+  }
+
+  function burstConfetti() {
+    const canvas = document.getElementById("confettiCanvas");
+    const phone = document.getElementById("phone");
+    canvas.width = phone.clientWidth;
+    canvas.height = phone.clientHeight;
+    const ctx = canvas.getContext("2d");
+    const colors = ["#ef4038", "#f5b041", "#2ecc71", "#fff8ef", "#38bdf8"];
+    const parts = Array.from({ length: 65 }, () => ({
+      x: canvas.width / 2 + (Math.random() - 0.5) * 80,
+      y: canvas.height * 0.45,
+      vx: (Math.random() - 0.5) * 11,
+      vy: -Math.random() * 11 - 3,
+      size: Math.random() * 6 + 4,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * 6,
+      vr: (Math.random() - 0.5) * 0.25,
+      life: 1
+    }));
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let alive = false;
+      for (const p of parts) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.32;
+        p.rot += p.vr;
+        p.life -= 0.016;
+        if (p.life > 0) {
+          alive = true;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        }
+      }
+      if (alive) requestAnimationFrame(tick);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // ==========================================================================
+  // 5. RENDERING MAIN SCREENS
+  // ==========================================================================
+  function render() {
+    // Update language pills
+    document.querySelectorAll(".lang-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.lang === state.lang);
+    });
+    // Update nav
+    document.querySelectorAll(".nav-item").forEach((n) => {
+      n.classList.toggle("active", n.dataset.tab === state.tab);
+    });
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    // Update stats strip
+    document.getElementById("statXp").textContent = state.xp;
+    document.getElementById("statStreak").textContent = state.streak;
+    document.getElementById("statShield").textContent = state.shields;
+
+    // Update demo bar
+    const paidBtn = document.getElementById("demoPaidBtn");
+    paidBtn.textContent = state.paid ? "🔓 Режим: Оплачено" : "🔒 Режим: Триал";
+    paidBtn.classList.toggle("good", state.paid);
+
+    const coolBtn = document.getElementById("demoCoolBtn");
+    coolBtn.textContent = state.cooldownEnabled ? "⏳ Кулдаун: ВКЛ" : "⏳ Кулдаун: ВЫКЛ";
+    coolBtn.classList.toggle("active", state.cooldownEnabled);
+
+    const mornBtn = document.getElementById("demoMorningBtn");
+    mornBtn.textContent = state.morningMode ? "☀️ Утро (+30 XP)" : "🌙 Вечер (обычн.)";
+    mornBtn.classList.toggle("active", state.morningMode);
+
+    const main = document.getElementById("mainContent");
+    if (state.tab === "path") main.innerHTML = renderPathTab();
+    else if (state.tab === "rating") main.innerHTML = renderRatingTab();
+    else main.innerHTML = renderProfileTab();
+
+    bindMainEvents();
+  }
+
+  function renderPathTab() {
+    const doneCount = state.completed.length;
+    const pct = Math.round((doneCount / LESSONS.length) * 100);
+    const nextId = nextLessonId();
+    const isAllDone = nextId === null;
+    const nextLesson = LESSONS.find((l) => l.id === nextId);
+    const needsPay = nextLesson && !nextLesson.free && !state.paid;
+
+    let heroTitle = t("hero.titleNext");
+    let heroDesc = t("hero.descNext");
+    let ctaLabel = t("hero.ctaNext");
+    if (doneCount === 0) {
+      heroTitle = t("hero.titleStart");
+      heroDesc = t("hero.descStart");
+      ctaLabel = t("hero.ctaStart");
+    } else if (isAllDone) {
+      heroTitle = t("hero.titleDone");
+      heroDesc = t("hero.descDone");
+      ctaLabel = t("hero.ctaRepeat");
+    } else if (needsPay) {
+      ctaLabel = t("hero.ctaUnlock");
+    }
+
+    const chestUnlocked = state.weeklyWorkouts >= 3;
+
+    let html = `
+      <section class="hero-card">
+        <div class="eyebrow">
+          <span>${t("hero.eyebrow")}</span>
+          <span class="chip ${state.paid ? "free" : "pro"}">${state.paid ? t("hero.paidBadge") : t("hero.trialBadge")}</span>
+        </div>
+        <h2>${heroTitle}</h2>
+        <p class="hero-desc">${heroDesc}</p>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>${t("hero.prog")}</span>
+            <span>${doneCount} / ${LESSONS.length} (${pct}%)</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${Math.max(pct, doneCount ? 8 : 0)}%"></div></div>
+        </div>
+        <button class="btn-primary" id="heroCtaBtn">${ctaLabel}</button>
+      </section>
+
+      <div class="chest-banner" id="chestBanner">
+        <div class="chest-icon">${chestUnlocked ? "🎁" : "🧰"}</div>
+        <div class="chest-info">
+          <div class="chest-title">${t("chest.title")}</div>
+          <div class="chest-sub">${chestUnlocked ? t("chest.subOpen") : t("chest.subPending")}</div>
+        </div>
+        <span class="chest-badge ${chestUnlocked ? "" : "pending"}">${chestUnlocked ? t("chest.open") : `${Math.min(state.weeklyWorkouts, 3)} / 3`}</span>
+      </div>
+    `;
+
+    for (const st of STAGES) {
+      const stageLessons = LESSONS.filter((l) => l.stage === st.id);
+      const stDone = stageLessons.filter((l) => state.completed.includes(l.id)).length;
+      html += `
+        <section class="stage-block">
+          <div class="stage-header">
+            <div>
+              <div class="stage-tag">${loc(st.tag)}</div>
+              <h3 class="stage-title">${loc(st.title)}</h3>
+            </div>
+            <span class="stage-count">${stDone} / ${stageLessons.length}</span>
+          </div>
+          <div class="lesson-list">
+      `;
+      for (const l of stageLessons) {
+        const status = lessonStatus(l);
+        const icon =
+          status === "done" ? "✓" :
+          l.boss ? "👑" :
+          status === "paywall" ? "🔒" :
+          status === "cooldown" ? "⏳" :
+          status === "current" ? "▶" : l.id;
+
+        const rightGlyph =
+          status === "done" ? "↻" :
+          status === "current" ? "→" :
+          status === "paywall" ? "🔓" :
+          status === "cooldown" ? "💤" : "🔒";
+
+        let chips = "";
+        if (l.free && status !== "done") chips += `<span class="chip free">${t("chip.free")}</span>`;
+        if (l.boss) chips += `<span class="chip boss">${t("chip.boss")}</span>`;
+        if (status === "paywall") chips += `<span class="chip pro">${t("chip.pro")}</span>`;
+        if (status === "cooldown") chips += `<span class="chip cool">${t("chip.cool")}</span>`;
+
+        html += `
+          <button class="lesson-card ${status} ${l.boss ? "boss" : ""}" data-lesson="${l.id}">
+            <div class="node-circle">${icon}</div>
+            <div class="lesson-body">
+              <div class="lesson-top">
+                <span class="lesson-name">${loc(l.title)}</span>
+                ${chips}
+              </div>
+              <div class="lesson-meta">
+                <span>⏱ ${l.dur}</span>
+                <span>•</span>
+                <span>⚡ +${l.xp} XP</span>
+                ${state.ratings[l.id] ? `<span>• 🔥 ${state.ratings[l.id].diff}/5</span>` : ""}
+              </div>
+            </div>
+            <span class="lesson-action">${rightGlyph}</span>
+          </button>
+        `;
+      }
+      html += `</div></section>`;
+    }
+
+    html += `
+      <div class="soon-card">
+        <strong>✨ ${t("soon.title")}</strong>
+        ${t("soon.desc")}
+      </div>
+    `;
+    return html;
+  }
+
+  function renderRatingTab() {
+    const chestUnlocked = state.weeklyWorkouts >= 3;
+    const rows = [
+      ...MOCK_LEADERBOARD,
+      { id: "me", name: state.nickname, ava: state.avatar, xp: state.weeklyXp, streak: state.streak, me: true }
+    ].sort((a, b) => b.xp - a.xp);
+
+    let html = `
+      <div class="card">
+        <div class="eyebrow"><span>🏆 ${t("lb.title")}</span><span>Week #1</span></div>
+        <p class="hero-desc" style="margin-bottom:12px;">${t("lb.sub")}</p>
+        <div>
+          ${rows.map((r, idx) => `
+            <div class="lb-row ${r.me ? "me" : ""}">
+              <div class="lb-rank">${idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : idx + 1}</div>
+              <div class="lb-avatar">${r.ava}</div>
+              <div class="lb-name">
+                <strong>${escapeHtml(r.name)} ${r.me ? `<span style="color:var(--red);font-size:11px;">${t("lb.you")}</span>` : ""}</strong>
+                <small>🔥 ${r.streak}</small>
+              </div>
+              <div class="lb-xp">${r.xp} XP</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="chest-banner" id="chestBanner">
+        <div class="chest-icon">${chestUnlocked ? "🎁" : "🧰"}</div>
+        <div class="chest-info">
+          <div class="chest-title">${t("chest.title")}</div>
+          <div class="chest-sub">${chestUnlocked ? t("chest.subOpen") : t("chest.subPending")}</div>
+        </div>
+        <span class="chest-badge ${chestUnlocked ? "" : "pending"}">${chestUnlocked ? t("chest.open") : `${Math.min(state.weeklyWorkouts, 3)} / 3`}</span>
+      </div>
+
+      <div class="card">
+        <div style="font-size:12.5px;font-weight:700;">${t("lb.nickTitle")}</div>
+        <div class="avatar-picker">
+          ${AVATARS.map((a) => `<button class="ava-opt ${a === state.avatar ? "selected" : ""}" data-ava="${a}">${a}</button>`).join("")}
+        </div>
+        <div class="input-row">
+          <input type="text" id="nickInput" maxlength="20" value="${escapeHtml(state.nickname)}">
+          <button class="btn-secondary" id="saveNickBtn" style="width:auto;padding:0 14px;">${t("lb.save")}</button>
+        </div>
+      </div>
+    `;
+    return html;
+  }
+
+  function renderProfileTab() {
+    const lvl = currentLevelNum();
+    const rewardTarget = 500; // Demo threshold (1000 in prod)
+    const rewardPct = Math.min(100, Math.round((state.xp / rewardTarget) * 100));
+    const rewardReady = state.xp >= rewardTarget;
+    const lastWaist = state.waistLogs[state.waistLogs.length - 1];
+    const firstWaist = state.waistLogs[0];
+    const waistDiff = (state.waistLogs.length >= 2) ? (lastWaist.cm - firstWaist.cm).toFixed(1) : null;
+
+    return `
+      <div class="card">
+        <div class="profile-head">
+          <div class="profile-ava">${state.avatar}</div>
+          <div style="flex:1;min-width:0;">
+            <div class="eyebrow"><span>${t("prof.level")} ${lvl}</span><span>${state.paid ? "PRO" : "TRIAL"}</span></div>
+            <h2 style="font-size:20px;">${escapeHtml(state.nickname)}</h2>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="kpi-box"><div class="kpi-val" style="color:var(--gold)">⚡ ${state.xp}</div><div class="kpi-lbl">${t("prof.totalXp")}</div></div>
+          <div class="kpi-box"><div class="kpi-val">${state.completed.length} / ${LESSONS.length}</div><div class="kpi-lbl">${t("prof.done")}</div></div>
+          <div class="kpi-box"><div class="kpi-val" style="color:#ff8a65">🔥 ${state.streak}</div><div class="kpi-lbl">${t("prof.streak")}</div></div>
+          <div class="kpi-box"><div class="kpi-val" style="color:var(--blue)">🛡️ ${state.shields}</div><div class="kpi-lbl">${t("prof.shields")}</div></div>
+        </div>
+        <button class="btn-primary" id="openStoryBtn">${t("prof.storyBtn")}</button>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow" style="margin-bottom:10px;"><span>🏅 ${t("prof.badges")}</span><span>${state.badges.length} / ${BADGES.length}</span></div>
+        <div class="badges-grid">
+          ${BADGES.map((b) => {
+            const unlocked = state.badges.includes(b.id);
+            return `
+              <div class="badge-item ${unlocked ? "unlocked" : "locked"}" title="${loc(b.desc)}">
+                <div class="badge-ico">${b.ico}</div>
+                <div class="badge-name">${loc(b.name)}</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow"><span>📏 ${t("prof.waistTitle")}</span></div>
+        <p class="hero-desc" style="margin-bottom:8px;">${t("prof.waistSub")}</p>
+        ${lastWaist ? `
+          <div style="font-size:12.5px;margin-bottom:8px;color:var(--green);font-weight:700;">
+            Последний замер: ${lastWaist.cm} см (${lastWaist.date}) ${waistDiff !== null ? `• ${waistDiff > 0 ? "+" : ""}${waistDiff} см` : ""}
+          </div>
+        ` : ""}
+        <div class="input-row">
+          <input type="number" step="0.5" min="40" max="160" id="waistInput" placeholder="${t("prof.waistPh")}">
+          <button class="btn-secondary" id="saveWaistBtn" style="width:auto;padding:0 14px;">${t("prof.waistSave")}</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow"><span>🎁 ${t("prof.rewardTitle")}</span><span>${Math.min(state.xp, rewardTarget)} / ${rewardTarget} XP</span></div>
+        <p class="hero-desc" style="margin-bottom:10px;">${t("prof.rewardSub")}</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:${rewardPct}%"></div></div>
+        ${rewardReady ? `
+          <div class="promo-box">
+            <div style="font-size:12px;">${t("prof.rewardUnlocked")}</div>
+            <div class="promo-code">CORE15-LIZ</div>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+
+  // ==========================================================================
+  // 6. BOTTOM SHEETS (LESSON PLAYER, CHECK-IN, PAYWALL, COOLDOWN, STORIES)
+  // ==========================================================================
+  function openSheet(html) {
+    document.getElementById("sheetContent").innerHTML = `<div class="sheet-handle"></div>${html}`;
+    document.getElementById("sheetBackdrop").classList.add("open");
+  }
+  function closeSheet() {
+    document.getElementById("sheetBackdrop").classList.remove("open");
+    document.getElementById("sheetContent").innerHTML = "";
+  }
+
+  function openLessonSheet(lessonId) {
+    const l = LESSONS.find((x) => x.id === lessonId);
+    if (!l) return;
+    const status = lessonStatus(l);
+
+    if (status === "paywall") return openPaywallSheet();
+    if (status === "cooldown") return openCooldownSheet(l);
+    if (status === "locked") {
+      showToast("🔒 Сначала заверши предыдущий урок по порядку!");
+      return;
+    }
+
+    const isRepeat = status === "done";
+    const thumb = `https://i.ytimg.com/vi/${l.yt}/hqdefault.jpg`;
+
+    openSheet(`
+      <div class="sheet-head">
+        <div>
+          <div class="eyebrow">
+            <span>${l.boss ? "👑 BOSS LEVEL" : `CORE CHALLENGE #${l.id}`}</span>
+            <span>⏱ ${l.dur}</span>
+          </div>
+          <h3 style="font-size:18px;">${loc(l.title)}</h3>
+        </div>
+        <button class="close-btn" id="closeSheetBtn">✕</button>
+      </div>
+
+      <div class="video-box" id="videoBox">
+        <div class="video-poster" id="videoPoster" style="background-image:url('${thumb}')">
+          <div class="play-circle">▶</div>
+          <div class="video-dur">${l.dur}</div>
+        </div>
+      </div>
+
+      <p class="hero-desc" style="margin-bottom:8px;">${loc(l.focus)}</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ink-muted);margin-bottom:12px;">
+        <span>🧘‍♀️ ${t("lesson.equip")}: <strong style="color:var(--cream)">${loc(l.equip)}</strong></span>
+        <a href="https://youtu.be/${l.yt}" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;text-decoration:none;">${t("lesson.watchYt")}</a>
+      </div>
+
+      <button class="btn-primary" id="startCheckinBtn">
+        ${isRepeat ? t("lesson.repeatBtn") : `${t("lesson.completeBtn")} (+${l.xp} XP)`}
+      </button>
+      <div style="font-size:10.5px;color:var(--ink-muted);text-align:center;margin-top:8px;">${t("lesson.stubNote")}</div>
+    `);
+
+    document.getElementById("closeSheetBtn").onclick = closeSheet;
+    document.getElementById("videoPoster").onclick = () => {
+      document.getElementById("videoBox").innerHTML = `
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/${l.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen></iframe>
+      `;
+    };
+    document.getElementById("startCheckinBtn").onclick = () => openCheckinSheet(l, isRepeat);
+  }
+
+  function openCheckinSheet(lesson, isRepeat) {
+    let selectedDiff = 4;
+    let selectedFeel = 1;
+    const emojis = ["😌", "🙂", "💪", "🔥", "🌋"];
+
+    openSheet(`
+      <div class="sheet-head">
+        <div>
+          <div class="eyebrow"><span>⚡ ${t("cp.title")}</span></div>
+          <h3 style="font-size:18px;">${loc(lesson.title)}</h3>
+        </div>
+        <button class="close-btn" id="closeSheetBtn">✕</button>
+      </div>
+
+      <div style="font-size:13px;font-weight:700;">${t("cp.q1")}</div>
+      <div class="rate-grid" id="rateGrid">
+        ${[1, 2, 3, 4, 5].map((n) => `
+          <button class="rate-btn ${n === selectedDiff ? "selected" : ""}" data-diff="${n}">
+            <small>${emojis[n - 1]}</small>${n}
+          </button>
+        `).join("")}
+      </div>
+
+      <div style="font-size:13px;font-weight:700;">${t("cp.q2")}</div>
+      <div class="feel-list" id="feelList">
+        <button class="feel-btn selected" data-feel="1">${t("cp.f1")}</button>
+        <button class="feel-btn" data-feel="2">${t("cp.f2")}</button>
+        <button class="feel-btn" data-feel="3">${t("cp.f3")}</button>
+      </div>
+
+      <button class="btn-primary" id="submitCheckinBtn">${t("cp.submit")}</button>
+    `);
+
+    document.getElementById("closeSheetBtn").onclick = closeSheet;
+    document.querySelectorAll("#rateGrid .rate-btn").forEach((b) => {
+      b.onclick = () => {
+        selectedDiff = Number(b.dataset.diff);
+        document.querySelectorAll("#rateGrid .rate-btn").forEach((x) => x.classList.toggle("selected", x === b));
+      };
+    });
+    document.querySelectorAll("#feelList .feel-btn").forEach((b) => {
+      b.onclick = () => {
+        selectedFeel = Number(b.dataset.feel);
+        document.querySelectorAll("#feelList .feel-btn").forEach((x) => x.classList.toggle("selected", x === b));
+      };
+    });
+    document.getElementById("submitCheckinBtn").onclick = () => {
+      completeLesson(lesson, isRepeat, selectedDiff, selectedFeel);
+    };
+  }
+
+  function completeLesson(lesson, isRepeat, diff, feel) {
+    const baseXp = isRepeat ? 25 : lesson.xp;
+    state.streak += 1;
+    state.weeklyWorkouts += 1;
+    const streakBonus = isRepeat ? 0 : Math.min(state.streak * 20, 100);
+    const earlyBonus = state.morningMode ? 30 : 0;
+    const earned = baseXp + streakBonus + earlyBonus;
+
+    state.xp += earned;
+    state.weeklyXp += earned;
+    if (!isRepeat && !state.completed.includes(lesson.id)) {
+      state.completed.push(lesson.id);
+    }
+    state.ratings[lesson.id] = { diff, feel };
+
+    // Lock next lesson if cooldown demo is ON
+    const next = nextLessonId();
+    if (!isRepeat && state.cooldownEnabled && next) {
+      state.cooldownLockedLesson = next;
+    }
+
+    // Unlock badges
+    const newlyUnlocked = [];
+    const grantBadge = (id) => {
+      if (!state.badges.includes(id)) {
+        state.badges.push(id);
+        newlyUnlocked.push(BADGES.find((b) => b.id === id));
+      }
+    };
+    if (state.completed.length >= 1) grantBadge("first");
+    if (state.morningMode) grantBadge("early");
+    if (state.streak >= 3) grantBadge("streak3");
+    if (state.completed.length >= 4) grantBadge("half");
+    if (lesson.boss && !isRepeat) grantBadge("boss");
+
+    saveState();
+    render();
+    burstConfetti();
+
+    openSheet(`
+      <div style="text-align:center;padding-top:4px;">
+        <div style="font-size:44px;margin-bottom:6px;">${lesson.boss ? "👑" : "🔥"}</div>
+        <h2 style="font-size:24px;margin-bottom:4px;">${t("cel.title")}</h2>
+        <div style="font-size:12.5px;color:var(--ink-muted);">${loc(lesson.title)}</div>
+      </div>
+
+      <div class="xp-breakdown">
+        <div class="xp-line"><span>${isRepeat ? t("cel.repeat") : t("cel.base")}</span><strong>+${baseXp} XP</strong></div>
+        ${streakBonus ? `<div class="xp-line"><span>${t("cel.streak")} (🔥 ${state.streak})</span><strong>+${streakBonus} XP</strong></div>` : ""}
+        ${earlyBonus ? `<div class="xp-line"><span>${t("cel.early")}</span><strong>+${earlyBonus} XP</strong></div>` : ""}
+        <div class="xp-line total"><span>${t("cel.total")}</span><span>+${earned} XP</span></div>
+      </div>
+
+      ${newlyUnlocked.length ? `
+        <div style="background:var(--gold-soft);border:1px solid rgba(245,176,65,0.4);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:12.5px;text-align:center;">
+          🏅 Новые бейджи: ${newlyUnlocked.map((b) => `${b.ico} <strong>${loc(b.name)}</strong>`).join(", ")}
+        </div>
+      ` : ""}
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn-primary" id="celStoryBtn">${t("cel.storyBtn")}</button>
+        <button class="btn-secondary" id="celDoneBtn">${t("cel.doneBtn")}</button>
+      </div>
+    `);
+
+    document.getElementById("celStoryBtn").onclick = () => openStorySheet();
+    document.getElementById("celDoneBtn").onclick = () => {
+      closeSheet();
+      // Gently show paywall right after completing free Lesson 1!
+      if (lesson.id === 1 && !state.paid) {
+        setTimeout(() => openPaywallSheet(), 260);
+      }
+    };
+  }
+
+  function openPaywallSheet() {
+    openSheet(`
+      <div class="sheet-head">
+        <div>
+          <div class="eyebrow"><span>🔓 DEEP CORE CHALLENGE</span></div>
+          <h3 style="font-size:20px;">${t("pay.title")}</h3>
+        </div>
+        <button class="close-btn" id="closeSheetBtn">✕</button>
+      </div>
+
+      <p class="hero-desc">${t("pay.desc")}</p>
+
+      <div class="xp-breakdown" style="margin-top:8px;">
+        <div class="xp-line"><span>${t("pay.keepXp")}</span><strong style="color:var(--gold)">⚡ ${state.xp} XP • 🔥 ${state.streak}</strong></div>
+        <div class="xp-line"><span>8+ HD тренировок (~30 мин)</span><strong>Навсегда</strong></div>
+        <div class="xp-line"><span>Новые уровни (9–12+)</span><strong style="color:var(--green)">Включены</strong></div>
+      </div>
+
+      <div style="display:flex;align-items:baseline;gap:10px;margin:14px 0 6px;">
+        <span style="font-size:28px;font-weight:800;color:var(--cream);">${t("pay.price")}</span>
+        <span style="font-size:15px;color:var(--ink-muted);text-decoration:line-through;">${t("pay.oldPrice")}</span>
+      </div>
+      <div style="font-size:11.5px;color:var(--ink-muted);margin-bottom:14px;">${t("pay.note")}</div>
+
+      <button class="btn-primary" id="simPayBtn">${t("pay.btn")}</button>
+    `);
+
+    document.getElementById("closeSheetBtn").onclick = closeSheet;
+    document.getElementById("simPayBtn").onclick = () => {
+      state.paid = true;
+      saveState();
+      closeSheet();
+      render();
+      burstConfetti();
+      showToast("✅ Оплата подтверждена! Все 8 уроков открыты (демо).");
+    };
+  }
+
+  function openCooldownSheet(lesson) {
+    openSheet(`
+      <div class="sheet-head">
+        <div>
+          <div class="eyebrow"><span>⏳ ANTI-BINGE RECOVERY</span></div>
+          <h3 style="font-size:19px;">${t("cool.title")}</h3>
+        </div>
+        <button class="close-btn" id="closeSheetBtn">✕</button>
+      </div>
+      <p class="hero-desc">${t("cool.desc")}</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn-primary" id="skipCoolBtn">${t("cool.skip")}</button>
+        <button class="btn-secondary" id="okCoolBtn">${t("cool.ok")}</button>
+      </div>
+    `);
+    document.getElementById("closeSheetBtn").onclick = closeSheet;
+    document.getElementById("okCoolBtn").onclick = closeSheet;
+    document.getElementById("skipCoolBtn").onclick = () => {
+      state.cooldownLockedLesson = null;
+      saveState();
+      closeSheet();
+      render();
+      openLessonSheet(lesson.id);
+    };
+  }
+
+  function openGuideSheet() {
+    openSheet(`
+      <div class="sheet-head">
+        <div>
+          <div class="eyebrow"><span>🎁 WEEKLY CHEST REWARD</span></div>
+          <h3 style="font-size:18px;">${t("guide.title")}</h3>
+        </div>
+        <button class="close-btn" id="closeSheetBtn">✕</button>
+      </div>
+      <div class="xp-breakdown" style="line-height:1.65;font-size:13px;">${t("guide.body")}</div>
+      <button class="btn-primary" id="guideOkBtn">Супер, спасибо Лиза! 💛</button>
+    `);
+    document.getElementById("closeSheetBtn").onclick = closeSheet;
+    document.getElementById("guideOkBtn").onclick = closeSheet;
+  }
+
+  // ==========================================================================
+  // 7. CLIENT-SIDE INSTAGRAM / TELEGRAM STORIES CARD GENERATOR (<canvas>)
+  // ==========================================================================
+  function openStorySheet() {
+    openSheet(`
+      <div class="sheet-head">
+        <div>
+          <div class="eyebrow"><span>📸 SHARE TO STORIES</span></div>
+          <h3 style="font-size:19px;">${t("story.title")}</h3>
+        </div>
+        <button class="close-btn" id="closeSheetBtn">✕</button>
+      </div>
+      <p class="hero-desc" style="margin-bottom:6px;">${t("story.sub")}</p>
+      <div class="story-preview-wrap">
+        <canvas id="storyCanvas" width="1080" height="1920"></canvas>
+      </div>
+      <button class="btn-primary" id="downloadStoryBtn">${t("story.download")}</button>
+    `);
+    document.getElementById("closeSheetBtn").onclick = closeSheet;
+    drawStoryCard();
+    document.getElementById("downloadStoryBtn").onclick = () => {
+      const canvas = document.getElementById("storyCanvas");
+      const link = document.createElement("a");
+      link.download = `deep-core-progress-${state.completed.length}of8.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("📸 PNG-карточка сохранена! Готова для Instagram Stories.");
+    };
+  }
+
+  function drawStoryCard() {
+    const c = document.getElementById("storyCanvas");
+    if (!c) return;
+    const ctx = c.getContext("2d");
+    const W = 1080, H = 1920;
+
+    // Background gradient
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, "#1c1311");
+    bg.addColorStop(0.5, "#140e0c");
+    bg.addColorStop(1, "#271512");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Red accent glow
+    const glow = ctx.createRadialGradient(850, 320, 40, 850, 320, 620);
+    glow.addColorStop(0, "rgba(239, 64, 56, 0.42)");
+    glow.addColorStop(1, "rgba(239, 64, 56, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    // Top tag
+    ctx.fillStyle = "#ef4038";
+    ctx.font = "800 38px 'Open Sans', sans-serif";
+    ctx.fillText("COACH LIZ FITNESS", 96, 210);
+
+    // Main Title
+    ctx.fillStyle = "#fff8ef";
+    ctx.font = "italic 800 112px 'Open Sans', sans-serif";
+    ctx.fillText("DEEP CORE", 96, 360);
+    ctx.fillStyle = "#ef4038";
+    ctx.fillText("CHALLENGE", 96, 480);
+
+    // Center dark card
+    roundRect(ctx, 88, 590, 904, 760, 48);
+    ctx.fillStyle = "rgba(255, 248, 239, 0.06)";
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "rgba(239, 64, 56, 0.55)";
+    ctx.stroke();
+
+    // Big progress metric
+    ctx.fillStyle = "#fff8ef";
+    ctx.font = "italic 800 170px 'Open Sans', sans-serif";
+    ctx.fillText(`${state.completed.length} / ${LESSONS.length}`, 150, 820);
+
+    ctx.fillStyle = "#c9bcb3";
+    ctx.font = "700 42px 'Open Sans', sans-serif";
+    ctx.fillText(state.lang === "en" ? "WORKOUTS COMPLETED" : (state.lang === "uk" ? "ТРЕНУВАНЬ ПРОЙДЕНО" : "ТРЕНИРОВОК ПРОЙДЕНО"), 150, 895);
+
+    // Progress bar inside card
+    roundRect(ctx, 150, 955, 780, 30, 15);
+    ctx.fillStyle = "rgba(255,248,239,0.12)";
+    ctx.fill();
+    const fillW = Math.max(40, Math.round((state.completed.length / LESSONS.length) * 780));
+    roundRect(ctx, 150, 955, fillW, 30, 15);
+    const barG = ctx.createLinearGradient(150, 0, 930, 0);
+    barG.addColorStop(0, "#ef4038");
+    barG.addColorStop(1, "#f5b041");
+    ctx.fillStyle = barG;
+    ctx.fill();
+
+    // XP + Streak row
+    ctx.fillStyle = "#f5b041";
+    ctx.font = "800 66px 'Open Sans', sans-serif";
+    ctx.fillText(`⚡ ${state.xp} XP`, 150, 1130);
+
+    ctx.fillStyle = "#ff8a65";
+    ctx.fillText(`🔥 ${state.streak}`, 620, 1130);
+
+    ctx.fillStyle = "#a69891";
+    ctx.font = "600 36px 'Open Sans', sans-serif";
+    ctx.fillText(`${state.avatar} ${state.nickname}`, 150, 1265);
+
+    // Bottom CTA handle
+    roundRect(ctx, 88, 1500, 904, 150, 36);
+    ctx.fillStyle = "#ef4038";
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 46px 'Open Sans', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("@coach_liz__  •  coachliz.fitness", W / 2, 1592);
+    ctx.textAlign = "left";
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // ==========================================================================
+  // 8. EVENT BINDINGS
+  // ==========================================================================
+  function bindMainEvents() {
+    const heroBtn = document.getElementById("heroCtaBtn");
+    if (heroBtn) {
+      heroBtn.onclick = () => {
+        const nextId = nextLessonId();
+        if (nextId === null) openLessonSheet(8);
+        else openLessonSheet(nextId);
+      };
+    }
+
+    const chest = document.getElementById("chestBanner");
+    if (chest) {
+      chest.onclick = () => {
+        if (state.weeklyWorkouts >= 3) openGuideSheet();
+        else showToast(`🧰 Осталось ${3 - state.weeklyWorkouts} трен. до секретного гайда от Лизы!`);
+      };
+    }
+
+    document.querySelectorAll("[data-lesson]").forEach((btn) => {
+      btn.onclick = () => openLessonSheet(Number(btn.dataset.lesson));
+    });
+
+    document.querySelectorAll("[data-ava]").forEach((b) => {
+      b.onclick = () => {
+        state.avatar = b.dataset.ava;
+        saveState();
+        render();
+      };
+    });
+
+    const saveNick = document.getElementById("saveNickBtn");
+    if (saveNick) {
+      saveNick.onclick = () => {
+        const val = document.getElementById("nickInput").value.trim();
+        if (val) {
+          state.nickname = val;
+          saveState();
+          render();
+          showToast("✅ Имя в рейтинге обновлено!");
+        }
+      };
+    }
+
+    const saveWaist = document.getElementById("saveWaistBtn");
+    if (saveWaist) {
+      saveWaist.onclick = () => {
+        const cm = parseFloat(document.getElementById("waistInput").value);
+        if (!cm || cm < 40 || cm > 160) return showToast("⚠️ Введи корректное значение в см (40–160)");
+        const firstTime = state.waistLogs.length === 0;
+        const today = new Date().toLocaleDateString("ru-RU");
+        state.waistLogs.push({ cm, date: today });
+        if (firstTime) {
+          state.xp += 150;
+          state.weeklyXp += 150;
+          if (!state.badges.includes("waist")) state.badges.push("waist");
+          burstConfetti();
+          showToast("📏 Замер сохранён! +150 XP и бейдж «Замер прогресса»");
+        } else {
+          showToast(`📏 Новый замер сохранён: ${cm} см`);
+        }
+        saveState();
+        render();
+      };
+    }
+
+    const storyBtn = document.getElementById("openStoryBtn");
+    if (storyBtn) storyBtn.onclick = () => openStorySheet();
+  }
+
+  // Static listeners
+  document.querySelectorAll(".lang-btn").forEach((b) => {
+    b.onclick = () => {
+      state.lang = b.dataset.lang;
+      saveState();
+      render();
+    };
+  });
+
+  document.querySelectorAll(".nav-item").forEach((n) => {
+    n.onclick = () => {
+      state.tab = n.dataset.tab;
+      saveState();
+      render();
+    };
+  });
+
+  document.getElementById("sheetBackdrop").onclick = (e) => {
+    if (e.target.id === "sheetBackdrop") closeSheet();
+  };
+
+  document.getElementById("pillStreak").onclick = () => showToast(t("streak.info"));
+  document.getElementById("pillShield").onclick = () => showToast(t("shield.info").replace("{n}", state.shields));
+  document.getElementById("pillXp").onclick = () => {
+    state.tab = "profile";
+    saveState();
+    render();
+  };
+
+  // Demo controls
+  document.getElementById("toggleDemoBtn").onclick = () => {
+    const bar = document.getElementById("demoBar");
+    const collapsed = bar.classList.toggle("collapsed");
+    document.getElementById("toggleDemoBtn").textContent = collapsed ? "Демо ▾" : "Скрыть ▴";
+  };
+  document.getElementById("demoPaidBtn").onclick = () => {
+    state.paid = !state.paid;
+    saveState();
+    render();
+    showToast(state.paid ? "🔓 Включён режим полного доступа" : "🔒 Включён режим бесплатного триала");
+  };
+  document.getElementById("demoCoolBtn").onclick = () => {
+    state.cooldownEnabled = !state.cooldownEnabled;
+    if (!state.cooldownEnabled) state.cooldownLockedLesson = null;
+    saveState();
+    render();
+    showToast(state.cooldownEnabled ? "⏳ Кулдаун между уроками ВКЛ" : "⚡ Кулдаун ВЫКЛ — можно тестировать уроки подряд");
+  };
+  document.getElementById("demoMorningBtn").onclick = () => {
+    state.morningMode = !state.morningMode;
+    saveState();
+    render();
+  };
+  document.getElementById("demoResetBtn").onclick = () => {
+    const lang = state.lang;
+    state = { ...DEFAULT_STATE, lang };
+    saveState();
+    closeSheet();
+    render();
+    showToast("↺ Прогресс сброшен — можно пройти сценарий заново");
+  };
+
+  // Auto-collapse demo controls on mobile for clean native Mini App look
+  if (window.innerWidth <= 500) {
+    document.getElementById("demoBar").classList.add("collapsed");
+    document.getElementById("toggleDemoBtn").textContent = "Демо ▾";
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
