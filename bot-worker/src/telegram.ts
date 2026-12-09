@@ -38,6 +38,7 @@ export interface InlineButton {
 	text: string;
 	callback_data?: string;
 	url?: string;
+	web_app?: { url: string };
 }
 export interface Keyboard {
 	inline_keyboard: InlineButton[][];

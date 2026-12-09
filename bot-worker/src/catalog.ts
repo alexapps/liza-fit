@@ -13,6 +13,8 @@ export interface Course {
 	pay_url?: Text; // manual mode: where "Buy" leads
 	preview_url?: string; // public preview channel
 	channel_id?: number; // private channel with the videos
+	app_url?: string; // Telegram Mini App URL (for interactive courses like Deep Core)
+	beta_only?: boolean; // when true alongside waitlist, only ADMIN_IDS see the Mini App button
 	waitlist?: boolean; // not on sale yet
 }
 
@@ -42,8 +44,8 @@ export function validate(c: Catalog): Catalog {
 		if (!cr.id || seen.has(cr.id))
 			throw new Error(`catalog: empty or duplicate course id "${cr.id}"`);
 		seen.add(cr.id);
-		if (!cr.waitlist && !cr.channel_id)
-			throw new Error(`catalog: course "${cr.id}" needs channel_id or waitlist`);
+		if (!cr.waitlist && !cr.channel_id && !cr.app_url)
+			throw new Error(`catalog: course "${cr.id}" needs channel_id, app_url or waitlist`);
 	}
 	return c;
 }

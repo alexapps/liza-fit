@@ -102,6 +102,19 @@ export class Store {
 			.prepare(`DELETE FROM access WHERE user_id = ? AND course_id = ?`)
 			.bind(userId, course)
 			.run();
+		if (course === "core") {
+			// Keep cross-platform user_entitlements in sync when migration 0002 is applied.
+			await this.db
+				.prepare(
+					`UPDATE user_entitlements
+					 SET status = 'revoked', updated_at = ?1
+					 WHERE product_code = 'deep_core_full'
+					   AND user_id IN (SELECT id FROM app_users WHERE tg_user_id = ?2)`,
+				)
+				.bind(now(), userId)
+				.run()
+				.catch(() => {});
+		}
 	}
 
 	async claim(userId: number, course: string) {

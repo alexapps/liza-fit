@@ -103,6 +103,8 @@
 				"en": "Special price for the waitlist",
 				"ru": "Специальная цена для листа ожидания"
 			},
+			"app_url": "https://app.coachliz.fitness",
+			"beta_only": true,
 			"waitlist": true
 		}
 	]

@@ -197,6 +197,19 @@ describe("manual payments", () => {
 		await bot.handle(cb(CUSTOMER, "wait:core"));
 		expect(api.to(ADMIN)).toHaveLength(1);
 	});
+
+	it("beta Mini App button is visible to admins and /grant core sends web_app access", async () => {
+		const { api, bot, store } = setup();
+		await bot.handle(msg(ADMIN, "/start core"));
+		const adminCard = api.to(ADMIN).at(-1)!;
+		expect(adminCard.kb?.inline_keyboard[0][0].web_app?.url).toBe("https://app.coachliz.fitness");
+
+		await bot.handle(msg(ADMIN, `/grant ${CUSTOMER} core`));
+		expect(await store.hasAccess(CUSTOMER, "core")).toBe(true);
+		const customerMsg = api.to(CUSTOMER).at(-1)!;
+		expect(customerMsg.kb?.inline_keyboard[0][0].web_app?.url).toBe("https://app.coachliz.fitness");
+		expect(api.invites).toHaveLength(0);
+	});
 });
 
 describe("automatic payments", () => {

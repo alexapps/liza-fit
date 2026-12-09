@@ -31,6 +31,7 @@ export const esc = (s: string) =>
 	s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const btn = (text: string, data: string): InlineButton => ({ text, callback_data: data });
 const link = (text: string, url: string): InlineButton => ({ text, url });
+const webApp = (text: string, url: string): InlineButton => ({ text, web_app: { url } });
 const kb = (...rows: InlineButton[][]): Keyboard => ({ inline_keyboard: rows });
 const displayName = (u: User) => [u.first_name, u.last_name].filter(Boolean).join(" ").trim();
 
@@ -149,21 +150,27 @@ export class Bot {
 		return [text, kb(...rows)];
 	}
 
+	private canOpenApp(c: Course, userId: number) {
+		return Boolean(c.app_url && (!c.beta_only || this.admins.has(userId)));
+	}
+
 	async courseCard(lang: string, c: Course, userId: number): Promise<[string, Keyboard]> {
 		const parts = [this.txt(lang, c.description)];
 		const price = this.txt(lang, c.price);
 		if (price) parts.push(t(lang, "card.price", esc(price)));
 		const rows: InlineButton[][] = [];
+		const showApp = this.canOpenApp(c, userId);
+		if (showApp && c.app_url) rows.push([webApp(t(lang, "btn.open_app", this.title(lang, c)), c.app_url)]);
 		if (c.preview_url) rows.push([link(t(lang, "btn.watch_preview"), c.preview_url)]);
 
-		if (c.waitlist) {
+		if (c.waitlist && !showApp) {
 			parts.push(t(lang, "card.soon"));
 			rows.push([btn(t(lang, "btn.waitlist"), `wait:${c.id}`)]);
 			if (this.cat.free_channel_url)
 				rows.push([link(t(lang, "btn.free_channel"), this.cat.free_channel_url)]);
 		} else if (await this.store.hasAccess(userId, c.id)) {
 			parts.push(t(lang, "card.has_access"));
-			rows.push([btn(t(lang, "btn.resend"), `link:${c.id}`)]);
+			if (c.channel_id) rows.push([btn(t(lang, "btn.resend"), `link:${c.id}`)]);
 		} else if (this.pay && c.amount_uah) {
 			rows.push([btn(t(lang, "btn.buy", this.priceLabel(lang, c)), `buy:${c.id}`)]);
 		} else if (c.pay_url) {
@@ -208,7 +215,7 @@ export class Bot {
 				await this.store.setLang(from.id, siteLang);
 			}
 			const c = id ? courseById(this.cat, id) : undefined;
-			if (c?.waitlist) return this.joinWaitlist(m.chat.id, from, c);
+			if (c?.waitlist && !this.canOpenApp(c, from.id)) return this.joinWaitlist(m.chat.id, from, c);
 			if (c) {
 				const [text, keyboard] = await this.courseCard(lang, c, from.id);
 				return this.api.sendMessage(m.chat.id, text, keyboard);
@@ -385,10 +392,10 @@ export class Bot {
 
 	private async grant(adminChat: number, uid: number, courseId: string) {
 		const c = courseById(this.cat, courseId);
-		if (!c?.channel_id)
+		if (!c || (!c.channel_id && !c.app_url))
 			return this.api.sendMessage(
 				adminChat,
-				`Невідомий курс або курс без каналу: ${esc(courseId)}`,
+				`Невідомий курс або курс без каналу/додатку: ${esc(courseId)}`,
 			);
 		await this.store.grant(uid, c.id, "admin");
 		try {
@@ -406,12 +413,20 @@ export class Bot {
 	}
 
 	private async sendAccess(uid: number, c: Course) {
+		const lang = await this.langOf(uid);
+		if (c.app_url && !c.channel_id) {
+			await this.api.sendMessage(
+				uid,
+				t(lang, "access.app_granted", esc(this.title(lang, c))),
+				kb([webApp(t(lang, "btn.open_app", this.title(lang, c)), c.app_url)]),
+			);
+			return;
+		}
 		const invite = await this.api.createPersonalInvite(
 			c.channel_id!,
 			`u${uid}-${c.id}`,
 			INVITE_TTL_SEC,
 		);
-		const lang = await this.langOf(uid);
 		await this.api.sendMessage(
 			uid,
 			this.txt(lang, this.cat.access_granted),

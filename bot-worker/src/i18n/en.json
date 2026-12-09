@@ -20,6 +20,8 @@
 	"btn.waitlist": "⭐ Join the waitlist",
 	"btn.write_liza": "✍️ Message Liza",
 	"btn.open_course": "🔓 Open %s",
+	"btn.open_app": "🔥 Open %s",
+	"access.app_granted": "Payment confirmed ✅ Full access to <b>%s</b> is now unlocked! Tap below to continue your workouts:",
 	"btn.retry": "🔁 Try again",
 	"card.price": "💳 Price: <b>%s</b>",
 	"card.has_access": "✅ You already have access to this course.",
