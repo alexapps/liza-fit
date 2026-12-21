@@ -165,8 +165,8 @@ var I18N = {
       "modal.priceFallbackInquiry": "Запис у ЛС",
 
       "offer.eyebrow": "Інформація для учасниць",
-      "offer.updated": "Актуально з 06.12.2026",
-      "offer.note": "Повний текст публічної оферти з’явиться на цій сторінці після реєстрації ФОП і підключення онлайн-оплати.",
+      "offer.updated": "Актуально з 21.12.2026",
+      "offer.note": "Онлайн-курси надає ФОП Іванченко Єлизавета Валеріївна. Реквізити наведено в розділі 8.",
       "offer.h1": "1. Які курси доступні",
       "offer.previewsIntro": "Перед покупкою можна безкоштовно переглянути прев’ю кожного курсу:",
       "offer.h2": "2. Як отримати доступ",
@@ -186,6 +186,8 @@ var I18N = {
       "offer.s6": "Для надання доступу використовується лише твоє ім’я користувача в Telegram/Instagram. Ці дані не передаються третім особам і не використовуються для розсилок без твоєї згоди.",
       "offer.h7": "7. Контакти",
       "offer.siteLabel": "Сайт:",
+      "offer.h8": "8. Реквізити виконавця",
+      "offer.s8": "<strong>ФОП Іванченко Єлизавета Валеріївна</strong><br>РНОКПП: 3621403885<br>Адреса: 61146, Харківська обл., м. Харків, вул. Валентинівська, буд. 23-Б, кв. 54<br>Платник єдиного податку 3 групи, не є платником ПДВ.",
 
       "cp.home": "Головна",
       "cp.navProgram": "Програма",
@@ -542,8 +544,8 @@ var I18N = {
       "modal.priceFallbackInquiry": "Book via DM",
 
       "offer.eyebrow": "Participant Information",
-      "offer.updated": "Effective from 06.12.2026",
-      "offer.note": "The full public offer agreement will be published on this page after sole proprietorship registration and online acquiring setup.",
+      "offer.updated": "Effective from 21.12.2026",
+      "offer.note": "The online courses are provided by sole proprietor (FOP) Yelyzaveta Ivanchenko. Business details are listed in section 8.",
       "offer.h1": "1. Available Courses",
       "offer.previewsIntro": "Before purchasing, you can watch a free preview of each course:",
       "offer.h2": "2. How to Get Access",
@@ -563,6 +565,8 @@ var I18N = {
       "offer.s6": "Only your Telegram/Instagram username is used to grant access. This data is never shared with third parties or used for promotional messages without your consent.",
       "offer.h7": "7. Contacts",
       "offer.siteLabel": "Website:",
+      "offer.h8": "8. Provider Details",
+      "offer.s8": "<strong>Sole proprietor (FOP) Ivanchenko Yelyzaveta Valeriivna</strong><br>Taxpayer ID (RNOKPP): 3621403885<br>Address: apt. 54, 23-B Valentynivska St., Kharkiv, Kharkiv region, 61146, Ukraine<br>Single tax payer, group 3; not registered for VAT.",
 
       "cp.home": "Home",
       "cp.navProgram": "Syllabus",
@@ -919,8 +923,8 @@ var I18N = {
       "modal.priceFallbackInquiry": "Запись в ЛС",
 
       "offer.eyebrow": "Информация для участниц",
-      "offer.updated": "Актуально с 06.12.2026",
-      "offer.note": "Полный текст публичной оферты появится на этой странице после регистрации ФОП и подключения онлайн-оплаты.",
+      "offer.updated": "Актуально с 21.12.2026",
+      "offer.note": "Онлайн-курсы предоставляет ФОП Іванченко Єлизавета Валеріївна. Реквизиты приведены в разделе 8.",
       "offer.h1": "1. Какие курсы доступны",
       "offer.previewsIntro": "Перед покупкой можно бесплатно посмотреть превью каждого курса:",
       "offer.h2": "2. Как получить доступ",
@@ -940,6 +944,8 @@ var I18N = {
       "offer.s6": "Для предоставления доступа используется только твоё имя пользователя в Telegram/Instagram. Эти данные не передаются третьим лицам и не используются для рассылок без твоего согласия.",
       "offer.h7": "7. Контакты",
       "offer.siteLabel": "Сайт:",
+      "offer.h8": "8. Реквизиты исполнителя",
+      "offer.s8": "<strong>ФОП Іванченко Єлизавета Валеріївна</strong><br>РНОКПП: 3621403885<br>Адрес: 61146, Харьковская обл., г. Харьков, ул. Валентиновская, д. 23-Б, кв. 54<br>Плательщик единого налога 3 группы, не является плательщиком НДС.",
 
       "cp.home": "Главная",
       "cp.navProgram": "Программа",
