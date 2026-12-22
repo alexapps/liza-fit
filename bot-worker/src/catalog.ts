@@ -1,6 +1,7 @@
 // Editable bot content: courses, schedule, texts. Edit src/content/catalog.json.
 // Every text is either a plain string or {"uk": "...", "en": "..."}.
 import raw from "./content/catalog.json";
+import { type IbanAccount, validIban } from "./payment/iban.ts";
 
 export type Text = string | Record<string, string>;
 
@@ -9,8 +10,8 @@ export interface Course {
 	title: Text;
 	description: Text; // Telegram HTML subset
 	price?: Text;
-	amount_uah?: number; // charged via acquiring; 0/absent = not sold through the bot
-	pay_url?: Text; // manual mode: where "Buy" leads
+	amount_uah?: number; // charged via acquiring or IBAN; 0/absent = not sold through the bot
+	pay_url?: Text; // manual mode without iban: where "Buy" leads
 	preview_url?: string; // public preview channel
 	channel_id?: number; // private channel with the videos
 	app_url?: string; // Telegram Mini App URL (for interactive courses like Deep Core)
@@ -24,6 +25,7 @@ export interface Catalog {
 	groups: Text;
 	personal: Text;
 	personal_url: string;
+	iban?: IbanAccount; // manual mode: pay to this account by NBU link / QR
 	free_channel_url?: string;
 	site_url?: string;
 	waitlist: Text;
@@ -40,6 +42,7 @@ export function txt(v: Text | undefined, lang: string, def: string): string {
 
 export function validate(c: Catalog): Catalog {
 	const seen = new Set<string>();
+	if (c.iban && !validIban(c.iban.iban)) throw new Error("catalog: invalid IBAN");
 	for (const cr of c.courses) {
 		if (!cr.id || seen.has(cr.id))
 			throw new Error(`catalog: empty or duplicate course id "${cr.id}"`);

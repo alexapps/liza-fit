@@ -62,6 +62,20 @@ describe("http", () => {
 		expect((await store.order(order.id))?.status).toBe("paid");
 	});
 
+	it("IBAN page shows the QR for an open order only", async () => {
+		const store = new Store(env.DB);
+		const o = await store.newOrder(42, "pilates", 99000, "iban");
+		const url = `https://bot.example/pay/iban/${o.id}`;
+		const html = await (await SELF.fetch(`${url}?lang=en`)).text();
+		expect(html).toContain("<svg");
+		expect(html).toContain("UA133220010000026008380136378");
+		expect(html).toContain("Open my bank app");
+		await store.setOrderStatus(o.id, "paid");
+		expect((await SELF.fetch(url)).status).toBe(404);
+		const other = await store.newOrder(42, "pilates", 99000, "sandbox");
+		expect((await SELF.fetch(`https://bot.example/pay/iban/${other.id}`)).status).toBe(404);
+	});
+
 	it("other providers' webhooks are 404 while sandbox is active", async () => {
 		const r = await SELF.fetch("https://bot.example/pay/monobank/webhook", {
 			method: "POST",

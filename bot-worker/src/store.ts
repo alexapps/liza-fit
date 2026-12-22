@@ -185,6 +185,19 @@ export class Store {
 		return o;
 	}
 
+	/** Reuses the open order, so repeated taps keep one number for the bank statement. */
+	async openOrder(userId: number, course: string, provider: string, amountKop?: number) {
+		return this.db
+			.prepare(
+				`SELECT * FROM orders
+				 WHERE user_id = ?1 AND course_id = ?2 AND provider = ?3 AND status = 'pending'
+				   AND (?4 IS NULL OR amount_kop = ?4)
+				 ORDER BY created_at DESC, rowid DESC LIMIT 1`,
+			)
+			.bind(userId, course, provider, amountKop ?? null)
+			.first<Order>();
+	}
+
 	async setOrderRef(id: string, ref: string) {
 		await this.db
 			.prepare(`UPDATE orders SET ref = ?, updated_at = ? WHERE id = ?`)
@@ -228,7 +241,7 @@ export class Store {
 			users: (await this.db.prepare(`SELECT COUNT(*) AS n FROM customers`).first<number>("n")) ?? 0,
 			paidOrders:
 				(await this.db
-					.prepare(`SELECT COUNT(*) AS n FROM orders WHERE status = 'paid'`)
+					.prepare(`SELECT COUNT(*) AS n FROM orders WHERE status = 'paid' AND provider != 'iban'`)
 					.first<number>("n")) ?? 0,
 			granted: await count("access"),
 			pending: await count("claims"),

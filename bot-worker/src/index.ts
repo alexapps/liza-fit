@@ -3,14 +3,16 @@
 //   POST /tg/webhook              Telegram updates (X-Telegram-Bot-Api-Secret-Token)
 //   POST /tg/setup                register webhook + command menu (X-Setup-Secret = TG_WEBHOOK_SECRET)
 //   POST /pay/<provider>/webhook  acquiring callbacks (verified by the provider class)
+//   GET  /pay/iban/<order>        QR code and bank details for a manual payment
 //   GET  /pay/sandbox/checkout    fake payment page (PAYMENT_PROVIDER=sandbox only)
 //   GET  /healthz
 
 import { env } from "cloudflare:workers";
 import { Bot } from "./bot.ts";
-import { catalog } from "./catalog.ts";
+import { catalog, courseById, txt } from "./catalog.ts";
 import { LANGS, DEFAULT_LANG } from "./i18n.ts";
 import { timingSafeEqual } from "./payment/crypto.ts";
+import { IBAN_PROVIDER, ibanPage } from "./payment/iban.ts";
 import { Monobank } from "./payment/monobank.ts";
 import { Sandbox } from "./payment/sandbox.ts";
 import { BadSignature, type PaymentProvider } from "./payment/types.ts";
@@ -51,6 +53,7 @@ export function makeBot(e: BotEnv, api: BotApi = new TelegramApi(e.BOT_TOKEN)) {
 			.map((s) => Number(s.trim()))
 			.filter((n) => Number.isSafeInteger(n) && n > 0),
 		pay: paymentProvider(e),
+		publicUrl: publicUrl(e),
 	});
 }
 
@@ -129,6 +132,21 @@ export default {
 				);
 			}
 			return new Response("ok");
+		}
+
+		const iban = path.match(/^\/pay\/iban\/([\w-]+)$/);
+		if (method === "GET" && iban && catalog.iban) {
+			const order = await new Store(env.DB).order(iban[1]);
+			const course = order && courseById(catalog, order.course_id);
+			if (!order || !course || order.provider !== IBAN_PROVIDER || order.status !== "pending")
+				return new Response("not found", { status: 404 });
+			return ibanPage({
+				account: catalog.iban,
+				order,
+				title: txt(course.title, DEFAULT_LANG, DEFAULT_LANG),
+				lang: url.searchParams.get("lang") ?? DEFAULT_LANG,
+				botUrl: `https://t.me/${env.BOT_USERNAME}`,
+			});
 		}
 
 		if (

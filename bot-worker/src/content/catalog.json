@@ -2,6 +2,11 @@
 	"default_lang": "uk",
 	"site_url": "https://coachliz.fitness/",
 	"personal_url": "https://t.me/Yelyzaveta_Ivanchenko",
+	"iban": {
+		"recipient": "ФОП Іванченко Єлизавета Валеріївна",
+		"iban": "UA133220010000026008380136378",
+		"code": "3621403885"
+	},
 	"free_channel_url": "https://t.me/+-FxhaYKIolE2NTI6",
 	"welcome": {
 		"uk": "Привіт! 👋 Я бот тренера <b>Лізи Іванченко</b>, магістра фізичної культури.\n\nПовноцінні 50-хвилинні тренування вдома, без жорстких дієт і виснаження: підтягнута фігура, плаский живіт, сильна спина.",

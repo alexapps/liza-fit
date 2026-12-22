@@ -2,14 +2,16 @@
 //
 // Telegram only allows selling digital goods inside bots for Stars, so the
 // payment happens on the acquirer's page. Two modes:
-//   - manual (no provider): "Buy" opens course.pay_url, the customer presses
-//     "I paid", an admin confirms and the bot sends the invite;
+//   - manual (no provider): "Buy" sends an NBU link to pay to catalog.iban
+//     (or opens course.pay_url without it), the customer presses "I paid",
+//     an admin confirms and the bot sends the invite;
 //   - acquiring (provider set): the bot creates an invoice, the provider's
 //     webhook calls onPayment and access is granted automatically.
 // Access = a single-use invite link to the course's private channel.
 
 import { type Catalog, type Course, courseByChannel, courseById, txt } from "./catalog.ts";
 import { LANGS, hasLang, matchLang, t } from "./i18n.ts";
+import { IBAN_PROVIDER, nbuLink, orderNo, purpose } from "./payment/iban.ts";
 import type { PaymentEvent, PaymentProvider } from "./payment/types.ts";
 import type { Store } from "./store.ts";
 import type {
@@ -57,6 +59,7 @@ export interface BotDeps {
 	catalog: Catalog;
 	admins: number[];
 	pay?: PaymentProvider;
+	publicUrl?: string; // serves the QR page, see /pay/iban/<order>
 	log?: (msg: string) => void;
 }
 
@@ -66,6 +69,7 @@ export class Bot {
 	private cat: Catalog;
 	private admins: Set<number>;
 	private pay?: PaymentProvider;
+	private publicUrl: string;
 	private log: (msg: string) => void;
 
 	constructor(d: BotDeps) {
@@ -74,6 +78,7 @@ export class Bot {
 		this.cat = d.catalog;
 		this.admins = new Set(d.admins);
 		this.pay = d.pay;
+		this.publicUrl = d.publicUrl ?? "";
 		this.log = d.log ?? console.log;
 	}
 
@@ -171,7 +176,7 @@ export class Bot {
 		} else if (await this.store.hasAccess(userId, c.id)) {
 			parts.push(t(lang, "card.has_access"));
 			if (c.channel_id) rows.push([btn(t(lang, "btn.resend"), `link:${c.id}`)]);
-		} else if (this.pay && c.amount_uah) {
+		} else if ((this.pay || this.cat.iban) && c.amount_uah) {
 			rows.push([btn(t(lang, "btn.buy", this.priceLabel(lang, c)), `buy:${c.id}`)]);
 		} else if (c.pay_url) {
 			rows.push(
@@ -279,7 +284,11 @@ export class Bot {
 				const uid = Number(args[0]);
 				const course = args[1] ?? "";
 				if (!Number.isSafeInteger(uid)) return;
-				if (action === "ok") return this.grant(chatId, uid, course);
+				if (action === "ok") {
+					const o = await this.store.openOrder(uid, course, IBAN_PROVIDER);
+					if (o) await this.store.setOrderStatus(o.id, "paid");
+					return this.grant(chatId, uid, course);
+				}
 				await this.store.reject(uid, course);
 				const ul = await this.langOf(uid);
 				await this.api
@@ -293,9 +302,10 @@ export class Bot {
 	/** Creates an acquiring invoice and sends the payment link. */
 	private async onBuy(chatId: number, from: User, courseId: string) {
 		const c = courseById(this.cat, courseId);
-		if (!c || !this.pay || !c.amount_uah || c.waitlist) return;
+		if (!c || !c.amount_uah || c.waitlist) return;
 		const lang = await this.lang(from);
 		if (await this.store.hasAccess(from.id, c.id)) return this.sendAccess(from.id, c);
+		if (!this.pay) return this.sendIbanDetails(chatId, from, c, lang);
 
 		const o = await this.store.newOrder(from.id, c.id, c.amount_uah * 100, this.pay.name);
 		let inv;
@@ -322,6 +332,37 @@ export class Bot {
 			chatId,
 			t(lang, "pay.invoice", esc(price), esc(this.title(lang, c))),
 			kb([link(t(lang, "btn.pay_now", price), inv.url)], this.back(lang)),
+		);
+	}
+
+	/** Manual mode: bank app link, QR page and copyable details for one order. */
+	private async sendIbanDetails(chatId: number, from: User, c: Course, lang: string) {
+		const acc = this.cat.iban;
+		if (!acc || !c.amount_uah) return;
+		const kop = c.amount_uah * 100;
+		const o =
+			(await this.store.openOrder(from.id, c.id, IBAN_PROVIDER, kop)) ??
+			(await this.store.newOrder(from.id, c.id, kop, IBAN_PROVIDER));
+		const text = purpose(this.title(this.cat.default_lang, c), o);
+		const price = this.priceLabel(lang, c);
+		const rows = [[link(t(lang, "btn.pay_now", price), nbuLink(acc, kop, text))]];
+		if (this.publicUrl)
+			rows.push([link(t(lang, "btn.pay_qr"), `${this.publicUrl}/pay/iban/${o.id}?lang=${lang}`)]);
+		rows.push([btn(t(lang, "btn.paid"), `paid:${c.id}`)], this.writeLiza(lang), this.back(lang));
+		return this.api.sendMessage(
+			chatId,
+			t(
+				lang,
+				"pay.iban",
+				esc(this.title(lang, c)),
+				esc(price),
+				esc(acc.recipient),
+				acc.iban,
+				acc.code,
+				c.amount_uah,
+				esc(text),
+			),
+			kb(...rows),
 		);
 	}
 
@@ -381,8 +422,12 @@ export class Bot {
 		await this.store.claim(from.id, c.id);
 		await this.api.sendMessage(chatId, this.txt(await this.lang(from), this.cat.paid_thanks));
 		const who = esc(displayName(from)) + (from.username ? ` @${from.username}` : "");
+		const o = await this.store.openOrder(from.id, c.id, IBAN_PROVIDER);
+		const order = o
+			? `\nСума: ${t("uk", "money", o.amount_kop / 100)}\nЗамовлення: <b>№${orderNo(o)}</b> (шукай номер у призначенні платежу)`
+			: "";
 		return this.notifyAdmins(
-			`💰 <b>Нова оплата на перевірку</b>\nКурс: ${esc(this.title("uk", c))}\nКлієнт: ${who}\nID: <code>${from.id}</code>`,
+			`💰 <b>Нова оплата на перевірку</b>\nКурс: ${esc(this.title("uk", c))}\nКлієнт: ${who}\nID: <code>${from.id}</code>${order}`,
 			kb([
 				btn("✅ Видати доступ", `ok:${from.id}:${c.id}`),
 				btn("❌ Відхилити", `no:${from.id}:${c.id}`),

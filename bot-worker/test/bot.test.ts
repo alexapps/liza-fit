@@ -2,6 +2,7 @@ import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 import { Bot, splitStartArg } from "../src/bot.ts";
 import { catalog, courseById } from "../src/catalog.ts";
+import { orderNo } from "../src/payment/iban.ts";
 import type { PaymentOrder, PaymentProvider } from "../src/payment/types.ts";
 import { Store } from "../src/store.ts";
 import { FakeApi, cb, freshDb, msg } from "./helpers.ts";
@@ -25,7 +26,7 @@ class FakePay implements PaymentProvider {
 function setup(pay?: PaymentProvider) {
 	const api = new FakeApi();
 	const store = new Store(env.DB);
-	const bot = new Bot({ api, store, catalog, admins: [ADMIN], pay, log: () => {} });
+	const bot = new Bot({ api, store, catalog, admins: [ADMIN], pay, publicUrl: "https://bot.test", log: () => {} });
 	return { api, store, bot };
 }
 
@@ -50,14 +51,13 @@ describe("menu and previews", () => {
 		const m = api.last();
 		expect(m.text).toContain("990 грн");
 		expect(m.kb!.inline_keyboard[0][0].url).toBe("https://t.me/coach_liz_pilates_prv");
-		expect(m.kb!.inline_keyboard[1][0].url).toMatch(/^https:\/\/t\.me\/Yelyzaveta_Ivanchenko/);
-		expect(m.kb!.inline_keyboard[2][0].callback_data).toBe("paid:pilates");
+		expect(m.kb!.inline_keyboard[1][0].callback_data).toBe("buy:pilates");
 	});
 
 	it("deep link carries the site language and remembers it", async () => {
 		const { api, bot } = setup();
 		await bot.handle(msg(CUSTOMER, "/start pilates-ru", "uk-UA"));
-		expect(api.last().kb!.inline_keyboard[2][0].callback_data).toBe("paid:pilates");
+		expect(api.last().kb!.inline_keyboard[1][0].callback_data).toBe("buy:pilates");
 		const ruCard = api.last().text;
 
 		await bot.handle(msg(CUSTOMER, "/start", "uk-UA"));
@@ -82,15 +82,14 @@ describe("menu and previews", () => {
 	it("deep link with UTM source opens the right course and language", async () => {
 		const { api, bot } = setup();
 		await bot.handle(msg(CUSTOMER, "/start pilates-en-instagram", "uk-UA"));
-		expect(api.last().kb!.inline_keyboard[2][0].callback_data).toBe("paid:pilates");
+		expect(api.last().kb!.inline_keyboard[1][0].callback_data).toBe("buy:pilates");
 		expect(api.last().text).toContain("8 workouts");
 
 		await bot.handle(msg(CUSTOMER, "/start bodypump-uk-instagram", "en-US"));
 		const m = api.last();
 		expect(m.text).toContain("POWER SCULPT ONLINE");
 		expect(m.kb!.inline_keyboard[0][0].url).toBe("https://t.me/coach_liz_power_sculpt_prv");
-		expect(m.kb!.inline_keyboard[1][0].url).toContain("Power%20Sculpt%20Online");
-		expect(m.kb!.inline_keyboard[2][0].callback_data).toBe("paid:bodypump");
+		expect(m.kb!.inline_keyboard[1][0].callback_data).toBe("buy:bodypump");
 	});
 
 	it("waitlist course offers the waitlist instead of buying", async () => {
@@ -139,6 +138,30 @@ describe("language", () => {
 });
 
 describe("manual payments", () => {
+	it("IBAN: buy -> bank link with one order number -> admin approval", async () => {
+		const { api, bot, store } = setup();
+		await bot.handle(cb(CUSTOMER, "buy:pilates"));
+		await bot.handle(cb(CUSTOMER, "buy:pilates")); // a second tap keeps the order
+		const [first, second] = api.to(CUSTOMER);
+		expect(second.text).toBe(first.text);
+		const o = (await store.openOrder(CUSTOMER, "pilates", "iban"))!;
+		expect(o.amount_kop).toBe(99000);
+		expect(first.text).toContain(catalog.iban!.iban);
+		expect(first.text).toContain(`№${orderNo(o)}`);
+		const rows = first.kb!.inline_keyboard;
+		expect(rows[0][0].url).toMatch(/^https:\/\/qr\.bank\.gov\.ua\/QkNE/);
+		expect(rows[1][0].url).toBe(`https://bot.test/pay/iban/${o.id}?lang=uk`);
+		expect(rows[2][0].callback_data).toBe("paid:pilates");
+
+		await bot.handle(cb(CUSTOMER, "paid:pilates"));
+		expect(api.to(ADMIN)[0].text).toContain(`№${orderNo(o)}`);
+		await bot.handle(cb(CUSTOMER, `ok:${CUSTOMER}:pilates`)); // not an admin
+		expect((await store.order(o.id))?.status).toBe("pending");
+		await bot.handle(cb(ADMIN, `ok:${CUSTOMER}:pilates`));
+		expect((await store.order(o.id))?.status).toBe("paid");
+		expect(await store.hasAccess(CUSTOMER, "pilates")).toBe(true);
+	});
+
 	it("'I paid' notifies admin; only admin approval grants access", async () => {
 		const { api, bot, store } = setup();
 		await bot.handle(cb(CUSTOMER, "paid:pilates"));
