@@ -335,7 +335,7 @@ export class Bot {
 		);
 	}
 
-	/** Manual mode: bank app link, QR page and copyable details for one order. */
+	/** Manual mode: bank choice / QR page and copyable details for one order. */
 	private async sendIbanDetails(chatId: number, from: User, c: Course, lang: string) {
 		const acc = this.cat.iban;
 		if (!acc || !c.amount_uah) return;
@@ -345,10 +345,17 @@ export class Bot {
 			(await this.store.newOrder(from.id, c.id, kop, IBAN_PROVIDER));
 		const text = purpose(this.title(this.cat.default_lang, c), o);
 		const price = this.priceLabel(lang, c);
-		const rows = [[link(t(lang, "btn.pay_now", price), nbuLink(acc, kop, text))]];
-		if (this.publicUrl)
-			rows.push([link(t(lang, "btn.pay_qr"), `${this.publicUrl}/pay/iban/${o.id}?lang=${lang}`)]);
-		rows.push([btn(t(lang, "btn.paid"), `paid:${c.id}`)], this.writeLiza(lang), this.back(lang));
+		// Bank choice lives on our page: Telegram opens the NBU link in its own
+		// browser, and buttons can't carry the banks' app links.
+		const url = this.publicUrl
+			? `${this.publicUrl}/pay/iban/${o.id}?lang=${lang}`
+			: nbuLink(acc, kop, text);
+		const rows = [
+			[link(t(lang, "btn.pay_now", price), url)],
+			[btn(t(lang, "btn.paid"), `paid:${c.id}`)],
+			this.writeLiza(lang),
+			this.back(lang),
+		];
 		return this.api.sendMessage(
 			chatId,
 			t(

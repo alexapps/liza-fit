@@ -3,6 +3,7 @@
 //   POST /tg/webhook              Telegram updates (X-Telegram-Bot-Api-Secret-Token)
 //   POST /tg/setup                register webhook + command menu (X-Setup-Secret = TG_WEBHOOK_SECRET)
 //   POST /pay/<provider>/webhook  acquiring callbacks (verified by the provider class)
+//   GET  /pay                     online training payment, the customer enters the sum (?sum=450)
 //   GET  /pay/iban/<order>        QR code and bank details for a manual payment
 //   GET  /pay/sandbox/checkout    fake payment page (PAYMENT_PROVIDER=sandbox only)
 //   GET  /healthz
@@ -12,7 +13,7 @@ import { Bot } from "./bot.ts";
 import { catalog, courseById, txt } from "./catalog.ts";
 import { LANGS, DEFAULT_LANG } from "./i18n.ts";
 import { timingSafeEqual } from "./payment/crypto.ts";
-import { IBAN_PROVIDER, ibanPage } from "./payment/iban.ts";
+import { IBAN_PROVIDER, ibanPage, trainingPage } from "./payment/iban.ts";
 import { Monobank } from "./payment/monobank.ts";
 import { Sandbox } from "./payment/sandbox.ts";
 import { BadSignature, type PaymentProvider } from "./payment/types.ts";
@@ -134,6 +135,17 @@ export default {
 			return new Response("ok");
 		}
 
+		if (method === "GET" && path === "/pay" && catalog.iban) {
+			return trainingPage({
+				account: catalog.iban,
+				sum: url.searchParams.get("sum") ?? "",
+				lang: url.searchParams.get("lang") ?? DEFAULT_LANG,
+				contactUrl: catalog.personal_url,
+				pageUrl: `${publicUrl(env)}${path}`,
+				userAgent: req.headers.get("user-agent") ?? "",
+			});
+		}
+
 		const iban = path.match(/^\/pay\/iban\/([\w-]+)$/);
 		if (method === "GET" && iban && catalog.iban) {
 			const order = await new Store(env.DB).order(iban[1]);
@@ -146,6 +158,8 @@ export default {
 				title: txt(course.title, DEFAULT_LANG, DEFAULT_LANG),
 				lang: url.searchParams.get("lang") ?? DEFAULT_LANG,
 				botUrl: `https://t.me/${env.BOT_USERNAME}`,
+				pageUrl: `${publicUrl(env)}${path}`,
+				userAgent: req.headers.get("user-agent") ?? "",
 			});
 		}
 

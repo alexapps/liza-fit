@@ -66,14 +66,64 @@ describe("http", () => {
 		const store = new Store(env.DB);
 		const o = await store.newOrder(42, "pilates", 99000, "iban");
 		const url = `https://bot.example/pay/iban/${o.id}`;
-		const html = await (await SELF.fetch(`${url}?lang=en`)).text();
-		expect(html).toContain("<svg");
-		expect(html).toContain("UA133220010000026008380136378");
-		expect(html).toContain("Open my bank app");
+		const page = async (ua: string) =>
+			(await SELF.fetch(`${url}?lang=en`, { headers: { "user-agent": ua } })).text();
+		const ios = await page("Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X)");
+		expect(ios).toContain('href="https://mbnk.app/qr/QkNE');
+		expect(ios).toContain('href="https://www.privat24.ua/rd/send_qr/nbu/QkNE');
+		expect(ios).toContain('href="https://qr.bank.gov.ua/QkNE'); // another bank
+		expect(ios).toContain('href="com.ukrsibbank.ukrsibonline.new://bank.gov.ua/qr/QkNECjAwMg'); // 002
+		expect(ios).toContain('href="#manual">Oschadbank');
+		expect(ios).not.toContain("intent://");
+		const android = await page("Mozilla/5.0 (Linux; Android 16; Pixel 9)");
+		expect(android).toContain("package=com.ftband.mono;");
+		expect(android).toContain("package=ua.alfabank.mobile.android;");
+		expect(android).toContain("intent://bank.gov.ua/qr/QkNECjAwMg");
+		expect(android).not.toContain("mbnk.app");
+		for (const html of [ios, android]) expect(html).not.toMatch(/ПУМБ|А-Банк|ОТП/);
+		const desktop = await page("Mozilla/5.0 (Windows NT 10.0; Win64; x64)");
+		expect(desktop).not.toContain("Choose your bank");
+		for (const html of [ios, android, desktop]) {
+			expect(html).toContain("<svg");
+			expect(html).toContain("UA133220010000026008380136378");
+		}
 		await store.setOrderStatus(o.id, "paid");
 		expect((await SELF.fetch(url)).status).toBe(404);
 		const other = await store.newOrder(42, "pilates", 99000, "sandbox");
 		expect((await SELF.fetch(`https://bot.example/pay/iban/${other.id}`)).status).toBe(404);
+	});
+
+	it("training page: the customer enters the sum, then gets the same payment options", async () => {
+		const page = async (query: string, ua = "iPhone") =>
+			(
+				await SELF.fetch(`https://bot.example/pay${query}`, { headers: { "user-agent": ua } })
+			).text();
+		const empty = await page("");
+		expect(empty).toContain('name="sum"');
+		for (const n of [100, 500, 1000]) expect(empty).toContain(`data-add="${n}"`);
+		expect(empty).not.toContain("mbnk.app");
+		expect(empty).not.toContain('role="alert"');
+
+		const ok = await page("?sum=450,5");
+		expect(ok).toContain("https://mbnk.app/qr/");
+		expect(ok).toContain("Ощадбанк");
+		expect(ok).toContain("<svg");
+		expect(ok).toContain("Оплата за онлайн-тренування, без ПДВ");
+		const data = ok.match(/mbnk\.app\/qr\/([\w-]+)/)![1];
+		const bytes = Uint8Array.from(atob(data.replace(/-/g, "+").replace(/_/g, "/")), (c) =>
+			c.charCodeAt(0),
+		);
+		expect(new TextDecoder().decode(bytes)).toContain("\nUAH450.50\n");
+		expect(await page("?sum=450&lang=ru", "Android")).toContain(
+			encodeURIComponent("/pay?sum=450&lang=ru#manual"),
+		);
+
+		for (const bad of ["0", "-5", "abc", "100001", "1e5", '"><script>x']) {
+			const html = await page(`?sum=${encodeURIComponent(bad)}`);
+			expect(html).toContain('role="alert"');
+			expect(html).not.toContain("mbnk.app");
+			expect(html).not.toContain("<script>x");
+		}
 	});
 
 	it("other providers' webhooks are 404 while sandbox is active", async () => {

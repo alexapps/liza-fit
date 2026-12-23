@@ -149,9 +149,8 @@ describe("manual payments", () => {
 		expect(first.text).toContain(catalog.iban!.iban);
 		expect(first.text).toContain(`№${orderNo(o)}`);
 		const rows = first.kb!.inline_keyboard;
-		expect(rows[0][0].url).toMatch(/^https:\/\/qr\.bank\.gov\.ua\/QkNE/);
-		expect(rows[1][0].url).toBe(`https://bot.test/pay/iban/${o.id}?lang=uk`);
-		expect(rows[2][0].callback_data).toBe("paid:pilates");
+		expect(rows[0][0].url).toBe(`https://bot.test/pay/iban/${o.id}?lang=uk`);
+		expect(rows[1][0].callback_data).toBe("paid:pilates");
 
 		await bot.handle(cb(CUSTOMER, "paid:pilates"));
 		expect(api.to(ADMIN)[0].text).toContain(`№${orderNo(o)}`);
