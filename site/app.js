@@ -348,6 +348,8 @@
   var modalTgLink = document.getElementById("modalTgLink");
   var modalTgLabel = document.getElementById("modalTgLabel");
   var modalIgLink = document.getElementById("modalIgLink");
+  var modalIgLabel = modalIgLink ? modalIgLink.querySelector("span") : null;
+  var modalPayHint = document.getElementById("modalPayHint");
   var copyHelperLabel = document.getElementById("copyHelperLabel");
   var copyPreviewText = document.getElementById("copyPreviewText");
   var copyMsgBtn = document.getElementById("copyMsgBtn");
@@ -425,11 +427,24 @@
 
     modalTgLink.href = buildTelegramUrl(item, currentMessage);
     var isBot = usesBot(item);
+    var isPay = isBot && !!item.showQuickPay;
     if (modalTgLabel) {
-      modalTgLabel.textContent = isBot
-        ? t("modal.tgBotBtn", "Відкрити Telegram-бот")
-        : t("modal.tgDmBtn", "Написати в Telegram");
+      modalTgLabel.textContent = isPay
+        ? t("modal.tgPayBtn", "Оплатити в Telegram-боті")
+        : isBot
+          ? t("modal.tgBotBtn", "Відкрити Telegram-бот")
+          : t("modal.tgDmBtn", "Написати в Telegram");
     }
+    // Купівля курсу: оплата в боті — головна кнопка, Instagram — для питань.
+    modalTgLink.classList.toggle("btn-tg", !isPay);
+    modalIgLink.classList.toggle("btn-dark", !isPay);
+    modalIgLink.classList.toggle("btn-ghost", isPay);
+    if (modalIgLabel) {
+      modalIgLabel.textContent = isPay
+        ? t("modal.igAskBtn", "Запитати в Instagram Direct")
+        : t("modal.igBtn", "Написати в Instagram Direct");
+    }
+    if (modalPayHint) modalPayHint.classList.toggle("is-hidden", !isPay);
     modalIgLink.href = SITE.instagramDirectUrl;
 
     if (copyHelperLabel) {

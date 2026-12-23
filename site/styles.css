@@ -341,6 +341,13 @@ h1, h2, h3, .logo, .display-font {
   white-space: nowrap;
 }
 
+/* На телефоні кнопка є в нижній панелі, а в шапці не вміщується. */
+@media (max-width: 479px) {
+  .has-sticky-bar .nav-cta {
+    display: none;
+  }
+}
+
 @media (min-width: 480px) {
   .nav-cta {
     padding: 10px 18px;
@@ -1837,6 +1844,14 @@ h1, h2, h3, .logo, .display-font {
 .modal-product-box span {
   font-size: 13px;
   color: var(--ink-muted);
+}
+
+.modal-pay-hint {
+  margin: -2px 0 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0.75;
 }
 
 .modal-price-tag {
