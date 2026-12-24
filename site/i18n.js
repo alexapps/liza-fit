@@ -64,9 +64,9 @@ var I18N = {
       "pump.l4": "Висока витрата калорій без виснажливого бігу",
       "pump.l5": "Чіткий контроль техніки та темпу на кожному підході",
 
-      "core.eyebrow": "Новий інтерактивний курс • 10 уроків + Бос 1",
-      "core.desc": "Покроковий курс на глибокі м’язи кору та плаский живіт у форматі інтерактивної гри в Telegram: 3 етапи, 10 тренувань + Бос 1, трекер прогресу, ритм-серія та бейджі. Перший урок відкритий безкоштовно — спробуй просто зараз.",
-      "core.spec1": "10 уроків + Бос 1",
+      "core.eyebrow": "Новий інтерактивний курс • 10 уроків + 2 Боси + 2 «Заморозки»",
+      "core.desc": "Покроковий курс на глибокі м’язи кору та плаский живіт у форматі інтерактивної гри в Telegram: 3 етапи, 10 тренувань, Бос 1 і Бос 2 (Фінальний Бос — скоро), 2 практики «Заморозка» на мобільність, трекер прогресу та бейджі. Перший урок відкритий безкоштовно — спробуй просто зараз.",
+      "core.spec1": "10 уроків + 2 Боси + 2 «Заморозки»",
       "core.spec2": "1-й урок безкоштовно",
       "core.spec3": "Ігровий формат у Telegram",
       "core.accessNote": "Доступ назавжди в Telegram-додатку",
@@ -337,7 +337,7 @@ var I18N = {
       "offer.intro": 'Ці умови пояснюють, як працюють онлайн-курси тренерки Лізи Іванченко (Instagram <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">@coach_liz__</a>): що ти отримуєш, як відкривається доступ і як ним користуватися.',
       "offer.c1": "<strong>PILATES ONLINE</strong>: 8 тренувань по 50 хвилин у записі.",
       "offer.c2": "<strong>POWER SCULPT ONLINE</strong>: 6 тренувань по 50 хвилин у записі.",
-      "offer.c3": "<strong>DEEP CORE CHALLENGE</strong>: 10 тренувань + Бос 1 в інтерактивному Telegram Mini App (1-й урок відкритий безкоштовно).",
+      "offer.c3": "<strong>DEEP CORE CHALLENGE</strong>: 10 тренувань + 2 Боси + 2 практики «Заморозка» (Фінальний Бос — скоро в оновленні) в інтерактивному Telegram Mini App (1-й урок відкритий безкоштовно).",
       "offer.s2_1": 'Відкрий <a href="https://t.me/coach_liz_bot" target="_blank" rel="noopener">Telegram-бот (@coach_liz_bot)</a> або напиши в <a href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">Instagram Direct (@coach_liz__)</a> чи в <a href="https://t.me/Yelyzaveta_Ivanchenko" target="_blank" rel="noopener">Telegram</a> і обери потрібний курс.',
       "cp.compareH2": 'PILATES <span class="red">VS</span> POWER SCULPT',
       "cp.compareH2Pump": 'POWER SCULPT <span class="red">VS</span> PILATES',
@@ -367,7 +367,7 @@ var I18N = {
       },
       core: {
         title: "DEEP CORE CHALLENGE",
-        subtitle: "10 тренувань + Бос 1 • Telegram Mini App",
+        subtitle: "10 тренувань + 2 Боси + 2 «Заморозки» • Telegram Mini App",
         message: "Привіт, Лізо! Хочу придбати курс Deep Core Challenge. Підкажи, будь ласка, реквізити для оплати."
       },
       personal: {
@@ -452,9 +452,9 @@ var I18N = {
       "pump.l4": "High calorie burn without exhausting running",
       "pump.l5": "Clear technique and tempo cues on every set",
 
-      "core.eyebrow": "New Interactive Course • 10 Workouts + Boss 1",
-      "core.desc": "A step-by-step deep core and flat-belly program in an interactive Telegram Mini App: 3 stages, 10 workouts + Boss 1, progress map, streaks and badges. Lesson 1 is free — try it right now.",
-      "core.spec1": "10 workouts + Boss 1",
+      "core.eyebrow": "New Interactive Course • 10 Workouts + 2 Bosses + 2 Freezes",
+      "core.desc": "A step-by-step deep core and flat-belly program in an interactive Telegram Mini App: 3 stages, 10 workouts, Boss 1 & Boss 2 (Final Boss coming soon), 2 Freeze mobility sessions, progress map and badges. Lesson 1 is free — try it right now.",
+      "core.spec1": "10 workouts + 2 Bosses + 2 Freezes",
       "core.spec2": "Lesson 1 is free",
       "core.spec3": "Interactive Telegram Mini App",
       "core.accessNote": "Lifetime access in Telegram Mini App",
@@ -725,7 +725,7 @@ var I18N = {
       "offer.intro": 'These terms explain how online courses by coach Liza Ivanchenko (Instagram <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">@coach_liz__</a>) work: what you receive, how access is granted and how to use it.',
       "offer.c1": "<strong>PILATES ONLINE</strong>: 8 recorded workouts × 50 minutes.",
       "offer.c2": "<strong>POWER SCULPT ONLINE</strong>: 6 recorded workouts × 50 minutes.",
-      "offer.c3": "<strong>DEEP CORE CHALLENGE</strong>: 10 workouts + Boss 1 in an interactive Telegram Mini App (Lesson 1 is free to try).",
+      "offer.c3": "<strong>DEEP CORE CHALLENGE</strong>: 10 workouts + 2 Bosses + 2 Freeze mobility sessions (Final Boss coming soon) in an interactive Telegram Mini App (Lesson 1 is free to try).",
       "offer.s2_1": 'Open our <a href="https://t.me/coach_liz_bot" target="_blank" rel="noopener">Telegram bot (@coach_liz_bot)</a> or message <a href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">Instagram Direct (@coach_liz__)</a> / <a href="https://t.me/Yelyzaveta_Ivanchenko" target="_blank" rel="noopener">Telegram</a> and pick the course you want.',
       "cp.compareH2": 'PILATES <span class="red">VS</span> POWER SCULPT',
       "cp.compareH2Pump": 'POWER SCULPT <span class="red">VS</span> PILATES',
@@ -755,7 +755,7 @@ var I18N = {
       },
       core: {
         title: "DEEP CORE CHALLENGE",
-        subtitle: "10 workouts + Boss 1 • Telegram Mini App",
+        subtitle: "10 workouts + 2 Bosses + 2 Freezes • Telegram Mini App",
         message: "Hi Liza! I’d like to buy the Deep Core Challenge course. Could you please send payment details?"
       },
       personal: {
@@ -840,9 +840,9 @@ var I18N = {
       "pump.l4": "Высокий расход калорий без изнурительного бега",
       "pump.l5": "Чёткий контроль техники и темпа в каждом подходе",
 
-      "core.eyebrow": "Новый интерактивный курс • 10 уроков + Босс 1",
-      "core.desc": "Пошаговый курс на глубокие мышцы кора и плоский живот в формате интерактивной игры в Telegram: 3 этапа, 10 тренировок + Босс 1, трекер прогресса, ритм-серия и бейджи. Первый урок открыт бесплатно — попробуй прямо сейчас.",
-      "core.spec1": "10 уроков + Босс 1",
+      "core.eyebrow": "Новый интерактивный курс • 10 уроков + 2 Босса + 2 «Заморозки»",
+      "core.desc": "Пошаговый курс на глубокие мышцы кора и плоский живот в формате интерактивной игры в Telegram: 3 этапа, 10 тренировок, Босс 1 и Босс 2 (Финальный Босс — скоро), 2 практики «Заморозка» на мобильность, трекер прогресса и бейджи. Первый урок открыт бесплатно — попробуй прямо сейчас.",
+      "core.spec1": "10 уроков + 2 Босса + 2 «Заморозки»",
       "core.spec2": "1-й урок бесплатно",
       "core.spec3": "Игровой формат в Telegram",
       "core.accessNote": "Доступ навсегда в Telegram-приложении",
@@ -1113,7 +1113,7 @@ var I18N = {
       "offer.intro": 'Эти условия объясняют, как работают онлайн-курсы тренера Лизы Иванченко (Instagram <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">@coach_liz__</a>): что ты получаешь, как открывается доступ и как им пользоваться.',
       "offer.c1": "<strong>PILATES ONLINE</strong>: 8 тренировок по 50 минут в записи.",
       "offer.c2": "<strong>POWER SCULPT ONLINE</strong>: 6 тренировок по 50 минут в записи.",
-      "offer.c3": "<strong>DEEP CORE CHALLENGE</strong>: 10 тренировок + Босс 1 в интерактивном Telegram Mini App (1-й урок открыт бесплатно).",
+      "offer.c3": "<strong>DEEP CORE CHALLENGE</strong>: 10 тренировок + 2 Босса + 2 практики «Заморозка» (Финальный Босс — скоро в обновлении) в интерактивном Telegram Mini App (1-й урок открыт бесплатно).",
       "offer.s2_1": 'Открой <a href="https://t.me/coach_liz_bot" target="_blank" rel="noopener">Telegram-бот (@coach_liz_bot)</a> или напиши в <a href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">Instagram Direct (@coach_liz__)</a> / <a href="https://t.me/Yelyzaveta_Ivanchenko" target="_blank" rel="noopener">Telegram</a> и выбери нужный курс.',
       "cp.compareH2": 'PILATES <span class="red">VS</span> POWER SCULPT',
       "cp.compareH2Pump": 'POWER SCULPT <span class="red">VS</span> PILATES',
@@ -1143,7 +1143,7 @@ var I18N = {
       },
       core: {
         title: "DEEP CORE CHALLENGE",
-        subtitle: "10 тренировок + Босс 1 • Telegram Mini App",
+        subtitle: "10 тренировок + 2 Босса + 2 «Заморозки» • Telegram Mini App",
         message: "Привет, Лиза! Хочу приобрести курс Deep Core Challenge. Подскажи, пожалуйста, реквизиты для оплаты."
       },
       personal: {

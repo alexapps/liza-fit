@@ -43,6 +43,7 @@ interface LessonRow {
 	is_boss: number;
 	xp_reward: number;
 	active: number;
+	lesson_type?: string;
 }
 
 interface ProfileRow {
@@ -376,11 +377,13 @@ export class CoreStore {
 			]);
 
 		const hasFullAccess = entitlements.some((e) => e.productCode === PRODUCT_CORE_FULL);
-		const nextUncompleted = lessonRows.find((l) => !completedMap.has(l.id))?.id ?? null;
+		const mainRows = lessonRows.filter((l) => l.lesson_type !== "freeze");
+		const freezeRows = lessonRows.filter((l) => l.lesson_type === "freeze");
+		const nextUncompleted = mainRows.find((l) => !completedMap.has(l.id))?.id ?? null;
 		const onCooldown =
 			!opts.isAdmin && profileRow.next_unlock_at !== null && profileRow.next_unlock_at > nowMs;
 
-		const lessons: LessonPublic[] = lessonRows.map((l) => {
+		const lessons: LessonPublic[] = mainRows.map((l) => {
 			let status: LessonPublic["status"];
 			if (completedMap.has(l.id)) {
 				status = "done";
@@ -402,6 +405,30 @@ export class CoreStore {
 				durationSec: l.duration_sec,
 				isFree: l.is_free === 1,
 				isBoss: l.is_boss === 1,
+				isFreeze: false,
+				xpReward: l.xp_reward,
+				status,
+				lastDifficulty: completedMap.get(l.id) ?? null,
+			};
+		});
+
+		const freezeLessons: LessonPublic[] = freezeRows.map((l) => {
+			const status: LessonPublic["status"] = completedMap.has(l.id)
+				? "done"
+				: l.is_free !== 1 && !hasFullAccess
+					? "paywall"
+					: "current";
+			return {
+				id: l.id,
+				orderNum: l.order_num,
+				stage: l.stage,
+				title: parseLocalized(l.title_json),
+				desc: parseLocalized(l.desc_json),
+				equip: parseLocalized(l.equip_json),
+				durationSec: l.duration_sec,
+				isFree: l.is_free === 1,
+				isBoss: false,
+				isFreeze: true,
 				xpReward: l.xp_reward,
 				status,
 				lastDifficulty: completedMap.get(l.id) ?? null,
@@ -413,6 +440,7 @@ export class CoreStore {
 			hasFullAccess,
 			entitlements,
 			lessons,
+			freezeLessons,
 			badges: badgesRes.results.map((b) => b.badge_id),
 			measurements: measRes.results.map((m) => ({
 				id: m.id,
@@ -497,6 +525,7 @@ export class CoreStore {
 		if (!lesson) throw new ApiError(404, "lesson_not_found", "Lesson not found");
 
 		const isRepeat = completedMap.has(lesson.id);
+		const isFreeze = lesson.lesson_type === "freeze";
 		if (lesson.is_free !== 1 && !hasFull) {
 			const weekKey = isoWeekKey(nowMs);
 			const rank = await this.weeklyRankOf(userId, weekKey);
@@ -507,8 +536,9 @@ export class CoreStore {
 			});
 		}
 
-		if (!isRepeat) {
-			const nextUncompleted = lessonRows.find((l) => !completedMap.has(l.id))?.id ?? null;
+		if (!isRepeat && !isFreeze) {
+			const mainRows = lessonRows.filter((l) => l.lesson_type !== "freeze");
+			const nextUncompleted = mainRows.find((l) => !completedMap.has(l.id))?.id ?? null;
 			if (lesson.id !== nextUncompleted) {
 				throw new ApiError(403, "lesson_locked", "Complete previous lessons first");
 			}
@@ -553,6 +583,7 @@ export class CoreStore {
 
 		const lesson = lessonRows.find((l) => l.id === lessonId)!;
 		const isRepeat = startInfo.isRepeat;
+		const isFreeze = lesson.lesson_type === "freeze";
 		const weekKey = isoWeekKey(nowMs);
 		const { hour } = localParts(nowMs, profile.timezone);
 
@@ -560,6 +591,7 @@ export class CoreStore {
 		let nextStreak = profile.streak_count;
 		let nextFreezes = profile.freezes_left;
 		let shieldUsed = false;
+		let shieldAwarded = false;
 
 		if (profile.last_workout_at === null) {
 			nextStreak = 1;
@@ -576,6 +608,11 @@ export class CoreStore {
 			}
 		}
 
+		if (isFreeze && !isRepeat) {
+			nextFreezes += 1;
+			shieldAwarded = true;
+		}
+
 		const base = isRepeat ? XP_REPEAT : lesson.xp_reward;
 		const streakBonus = isRepeat ? 0 : Math.min(nextStreak * XP_STREAK_STEP, XP_STREAK_MAX);
 		const earlyBird = hour < 11 ? XP_EARLY_BIRD : 0;
@@ -586,11 +623,14 @@ export class CoreStore {
 		const nextWeeklyWorkouts = (sameWeek ? profile.weekly_workouts : 0) + 1;
 		const nextBestStreak = Math.max(profile.best_streak, nextStreak);
 		const nextUnlockAt =
-			!isRepeat && opts.cooldownHours > 0
+			!isRepeat && !isFreeze && opts.cooldownHours > 0
 				? nowMs + opts.cooldownHours * 3600 * 1000
 				: profile.next_unlock_at;
 
-		const completedCountAfter = isRepeat ? completedMap.size : completedMap.size + 1;
+		const mainRows = lessonRows.filter((l) => l.lesson_type !== "freeze");
+		const mainCompletedBefore = mainRows.filter((l) => completedMap.has(l.id)).length;
+		const completedMainCountAfter = !isFreeze && !isRepeat ? mainCompletedBefore + 1 : mainCompletedBefore;
+		const completedTotalAfter = isRepeat ? completedMap.size : completedMap.size + 1;
 		const ownedBadges = new Set(existingBadgesRes.results.map((b) => b.badge_id));
 		const newBadges: string[] = [];
 		const grant = (id: string) => {
@@ -600,11 +640,11 @@ export class CoreStore {
 			}
 		};
 
-		if (completedCountAfter >= 1) grant("first");
+		if (completedTotalAfter >= 1) grant("first");
 		if (hour < 11) grant("early");
 		if (hour >= 21) grant("night");
 		if (nextStreak >= 3) grant("streak3");
-		if (completedCountAfter >= Math.ceil(lessonRows.length / 2)) grant("half");
+		if (completedMainCountAfter >= Math.ceil(mainRows.length / 2)) grant("half");
 		if (lesson.is_boss === 1 && !isRepeat) grant("boss");
 
 		const stmts: D1PreparedStatement[] = [
@@ -671,6 +711,7 @@ export class CoreStore {
 			xpEarned,
 			breakdown: { base, streak: streakBonus, earlyBird },
 			shieldUsed,
+			shieldAwarded,
 			newBadges,
 			nextUnlockAt,
 			profile: toPublicProfile(updated, weekKey),

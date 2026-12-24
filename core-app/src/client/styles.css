@@ -455,6 +455,44 @@ button {
 	background: linear-gradient(135deg, rgba(245, 176, 65, 0.1), #201815);
 }
 
+.lesson-card.freeze {
+	border-color: rgba(56, 189, 248, 0.38);
+	background: linear-gradient(135deg, rgba(56, 189, 248, 0.09), #1d1819);
+}
+
+.lesson-card.freeze .node-circle {
+	background: rgba(56, 189, 248, 0.18);
+	border-color: rgba(56, 189, 248, 0.65);
+	color: #7dd3fc;
+}
+
+.lesson-card.freeze.done .node-circle {
+	background: var(--green);
+	border-color: #86efac;
+	color: #092413;
+}
+
+.freeze-block {
+	margin-top: 18px;
+}
+
+.freeze-block .stage-tag {
+	color: var(--blue);
+}
+
+.freeze-sub {
+	font-size: 11.5px;
+	color: var(--ink-muted);
+	margin: -4px 0 10px 2px;
+	line-height: 1.45;
+}
+
+.freeze-list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
 .lesson-card.locked,
 .lesson-card.paywall,
 .lesson-card.cooldown {

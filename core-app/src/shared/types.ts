@@ -23,6 +23,7 @@ export interface LessonPublic {
 	durationSec: number;
 	isFree: boolean;
 	isBoss: boolean;
+	isFreeze?: boolean;
 	xpReward: number;
 	status: "done" | "current" | "paywall" | "cooldown" | "locked";
 	lastDifficulty: number | null;
@@ -68,6 +69,7 @@ export interface AppStateResponse {
 	hasFullAccess: boolean;
 	entitlements: Entitlement[];
 	lessons: LessonPublic[];
+	freezeLessons: LessonPublic[];
 	badges: string[];
 	measurements: MeasurementItem[];
 	rewards: RewardItem[];
@@ -117,6 +119,7 @@ export interface CompleteLessonResponse {
 		earlyBird: number;
 	};
 	shieldUsed: boolean;
+	shieldAwarded?: boolean;
 	newBadges: string[];
 	nextUnlockAt: number | null;
 	profile: CoreProfile;

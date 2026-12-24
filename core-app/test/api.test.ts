@@ -79,19 +79,25 @@ describe("Deep Core Challenge API", () => {
 		const user = { id: 1001, first_name: "Olena", last_name: "Kovalenko", username: "olena_k" };
 		const headers = await authHeaders(user);
 
-		// 1. Initial state: 11 lessons present (10 Core + Boss 1), NO video_ref leaked!
+		// 1. Initial state: 12 main lessons (10 Core + Boss 1 + Boss 2) + 2 Freeze practices, NO video_ref leaked!
 		const s0 = await SELF.fetch("https://app.coachliz.fitness/api/v1/state", { headers });
 		expect(s0.status).toBe(200);
 		const state0 = (await s0.json()) as {
-			profile: { onboarded: boolean; xpTotal: number };
+			profile: { onboarded: boolean; xpTotal: number; freezesLeft: number };
 			lessons: { id: number; orderNum: number; isBoss: boolean; status: string; videoRef?: string }[];
+			freezeLessons: { id: number; isFreeze?: boolean; status: string; videoRef?: string }[];
 		};
 		expect(state0.profile.onboarded).toBe(false);
-		expect(state0.lessons).toHaveLength(11);
+		expect(state0.lessons).toHaveLength(12);
 		expect(state0.lessons[0].status).toBe("current");
 		expect(state0.lessons[0].videoRef).toBeUndefined();
 		expect(state0.lessons[3].id).toBe(11);
 		expect(state0.lessons[3].isBoss).toBe(true);
+		expect(state0.lessons[7].id).toBe(12);
+		expect(state0.lessons[7].isBoss).toBe(true);
+		expect(state0.freezeLessons).toHaveLength(2);
+		expect(state0.freezeLessons[0].status).toBe("paywall");
+		expect(state0.freezeLessons[0].videoRef).toBeUndefined();
 
 		// 2. Onboarding rejects missing disclaimer, succeeds with +50 XP once.
 		const badOb = await SELF.fetch("https://app.coachliz.fitness/api/v1/onboarding", {
@@ -163,6 +169,30 @@ describe("Deep Core Challenge API", () => {
 		const entData = (await entRes.json()) as { entitlements: { productCode: string }[] };
 		expect(entData.entitlements.some((e) => e.productCode === "deep_core_full")).toBe(true);
 
+		// 6b. Even while main Lesson 2 is on 16h cooldown, bonus Freeze practice (id=13) is accessible
+		// and awards +1 Freeze Shield without altering main cooldown!
+		const freezeStart = await SELF.fetch("https://app.coachliz.fitness/api/v1/lesson/13/start", {
+			method: "POST",
+			headers,
+		});
+		expect(freezeStart.status).toBe(200);
+		const freezeVideo = (await freezeStart.json()) as { videoRef: string };
+		expect(freezeVideo.videoRef).toBe("IsFuIu6NyM8");
+
+		const freezeDone = await SELF.fetch("https://app.coachliz.fitness/api/v1/lesson/13/complete", {
+			method: "POST",
+			headers: { ...headers, "content-type": "application/json" },
+			body: JSON.stringify({ difficulty: 2, feeling: 1, watchPct: 90 }),
+		});
+		expect(freezeDone.status).toBe(200);
+		const freezeRes = (await freezeDone.json()) as {
+			shieldAwarded?: boolean;
+			profile: { freezesLeft: number };
+		};
+		expect(freezeRes.shieldAwarded).toBe(true);
+		expect(freezeRes.profile.freezesLeft).toBe(3);
+
+		// Clear cooldown to simulate next day for Lesson 2 start.
 		await env.DB.prepare(`UPDATE core_profiles SET next_unlock_at = NULL`).run();
 
 		const start2 = await SELF.fetch("https://app.coachliz.fitness/api/v1/lesson/2/start", {

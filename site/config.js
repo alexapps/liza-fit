@@ -61,7 +61,7 @@ var SITE = {
     },
     core: {
       title: "DEEP CORE CHALLENGE",
-      subtitle: "10 тренувань + Бос 1 • Telegram Mini App",
+      subtitle: "10 тренувань + 2 Боси + 2 «Заморозки» • Telegram Mini App",
       value: 1490,
       botStart: "core",
       showQuickPay: true,

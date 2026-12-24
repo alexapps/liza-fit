@@ -413,6 +413,24 @@ function renderPathHtml(s: AppStateResponse): string {
 		`;
 	}).join("");
 
+	const freezeSection = s.freezeLessons?.length
+		? `
+			<section class="stage-block freeze-block">
+				<div class="stage-header">
+					<div>
+						<div class="stage-tag">${tr(lang, "freeze.tag")}</div>
+						<h3 class="stage-title">${tr(lang, "freeze.title")}</h3>
+					</div>
+					<span class="stage-count">${s.freezeLessons.filter((l) => l.status === "done").length} / ${s.freezeLessons.length}</span>
+				</div>
+				<p class="freeze-sub">${tr(lang, "freeze.sub")}</p>
+				<div class="freeze-list">
+					${s.freezeLessons.map((l) => renderLessonRow(l)).join("")}
+				</div>
+			</section>
+		`
+		: "";
+
 	return `
 		<div class="path-layout">
 			${sidebar}
@@ -422,6 +440,7 @@ function renderPathHtml(s: AppStateResponse): string {
 					<strong>✨ ${tr(lang, "soon.title")}</strong>
 					${tr(lang, "soon.desc")}
 				</div>
+				${freezeSection}
 			</div>
 		</div>
 	`;
@@ -431,15 +450,17 @@ function renderLessonRow(l: LessonPublic): string {
 	const icon =
 		l.status === "done"
 			? "✓"
-			: l.isBoss
-				? "👑"
-				: l.status === "paywall"
-					? "🔒"
-					: l.status === "cooldown"
-						? "⏳"
-						: l.status === "current"
-							? "▶"
-							: String(l.id);
+			: l.isFreeze
+				? "❄️"
+				: l.isBoss
+					? "👑"
+					: l.status === "paywall"
+						? "🔒"
+						: l.status === "cooldown"
+							? "⏳"
+							: l.status === "current"
+								? "▶"
+								: String(l.id);
 
 	const right =
 		l.status === "done"
@@ -455,11 +476,12 @@ function renderLessonRow(l: LessonPublic): string {
 	let chips = "";
 	if (l.isFree && l.status !== "done") chips += `<span class="chip free">${tr(lang, "chip.free")}</span>`;
 	if (l.isBoss) chips += `<span class="chip boss">${tr(lang, "chip.boss")} +${l.xpReward} XP</span>`;
+	if (l.isFreeze && l.status !== "done") chips += `<span class="chip cool">${tr(lang, "chip.freeze")}</span>`;
 	if (l.status === "paywall") chips += `<span class="chip pro">${tr(lang, "chip.pro")}</span>`;
 	if (l.status === "cooldown") chips += `<span class="chip cool">${tr(lang, "chip.cool")}</span>`;
 
 	return `
-		<button class="lesson-card ${l.status} ${l.isBoss ? "boss" : ""}" data-lesson="${l.id}">
+		<button class="lesson-card ${l.status} ${l.isBoss ? "boss" : ""} ${l.isFreeze ? "freeze" : ""}" data-lesson="${l.id}">
 			<div class="node-circle">${icon}</div>
 			<div class="lesson-body">
 				<div class="lesson-top">
@@ -678,7 +700,8 @@ function bindTabHandlers() {
 
 	document.querySelectorAll<HTMLButtonElement>("[data-lesson]").forEach((b) => {
 		b.onclick = () => {
-			const l = s.lessons.find((x) => x.id === Number(b.dataset.lesson));
+			const id = Number(b.dataset.lesson);
+			const l = s.lessons.find((x) => x.id === id) ?? s.freezeLessons?.find((x) => x.id === id);
 			if (l) void handleLessonClick(l);
 		};
 	});
@@ -843,7 +866,7 @@ function openLessonPlayerSheet(lesson: LessonPublic, start: StartLessonResponse)
 	openSheet(`
 		<div class="sheet-head">
 			<div>
-				<div class="eyebrow"><span>${lesson.isBoss ? "👑 BOSS" : `CORE #${lesson.id}`}</span><span>⏱ ${fmtDur(lesson.durationSec)}</span></div>
+				<div class="eyebrow"><span>${lesson.isFreeze ? tr(lang, "freeze.eyebrow") : lesson.isBoss ? "👑 BOSS" : `CORE #${lesson.id}`}</span><span>⏱ ${fmtDur(lesson.durationSec)}</span></div>
 				<h3 style="font-size:18px;">${esc(loc(lang, lesson.title))}</h3>
 			</div>
 			<button class="close-btn" id="closeSheet">✕</button>
@@ -853,6 +876,7 @@ function openLessonPlayerSheet(lesson: LessonPublic, start: StartLessonResponse)
 		</div>
 		<p class="desc" style="margin-bottom:8px;">${esc(loc(lang, lesson.desc))}</p>
 		${lesson.isBoss ? `<div class="hint-inline gold">${tr(lang, "help.bossHint")}</div>` : ""}
+		${lesson.isFreeze ? `<div class="hint-inline">${tr(lang, "help.freezeHint")}</div>` : ""}
 		<div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ink-muted);margin-bottom:8px;">
 			<span>🧘‍♀️ ${tr(lang, "lesson.equip")}: <strong style="color:var(--cream)">${esc(loc(lang, lesson.equip))}</strong></span>
 			<button id="openYtBtn" style="color:var(--blue);font-weight:700;">${tr(lang, "lesson.watchYt")}</button>
@@ -927,7 +951,7 @@ function openCheckinSheet(lesson: LessonPublic, isRepeat: boolean) {
 
 			openSheet(`
 				<div style="text-align:center;">
-					<div style="font-size:44px;margin-bottom:6px;">${lesson.isBoss ? "👑" : "🔥"}</div>
+					<div style="font-size:44px;margin-bottom:6px;">${lesson.isFreeze ? "❄️" : lesson.isBoss ? "👑" : "🔥"}</div>
 					<h2 style="font-size:24px;margin-bottom:4px;">${tr(lang, "cel.title")}</h2>
 					<div style="font-size:12.5px;color:var(--ink-muted);">${esc(loc(lang, lesson.title))}</div>
 				</div>
@@ -937,6 +961,7 @@ function openCheckinSheet(lesson: LessonPublic, isRepeat: boolean) {
 					${res.breakdown.earlyBird ? `<div class="xp-line"><span>${tr(lang, "cel.early")}</span><strong>+${res.breakdown.earlyBird} XP</strong></div>` : ""}
 					<div class="xp-line total"><span>${tr(lang, "cel.total")}</span><span>+${res.xpEarned} XP</span></div>
 				</div>
+				${res.shieldAwarded ? `<div style="font-size:12.5px;text-align:center;color:var(--blue);margin-bottom:10px;font-weight:700;">${tr(lang, "cel.shieldAwarded")}</div>` : ""}
 				${res.shieldUsed ? `<div style="font-size:12.5px;text-align:center;color:var(--blue);margin-bottom:10px;">${tr(lang, "cel.shieldUsed")}</div>` : ""}
 				${unlockedBadges.length ? `<div class="promo-box" style="margin-bottom:12px;">🏅 ${unlockedBadges.map((b) => `${b.ico} ${esc(loc(lang, b.name))}`).join(" · ")}</div>` : ""}
 				<div style="display:flex;flex-direction:column;gap:8px;">
@@ -1012,16 +1037,27 @@ function openPaywallSheet() {
 }
 
 function openCooldownSheet(remainingMs: number) {
+	const availableFreeze = state?.freezeLessons?.find((l) => l.status !== "paywall");
 	openSheet(`
 		<div class="sheet-head">
 			<div><div class="eyebrow"><span>⏳ RECOVERY</span></div><h3 style="font-size:19px;">${tr(lang, "cool.title")}</h3></div>
 			<button class="close-btn" id="closeSheet">✕</button>
 		</div>
 		<p class="desc">${tr(lang, "cool.desc", { time: fmtRemaining(remainingMs) })}</p>
-		<button class="btn-primary" id="coolOk">${tr(lang, "cool.ok")}</button>
+		<div style="display:flex;flex-direction:column;gap:8px;">
+			${availableFreeze ? `<button class="btn-primary" id="coolFreezeBtn">${tr(lang, "cool.freezeBtn")}</button>` : ""}
+			<button class="${availableFreeze ? "btn-secondary" : "btn-primary"}" id="coolOk">${tr(lang, "cool.ok")}</button>
+		</div>
 	`);
 	document.getElementById("closeSheet")!.onclick = closeSheet;
 	document.getElementById("coolOk")!.onclick = closeSheet;
+	const freezeBtn = document.getElementById("coolFreezeBtn");
+	if (freezeBtn && availableFreeze) {
+		freezeBtn.onclick = () => {
+			closeSheet();
+			void handleLessonClick(availableFreeze);
+		};
+	}
 }
 
 function openStorySheet() {
