@@ -2611,10 +2611,6 @@ h1, h2, h3, .logo, .display-font {
   color: var(--ink-muted);
 }
 
-.core-banner .course-details-link {
-  color: var(--cream);
-}
-
 .lesson-num[data-i18n] {
   width: auto;
   padding: 0 10px;
@@ -2646,4 +2642,15 @@ h1, h2, h3, .logo, .display-font {
     grid-template-columns: 320px 1fr;
     gap: 56px;
   }
+}
+
+/* Course cards: photo opens the course page, Telegram preview is a text link */
+.course-media-link {
+  display: block;
+  height: 100%;
+}
+
+.course-buttons .course-details-link {
+  align-self: center;
+  margin: 4px 0 0;
 }

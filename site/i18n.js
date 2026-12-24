@@ -50,7 +50,7 @@ var I18N = {
       "courses.accessNote": "Доступ у закритому ТГ-каналі",
       "courses.buyBtn": "Придбати курс",
       "courses.previewBtn": "Дивитись прев’ю курсу в Telegram",
-      "courses.detailsLink": "Детальніше про програму та відео-прев’ю →",
+      "courses.detailsBtn": "Детальніше про курс",
 
       "pilates.pill": "Постава • Глибокий кор • Сідниці",
       "pilates.meta": "8 тренувань × 50 хв • Запис у HD",
@@ -310,7 +310,6 @@ var I18N = {
       "pumpPage.fq4": "Як отримати доступ до Power Sculpt Online і на який термін?",
       "pumpPage.fa4": "Натисни «Придбати курс» та перейди у Telegram-бот @coach_liz_bot або Instagram Direct — отримаєш інструкцію з оплати, а після підтвердження — персональне запрошення в закритий Telegram-канал. Доступ до всіх 6 відео залишається з тобою назавжди.",
 
-      "core.detailsLink": "Детальніше про програму курсу →",
       "corePage.eyebrow": "Онлайн-курс у форматі гри • 10 уроків по 28–37 хв",
       "corePage.lead": "Покрокова програма на глибокі м’язи кору, плаский живіт і здорову спину: від дихання та нейтралі таза до сильного центру стоячи й у планках. Уроки відкриваються по черзі, а карта рівнів, серія та бейджі допомагають дійти до кінця.",
       "corePage.chipLevel": "Рівень: від новачка до впевненого",
@@ -537,7 +536,7 @@ var I18N = {
       "courses.accessNote": "Private Telegram channel access",
       "courses.buyBtn": "Get the course",
       "courses.previewBtn": "Watch course preview in Telegram",
-      "courses.detailsLink": "See full syllabus & video previews →",
+      "courses.detailsBtn": "About the course",
 
       "pilates.pill": "Posture • Deep Core • Glutes",
       "pilates.meta": "8 workouts × 50 min • HD video",
@@ -797,7 +796,6 @@ var I18N = {
       "pumpPage.fq4": "How do I get access to Power Sculpt Online and for how long?",
       "pumpPage.fa4": "Click “Get the course” and open our Telegram bot @coach_liz_bot or Instagram Direct to receive payment details. Once confirmed, you receive a personal invite to the private Telegram channel with lifetime access to all 6 videos.",
 
-      "core.detailsLink": "See the full course program →",
       "corePage.eyebrow": "Game-style online course • 10 lessons, 28–37 min each",
       "corePage.lead": "A step-by-step program for deep core muscles, a flat belly and a healthy back: from breathing and pelvic neutral to a strong center in standing work and planks. Lessons unlock one by one, while the level map, streak and badges help you reach the finish.",
       "corePage.chipLevel": "Level: beginner to confident",
@@ -1024,7 +1022,7 @@ var I18N = {
       "courses.accessNote": "Доступ в закрытом ТГ-канале",
       "courses.buyBtn": "Приобрести курс",
       "courses.previewBtn": "Смотреть превью курса в Telegram",
-      "courses.detailsLink": "Подробнее о программе и видео-превью →",
+      "courses.detailsBtn": "Подробнее о курсе",
 
       "pilates.pill": "Осанка • Глубокий кор • Ягодицы",
       "pilates.meta": "8 тренировок × 50 мин • Запись в HD",
@@ -1284,7 +1282,6 @@ var I18N = {
       "pumpPage.fq4": "Как получить доступ к Power Sculpt Online и на какой срок?",
       "pumpPage.fa4": "Нажми «Приобрести курс» и перейди в Telegram-бот @coach_liz_bot или Instagram Direct — получишь инструкцию по оплате, а после подтверждения — персональное приглашение в закрытый Telegram-канал. Доступ ко всем 6 видео остаётся с тобой навсегда.",
 
-      "core.detailsLink": "Подробнее о программе курса →",
       "corePage.eyebrow": "Онлайн-курс в формате игры • 10 уроков по 28–37 мин",
       "corePage.lead": "Пошаговая программа на глубокие мышцы кора, плоский живот и здоровую спину: от дыхания и нейтрали таза до сильного центра стоя и в планках. Уроки открываются по очереди, а карта уровней, серия и бейджи помогают дойти до конца.",
       "corePage.chipLevel": "Уровень: от новичка до уверенного",
