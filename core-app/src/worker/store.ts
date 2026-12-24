@@ -604,8 +604,8 @@ export class CoreStore {
 		if (hour < 11) grant("early");
 		if (hour >= 21) grant("night");
 		if (nextStreak >= 3) grant("streak3");
-		if (completedCountAfter >= 4) grant("half");
-		if (lesson.is_boss === 1 && !isRepeat && lesson.order_num >= 8) grant("boss");
+		if (completedCountAfter >= Math.ceil(lessonRows.length / 2)) grant("half");
+		if (lesson.is_boss === 1 && !isRepeat) grant("boss");
 
 		const stmts: D1PreparedStatement[] = [
 			this.db

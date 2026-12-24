@@ -101,6 +101,34 @@ class PlatformAdapter {
 		} catch {}
 	}
 
+	hasSeenGuide(): boolean {
+		try {
+			return localStorage.getItem("coachliz_core_guide_seen_v1") === "1";
+		} catch {
+			return false;
+		}
+	}
+
+	markGuideSeen(): void {
+		try {
+			localStorage.setItem("coachliz_core_guide_seen_v1", "1");
+		} catch {}
+	}
+
+	isHelperBannerDismissed(): boolean {
+		try {
+			return localStorage.getItem("coachliz_core_helper_dismissed_v1") === "1";
+		} catch {
+			return false;
+		}
+	}
+
+	dismissHelperBanner(): void {
+		try {
+			localStorage.setItem("coachliz_core_helper_dismissed_v1", "1");
+		} catch {}
+	}
+
 	hapticImpact(style: "light" | "medium" | "heavy" = "medium"): void {
 		try {
 			this.tg?.HapticFeedback?.impactOccurred(style);

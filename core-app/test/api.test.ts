@@ -79,17 +79,19 @@ describe("Deep Core Challenge API", () => {
 		const user = { id: 1001, first_name: "Olena", last_name: "Kovalenko", username: "olena_k" };
 		const headers = await authHeaders(user);
 
-		// 1. Initial state: 8 lessons present, NO video_ref leaked!
+		// 1. Initial state: 11 lessons present (10 Core + Boss 1), NO video_ref leaked!
 		const s0 = await SELF.fetch("https://app.coachliz.fitness/api/v1/state", { headers });
 		expect(s0.status).toBe(200);
 		const state0 = (await s0.json()) as {
 			profile: { onboarded: boolean; xpTotal: number };
-			lessons: { id: number; status: string; videoRef?: string }[];
+			lessons: { id: number; orderNum: number; isBoss: boolean; status: string; videoRef?: string }[];
 		};
 		expect(state0.profile.onboarded).toBe(false);
-		expect(state0.lessons).toHaveLength(8);
+		expect(state0.lessons).toHaveLength(11);
 		expect(state0.lessons[0].status).toBe("current");
 		expect(state0.lessons[0].videoRef).toBeUndefined();
+		expect(state0.lessons[3].id).toBe(11);
+		expect(state0.lessons[3].isBoss).toBe(true);
 
 		// 2. Onboarding rejects missing disclaimer, succeeds with +50 XP once.
 		const badOb = await SELF.fetch("https://app.coachliz.fitness/api/v1/onboarding", {

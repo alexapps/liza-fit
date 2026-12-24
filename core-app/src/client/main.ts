@@ -7,6 +7,13 @@ import type {
 	StartLessonResponse,
 } from "../shared/types.ts";
 import { api, ClientApiError } from "./api.ts";
+import {
+	getHudExplainer,
+	GLOSSARY_ITEMS,
+	HOW_TO_STEPS,
+	type HudTopic,
+	TOUR_SLIDES,
+} from "./guide.ts";
 import { AVATARS, BADGES, loc, STAGES, tr } from "./i18n.ts";
 import { platform } from "./platform.ts";
 import { drawStoryCard } from "./story.ts";
@@ -152,14 +159,18 @@ function renderOnboarding() {
 						<div class="brand-sub">Coach Liz Fitness</div>
 					</div>
 				</div>
-				<div class="lang-switch">
-					${(["uk", "ru", "en"] as Lang[]).map((l) => `<button class="lang-btn ${l === lang ? "active" : ""}" data-lang="${l}">${l === "uk" ? "UA" : l.toUpperCase()}</button>`).join("")}
+				<div class="topbar-actions">
+					<button class="help-pill" id="openHelpBtn" aria-label="${tr(lang, "help.topAria")}">? ${tr(lang, "help.topBtn")}</button>
+					<div class="lang-switch">
+						${(["uk", "ru", "en"] as Lang[]).map((l) => `<button class="lang-btn ${l === lang ? "active" : ""}" data-lang="${l}">${l === "uk" ? "UA" : l.toUpperCase()}</button>`).join("")}
+					</div>
 				</div>
 			</header>
 			<main class="content" style="max-width:520px;margin:0 auto;width:100%;">
 				<div class="hero-card">
 					<div class="eyebrow"><span>⚡ ${tr(lang, "ob.eyebrow")}</span></div>
 					<h2>${tr(lang, "ob.title")}</h2>
+					<button class="ob-help-link" id="obHelpLink">${tr(lang, "help.obLink")}</button>
 				</div>
 				<div class="card">
 					<div style="font-size:13px;font-weight:700;">${tr(lang, "ob.q1")}</div>
@@ -199,6 +210,14 @@ function renderOnboarding() {
 		`;
 
 		bindLangButtons(() => draw());
+		document.getElementById("openHelpBtn")!.onclick = () => {
+			platform.hapticSelect();
+			openGuideSheet("how");
+		};
+		document.getElementById("obHelpLink")!.onclick = () => {
+			platform.hapticSelect();
+			openGuideSheet("glossary");
+		};
 		document.querySelectorAll<HTMLButtonElement>("[data-goal]").forEach((b) => {
 			b.onclick = () => {
 				goal = b.dataset.goal!;
@@ -232,6 +251,9 @@ function renderOnboarding() {
 				if (res.xpAwarded > 0) burstConfetti();
 				await refreshState();
 				showToast(`⚡ +${res.xpAwarded} XP!`);
+				if (!platform.hasSeenGuide()) {
+					window.setTimeout(() => openTourSheet(0), 450);
+				}
 			} catch (e) {
 				btn.disabled = false;
 				showToast(e instanceof Error ? e.message : "Error");
@@ -259,8 +281,11 @@ function renderMain() {
 					<div class="brand-sub">@${esc(state.botUsername)}</div>
 				</div>
 			</div>
-			<div class="lang-switch">
-				${(["uk", "ru", "en"] as Lang[]).map((l) => `<button class="lang-btn ${l === lang ? "active" : ""}" data-lang="${l}">${l === "uk" ? "UA" : l.toUpperCase()}</button>`).join("")}
+			<div class="topbar-actions">
+				<button class="help-pill" id="openHelpBtn" aria-label="${tr(lang, "help.topAria")}">? ${tr(lang, "help.topBtn")}</button>
+				<div class="lang-switch">
+					${(["uk", "ru", "en"] as Lang[]).map((l) => `<button class="lang-btn ${l === lang ? "active" : ""}" data-lang="${l}">${l === "uk" ? "UA" : l.toUpperCase()}</button>`).join("")}
+				</div>
 			</div>
 		</header>
 		<div class="hud">
@@ -279,6 +304,10 @@ function renderMain() {
 	`;
 
 	bindLangButtons(() => renderMain());
+	document.getElementById("openHelpBtn")!.onclick = () => {
+		platform.hapticSelect();
+		openGuideSheet("how");
+	};
 	document.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((b) => {
 		b.onclick = async () => {
 			tab = b.dataset.tab as Tab;
@@ -290,12 +319,17 @@ function renderMain() {
 		};
 	});
 	document.getElementById("hudXp")!.onclick = () => {
-		tab = "profile";
-		renderMain();
+		platform.hapticSelect();
+		openHudExplainerSheet("xp");
 	};
-	document.getElementById("hudStreak")!.onclick = () => showToast(tr(lang, "streak.info"));
-	document.getElementById("hudShield")!.onclick = () =>
-		showToast(tr(lang, "shield.info", { n: p.freezesLeft }));
+	document.getElementById("hudStreak")!.onclick = () => {
+		platform.hapticSelect();
+		openHudExplainerSheet("streak");
+	};
+	document.getElementById("hudShield")!.onclick = () => {
+		platform.hapticSelect();
+		openHudExplainerSheet("shield");
+	};
 
 	bindTabHandlers();
 }
@@ -342,6 +376,21 @@ function renderPathHtml(s: AppStateResponse): string {
 				</div>
 				<span class="chest-badge ${chestUnlocked ? "" : "pending"}">${chestUnlocked ? tr(lang, "chest.open") : `${Math.min(s.profile.weeklyWorkouts, 3)} / 3`}</span>
 			</button>
+			${
+				doneCount < 2 && !platform.isHelperBannerDismissed()
+					? `<div class="guide-banner">
+							<button class="guide-banner-main" id="openTourBannerBtn">
+								<div class="guide-banner-ico">💡</div>
+								<div style="flex:1;min-width:0;">
+									<div style="font-size:12px;font-weight:700;color:var(--cream);">${tr(lang, "help.bannerTitle")}</div>
+									<div style="font-size:10.8px;color:#cbd5e1;margin-top:2px;line-height:1.35;">${tr(lang, "help.bannerSub")}</div>
+								</div>
+								<span class="guide-banner-cta">${tr(lang, "help.bannerCta")}</span>
+							</button>
+							<button class="guide-banner-close" id="dismissBannerBtn" aria-label="Close">✕</button>
+						</div>`
+					: ""
+			}
 		</div>
 	`;
 
@@ -390,7 +439,7 @@ function renderLessonRow(l: LessonPublic): string {
 						? "⏳"
 						: l.status === "current"
 							? "▶"
-							: String(l.orderNum);
+							: String(l.id);
 
 	const right =
 		l.status === "done"
@@ -482,6 +531,7 @@ function renderRatingHtml(s: AppStateResponse): string {
 		<div class="card">
 			<div class="eyebrow"><span>🏆 ${tr(lang, "lb.title")}</span><span>${esc(lb?.weekKey ?? s.profile.weekKey)}</span></div>
 			<p class="desc" style="margin-bottom:6px;">${tr(lang, "lb.sub")}</p>
+			<div class="hint-inline">💛 ${tr(lang, "help.lbHint")}</div>
 			${!reacted && entries.some((e) => e.rank <= 3 && !e.isMe) ? `<div style="font-size:11px;color:var(--gold);margin-bottom:10px;">✨ ${tr(lang, "lb.reactHint")}</div>` : ""}
 			${rows}
 		</div>
@@ -528,14 +578,15 @@ function renderProfileHtml(s: AppStateResponse): string {
 		</div>
 
 		<div class="card">
-			<div class="eyebrow" style="margin-bottom:10px;"><span>🏅 ${tr(lang, "prof.badges")}</span><span>${s.badges.length} / ${BADGES.length}</span></div>
+			<div class="eyebrow" style="margin-bottom:4px;"><span>🏅 ${tr(lang, "prof.badges")}</span><span>${s.badges.length} / ${BADGES.length}</span></div>
+			<div style="font-size:11px;color:var(--ink-muted);margin-bottom:10px;">${tr(lang, "help.badgeHint")}</div>
 			<div class="badges-grid">
 				${BADGES.map((b) => {
 					const ok = s.badges.includes(b.id);
-					return `<div class="badge-item ${ok ? "unlocked" : "locked"}" title="${esc(loc(lang, b.desc))}">
+					return `<button type="button" class="badge-item ${ok ? "unlocked" : "locked"}" data-badge="${b.id}">
 						<div class="badge-ico">${b.ico}</div>
 						<div class="badge-name">${esc(loc(lang, b.name))}</div>
-					</div>`;
+					</button>`;
 				}).join("")}
 			</div>
 		</div>
@@ -568,6 +619,12 @@ function renderProfileHtml(s: AppStateResponse): string {
 						: `<button class="btn-secondary" style="margin-top:8px;" data-claim="video_review" ${p.xpTotal < 1800 ? "disabled" : ""}>${tr(lang, "prof.claim")} (${Math.min(p.xpTotal, 1800)}/1800)</button>`
 				}
 			</div>
+		</div>
+
+		<div class="card">
+			<div class="eyebrow"><span>📖 ${tr(lang, "help.profCardTitle")}</span></div>
+			<p class="desc" style="margin-bottom:10px;">${tr(lang, "help.profCardSub")}</p>
+			<button class="btn-secondary" id="openProfileGuideBtn">${tr(lang, "help.profCardBtn")}</button>
 		</div>
 
 		<div class="card">
@@ -695,6 +752,38 @@ function bindTabHandlers() {
 	const storyBtn = document.getElementById("openStoryBtn");
 	if (storyBtn) storyBtn.onclick = () => openStorySheet();
 
+	const openTourBannerBtn = document.getElementById("openTourBannerBtn");
+	if (openTourBannerBtn) {
+		openTourBannerBtn.onclick = () => {
+			platform.hapticSelect();
+			openTourSheet(0);
+		};
+	}
+
+	const dismissBannerBtn = document.getElementById("dismissBannerBtn");
+	if (dismissBannerBtn) {
+		dismissBannerBtn.onclick = () => {
+			platform.hapticSelect();
+			platform.dismissHelperBanner();
+			renderMain();
+		};
+	}
+
+	const profGuideBtn = document.getElementById("openProfileGuideBtn");
+	if (profGuideBtn) {
+		profGuideBtn.onclick = () => {
+			platform.hapticSelect();
+			openGuideSheet("how");
+		};
+	}
+
+	document.querySelectorAll<HTMLButtonElement>("[data-badge]").forEach((b) => {
+		b.onclick = () => {
+			platform.hapticSelect();
+			openBadgeSheet(b.dataset.badge!);
+		};
+	});
+
 	const delBtn = document.getElementById("deleteAccBtn");
 	if (delBtn) {
 		delBtn.onclick = async () => {
@@ -754,7 +843,7 @@ function openLessonPlayerSheet(lesson: LessonPublic, start: StartLessonResponse)
 	openSheet(`
 		<div class="sheet-head">
 			<div>
-				<div class="eyebrow"><span>${lesson.isBoss ? "👑 BOSS" : `CORE #${lesson.orderNum}`}</span><span>⏱ ${fmtDur(lesson.durationSec)}</span></div>
+				<div class="eyebrow"><span>${lesson.isBoss ? "👑 BOSS" : `CORE #${lesson.id}`}</span><span>⏱ ${fmtDur(lesson.durationSec)}</span></div>
 				<h3 style="font-size:18px;">${esc(loc(lang, lesson.title))}</h3>
 			</div>
 			<button class="close-btn" id="closeSheet">✕</button>
@@ -763,6 +852,7 @@ function openLessonPlayerSheet(lesson: LessonPublic, start: StartLessonResponse)
 			<iframe src="${embedUrl}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
 		</div>
 		<p class="desc" style="margin-bottom:8px;">${esc(loc(lang, lesson.desc))}</p>
+		${lesson.isBoss ? `<div class="hint-inline gold">${tr(lang, "help.bossHint")}</div>` : ""}
 		<div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ink-muted);margin-bottom:8px;">
 			<span>🧘‍♀️ ${tr(lang, "lesson.equip")}: <strong style="color:var(--cream)">${esc(loc(lang, lesson.equip))}</strong></span>
 			<button id="openYtBtn" style="color:var(--blue);font-weight:700;">${tr(lang, "lesson.watchYt")}</button>
@@ -788,6 +878,7 @@ function openCheckinSheet(lesson: LessonPublic, isRepeat: boolean) {
 			<div><div class="eyebrow"><span>⚡ ${tr(lang, "cp.title")}</span></div><h3 style="font-size:18px;">${esc(loc(lang, lesson.title))}</h3></div>
 			<button class="close-btn" id="closeSheet">✕</button>
 		</div>
+		<div class="hint-inline">💡 ${tr(lang, "help.cpHint")}</div>
 		<div style="font-size:13px;font-weight:700;">${tr(lang, "cp.q1")}</div>
 		<div class="rate-grid">
 			${[1, 2, 3, 4, 5].map((n) => `<button class="rate-btn ${n === diff ? "selected" : ""}" data-diff="${n}"><small>${emojis[n - 1]}</small>${n}</button>`).join("")}
@@ -961,6 +1052,318 @@ function openStorySheet() {
 		a.click();
 		platform.hapticNotify("success");
 	};
+}
+
+function renderTourVisualHtml(kind: "loop" | "hud" | "lessons" | "rewards"): string {
+	if (kind === "loop") {
+		return `
+			<div class="tour-visual">
+				<div class="tour-vis-cell">
+					<span class="chip pro">▶ 1</span>
+					<span class="tour-vis-lbl">${tr(lang, "tour.visLoop1")}</span>
+				</div>
+				<div class="tour-vis-cell">
+					<span class="chip free">✓ 2</span>
+					<span class="tour-vis-lbl">${tr(lang, "tour.visLoop2")}</span>
+				</div>
+				<div class="tour-vis-cell">
+					<span class="chip cool">💤 3</span>
+					<span class="tour-vis-lbl">${tr(lang, "tour.visLoop3")}</span>
+				</div>
+			</div>
+		`;
+	}
+	if (kind === "hud") {
+		return `
+			<div class="tour-visual">
+				<div class="tour-vis-cell">
+					<span class="stat-pill xp">⚡ 150 XP</span>
+					<span class="tour-vis-lbl">${tr(lang, "tour.visXp")}</span>
+				</div>
+				<div class="tour-vis-cell">
+					<span class="stat-pill streak">🔥 3</span>
+					<span class="tour-vis-lbl">${tr(lang, "tour.visStreak")}</span>
+				</div>
+				<div class="tour-vis-cell">
+					<span class="stat-pill shield">🛡️ 2</span>
+					<span class="tour-vis-lbl">${tr(lang, "tour.visShield")}</span>
+				</div>
+			</div>
+		`;
+	}
+	if (kind === "lessons") {
+		return `
+			<div class="tour-visual">
+				<div class="tour-vis-cell">
+					<span class="chip free">${tr(lang, "chip.free")}</span>
+					<span class="tour-vis-lbl">${tr(lang, "tour.visFree")}</span>
+				</div>
+				<div class="tour-vis-cell">
+					<span class="chip boss">👑 ${tr(lang, "chip.boss")}</span>
+					<span class="tour-vis-lbl">${tr(lang, "tour.visBoss")}</span>
+				</div>
+				<div class="tour-vis-cell">
+					<span class="chip cool">⏳ ${tr(lang, "chip.cool")}</span>
+					<span class="tour-vis-lbl">${tr(lang, "tour.visRest")}</span>
+				</div>
+			</div>
+		`;
+	}
+	return `
+		<div class="tour-visual">
+			<div class="tour-vis-cell">
+				<span style="font-size:20px;">🎁</span>
+				<span class="tour-vis-lbl">${tr(lang, "tour.visChest")}</span>
+			</div>
+			<div class="tour-vis-cell">
+				<span style="font-size:20px;">🏆</span>
+				<span class="tour-vis-lbl">${tr(lang, "tour.visRating")}</span>
+			</div>
+			<div class="tour-vis-cell">
+				<span style="font-size:20px;">📏</span>
+				<span class="tour-vis-lbl">${tr(lang, "tour.visProfile")}</span>
+			</div>
+		</div>
+	`;
+}
+
+function openTourSheet(stepIndex = 0) {
+	platform.markGuideSeen();
+	const idx = Math.max(0, Math.min(TOUR_SLIDES.length - 1, stepIndex));
+	const slide = TOUR_SLIDES[idx];
+	const isLast = idx === TOUR_SLIDES.length - 1;
+
+	openSheet(`
+		<div class="tour-dots">
+			${TOUR_SLIDES.map((_, i) => `<div class="tour-dot ${i === idx ? "active" : i < idx ? "done" : ""}"></div>`).join("")}
+		</div>
+		<div class="sheet-head">
+			<div>
+				<div class="eyebrow"><span>💡 ${esc(loc(lang, slide.eyebrow))}</span></div>
+				<h3 style="font-size:19px;">${esc(loc(lang, slide.title))}</h3>
+			</div>
+			<button class="close-btn" id="tourSkipBtn" title="${tr(lang, "tour.skip")}">✕</button>
+		</div>
+		<p class="desc">${esc(loc(lang, slide.lead))}</p>
+		${renderTourVisualHtml(slide.visual)}
+		<div class="tour-bullets">
+			${slide.bullets
+				.map(
+					(b) => `
+				<div class="tour-bullet">
+					<div class="tour-bullet-ico">${b.icon}</div>
+					<div>
+						<strong>${esc(loc(lang, b.title))}</strong>
+						<p>${esc(loc(lang, b.text))}</p>
+					</div>
+				</div>
+			`,
+				)
+				.join("")}
+		</div>
+		<div class="tour-footer">
+			${idx > 0 ? `<button class="btn-secondary" id="tourPrevBtn">${tr(lang, "tour.back")}</button>` : ""}
+			<button class="btn-primary" id="tourNextBtn">${isLast ? tr(lang, "tour.finish") : tr(lang, "tour.next")}</button>
+		</div>
+		${
+			isLast
+				? `<button class="tour-sub-link" id="tourToGlossaryBtn">${tr(lang, "tour.toGlossary")} →</button>`
+				: `<button class="tour-sub-link" id="tourSkipTextBtn">${tr(lang, "tour.skip")}</button>`
+		}
+	`);
+
+	const finishTour = () => {
+		platform.markGuideSeen();
+		closeSheet();
+	};
+
+	document.getElementById("tourSkipBtn")!.onclick = finishTour;
+	const skipText = document.getElementById("tourSkipTextBtn");
+	if (skipText) skipText.onclick = finishTour;
+
+	const prevBtn = document.getElementById("tourPrevBtn");
+	if (prevBtn) {
+		prevBtn.onclick = () => {
+			platform.hapticSelect();
+			openTourSheet(idx - 1);
+		};
+	}
+
+	document.getElementById("tourNextBtn")!.onclick = () => {
+		platform.hapticSelect();
+		if (isLast) {
+			platform.hapticNotify("success");
+			finishTour();
+		} else {
+			openTourSheet(idx + 1);
+		}
+	};
+
+	const toGloss = document.getElementById("tourToGlossaryBtn");
+	if (toGloss) {
+		toGloss.onclick = () => {
+			platform.markGuideSeen();
+			platform.hapticSelect();
+			openGuideSheet("glossary");
+		};
+	}
+}
+
+function openGuideSheet(initialTab: "how" | "glossary" = "how") {
+	let activeTab = initialTab;
+
+	const renderSheet = () => {
+		const bodyHtml =
+			activeTab === "how"
+				? `
+					<div class="calm-box">
+						<strong>💛 ${tr(lang, "help.calmTitle")}</strong>
+						<p>${tr(lang, "help.calmText")}</p>
+					</div>
+					<div class="howto-list">
+						${HOW_TO_STEPS.map(
+							(st) => `
+							<div class="howto-step">
+								<div class="howto-num">${st.num}</div>
+								<div class="howto-body">
+									<strong>${st.icon} ${esc(loc(lang, st.title))}</strong>
+									<p>${esc(loc(lang, st.text))}</p>
+								</div>
+							</div>
+						`,
+						).join("")}
+					</div>
+					<button class="btn-primary" id="guideStartTourBtn">${tr(lang, "help.replayTour")}</button>
+				`
+				: `
+					<div class="glossary-list">
+						${GLOSSARY_ITEMS.map(
+							(item) => `
+							<div class="glossary-item">
+								<div class="glossary-head">
+									<div class="glossary-ico">${item.icon}</div>
+									<div>
+										<div class="glossary-term">${esc(loc(lang, item.term))}</div>
+										<div class="glossary-plain">${esc(loc(lang, item.plainName))}</div>
+									</div>
+								</div>
+								<p class="glossary-desc">${esc(loc(lang, item.desc))}</p>
+								${item.tip ? `<div class="glossary-tip">💡 ${esc(loc(lang, item.tip))}</div>` : ""}
+							</div>
+						`,
+						).join("")}
+					</div>
+					<button class="btn-secondary" id="guideStartTourBtn">${tr(lang, "help.replayTour")}</button>
+				`;
+
+		openSheet(`
+			<div class="sheet-head">
+				<div>
+					<div class="eyebrow"><span>📖 ${tr(lang, "help.sheetEyebrow")}</span></div>
+					<h3 style="font-size:19px;">${tr(lang, "help.sheetTitle")}</h3>
+				</div>
+				<button class="close-btn" id="closeSheet">✕</button>
+			</div>
+			<div class="guide-tabs">
+				<button class="guide-tab ${activeTab === "how" ? "active" : ""}" data-gtab="how">${tr(lang, "help.tabHow")}</button>
+				<button class="guide-tab ${activeTab === "glossary" ? "active" : ""}" data-gtab="glossary">${tr(lang, "help.tabGlossary")}</button>
+			</div>
+			${bodyHtml}
+		`);
+
+		document.getElementById("closeSheet")!.onclick = closeSheet;
+		document.querySelectorAll<HTMLButtonElement>("[data-gtab]").forEach((b) => {
+			b.onclick = () => {
+				activeTab = b.dataset.gtab as "how" | "glossary";
+				platform.hapticSelect();
+				renderSheet();
+			};
+		});
+		const tourBtn = document.getElementById("guideStartTourBtn");
+		if (tourBtn) {
+			tourBtn.onclick = () => {
+				platform.hapticSelect();
+				openTourSheet(0);
+			};
+		}
+	};
+
+	renderSheet();
+}
+
+function openHudExplainerSheet(topic: HudTopic) {
+	if (!state) return;
+	const p = state.profile;
+	const info = getHudExplainer(lang, topic, {
+		xpTotal: p.xpTotal,
+		streakCount: p.streakCount,
+		freezesLeft: p.freezesLeft,
+		level: p.level,
+	});
+
+	openSheet(`
+		<div class="sheet-head">
+			<div>
+				<div class="eyebrow"><span>${info.icon} ${esc(info.eyebrow)}</span></div>
+				<h3 style="font-size:19px;">${esc(info.title)}</h3>
+			</div>
+			<button class="close-btn" id="closeSheet">✕</button>
+		</div>
+		<div class="hud-explain-val">${esc(info.currentLine)}</div>
+		${info.paragraphs.map((text) => `<p class="desc">${esc(text)}</p>`).join("")}
+		<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+			${
+				info.ctaLabel
+					? `<button class="btn-primary" id="hudPrimaryCta">${esc(info.ctaLabel)}</button>`
+					: `<button class="btn-primary" id="hudOkBtn">${tr(lang, "help.gotIt")}</button>`
+			}
+			<button class="btn-secondary" id="hudToGlossaryBtn">${tr(lang, "help.openFullGuide")}</button>
+		</div>
+	`);
+
+	document.getElementById("closeSheet")!.onclick = closeSheet;
+	const okBtn = document.getElementById("hudOkBtn");
+	if (okBtn) okBtn.onclick = closeSheet;
+	const primaryCta = document.getElementById("hudPrimaryCta");
+	if (primaryCta) {
+		primaryCta.onclick = () => {
+			closeSheet();
+			tab = "profile";
+			renderMain();
+		};
+	}
+	document.getElementById("hudToGlossaryBtn")!.onclick = () => {
+		platform.hapticSelect();
+		openGuideSheet("glossary");
+	};
+}
+
+function openBadgeSheet(badgeId: string) {
+	if (!state) return;
+	const badge = BADGES.find((b) => b.id === badgeId);
+	if (!badge) return;
+	const unlocked = state.badges.includes(badge.id);
+
+	openSheet(`
+		<div class="sheet-head">
+			<div>
+				<div class="eyebrow">
+					<span>🏅 ${tr(lang, "prof.badges")}</span>
+					<span class="chip ${unlocked ? "free" : "cool"}">${unlocked ? tr(lang, "help.badgeEarned") : tr(lang, "help.badgeLocked")}</span>
+				</div>
+				<h3 style="font-size:19px;">${badge.ico} ${esc(loc(lang, badge.name))}</h3>
+			</div>
+			<button class="close-btn" id="closeSheet">✕</button>
+		</div>
+		<div class="xp-breakdown">
+			<div style="font-size:11.5px;color:var(--ink-muted);margin-bottom:4px;">${tr(lang, "help.badgeHow")}</div>
+			<div style="font-size:13.5px;font-weight:700;color:var(--cream);">${esc(loc(lang, badge.desc))}</div>
+		</div>
+		<button class="btn-primary" id="badgeOkBtn">${tr(lang, "help.gotIt")}</button>
+	`);
+
+	document.getElementById("closeSheet")!.onclick = closeSheet;
+	document.getElementById("badgeOkBtn")!.onclick = closeSheet;
 }
 
 async function refreshState() {
