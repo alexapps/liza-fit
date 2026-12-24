@@ -306,6 +306,22 @@
       }
     });
 
+    // Локалізуємо deep-link на безкоштовний 1-й урок Deep Core Challenge у Telegram-боті
+    document.querySelectorAll("[data-bot-start]").forEach(function (a) {
+      var startKey = a.getAttribute("data-bot-start") || "";
+      var botName = SITE.bot || "coach_liz_bot";
+      var src = "";
+      try {
+        src = sessionStorage.getItem(SRC_STORAGE_KEY) || "";
+      } catch (e) {}
+      var parts = [];
+      if (startKey) parts.push(startKey);
+      parts.push(normalized);
+      if (src) parts.push(src);
+      var payload = parts.join("-").slice(0, 64);
+      a.setAttribute("href", "https://t.me/" + botName + "?start=" + encodeURIComponent(payload));
+    });
+
     updateLocalLinks(normalized);
 
     if (persist) {

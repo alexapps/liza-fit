@@ -23,10 +23,18 @@ class FakePay implements PaymentProvider {
 	}
 }
 
-function setup(pay?: PaymentProvider) {
+function setup(pay?: PaymentProvider, customCatalog = catalog) {
 	const api = new FakeApi();
 	const store = new Store(env.DB);
-	const bot = new Bot({ api, store, catalog, admins: [ADMIN], pay, publicUrl: "https://bot.test", log: () => {} });
+	const bot = new Bot({
+		api,
+		store,
+		catalog: customCatalog,
+		admins: [ADMIN],
+		pay,
+		publicUrl: "https://bot.test",
+		log: () => {},
+	});
 	return { api, store, bot };
 }
 
@@ -92,10 +100,31 @@ describe("menu and previews", () => {
 		expect(m.kb!.inline_keyboard[1][0].callback_data).toBe("buy:bodypump");
 	});
 
-	it("waitlist course offers the waitlist instead of buying", async () => {
+	it("core course opens Mini App and buy button at launch price for all users", async () => {
 		const { api, bot } = setup();
 		await bot.handle(cb(CUSTOMER, "c:core"));
-		expect(api.last().kb!.inline_keyboard[0][0].callback_data).toBe("wait:core");
+		const m = api.last();
+		expect(m.text).toContain("1490 грн");
+		expect(m.kb!.inline_keyboard[0][0].web_app?.url).toBe("https://app.coachliz.fitness");
+		expect(m.kb!.inline_keyboard[1][0].callback_data).toBe("buy:core");
+	});
+
+	it("waitlist course offers the waitlist instead of buying", async () => {
+		const waitlistCatalog = {
+			...catalog,
+			courses: [
+				...catalog.courses,
+				{
+					id: "soon_course",
+					title: "Soon Course",
+					description: "Coming soon",
+					waitlist: true,
+				},
+			],
+		};
+		const { api, bot } = setup(undefined, waitlistCatalog);
+		await bot.handle(cb(CUSTOMER, "c:soon_course"));
+		expect(api.last().kb!.inline_keyboard[0][0].callback_data).toBe("wait:soon_course");
 	});
 });
 
@@ -214,17 +243,34 @@ describe("manual payments", () => {
 	});
 
 	it("waitlist notifies the admin once", async () => {
-		const { api, bot } = setup();
-		await bot.handle(msg(CUSTOMER, "/start core"));
-		await bot.handle(cb(CUSTOMER, "wait:core"));
+		const waitlistCatalog = {
+			...catalog,
+			courses: [
+				...catalog.courses,
+				{
+					id: "soon_course",
+					title: "Soon Course",
+					description: "Coming soon",
+					waitlist: true,
+				},
+			],
+		};
+		const { api, bot } = setup(undefined, waitlistCatalog);
+		await bot.handle(msg(CUSTOMER, "/start soon_course"));
+		await bot.handle(cb(CUSTOMER, "wait:soon_course"));
 		expect(api.to(ADMIN)).toHaveLength(1);
 	});
 
-	it("beta Mini App button is visible to admins and /grant core sends web_app access", async () => {
+	it("core IBAN checkout charges 1490 UAH and /grant core sends web_app access", async () => {
 		const { api, bot, store } = setup();
-		await bot.handle(msg(ADMIN, "/start core"));
-		const adminCard = api.to(ADMIN).at(-1)!;
-		expect(adminCard.kb?.inline_keyboard[0][0].web_app?.url).toBe("https://app.coachliz.fitness");
+		await bot.handle(msg(CUSTOMER, "/start core"));
+		const customerCard = api.to(CUSTOMER).at(-1)!;
+		expect(customerCard.kb?.inline_keyboard[0][0].web_app?.url).toBe("https://app.coachliz.fitness");
+		expect(customerCard.kb?.inline_keyboard[1][0].callback_data).toBe("buy:core");
+
+		await bot.handle(cb(CUSTOMER, "buy:core"));
+		const order = (await store.openOrder(CUSTOMER, "core", "iban"))!;
+		expect(order.amount_kop).toBe(149000);
 
 		await bot.handle(msg(ADMIN, `/grant ${CUSTOMER} core`));
 		expect(await store.hasAccess(CUSTOMER, "core")).toBe(true);

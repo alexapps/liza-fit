@@ -2,10 +2,10 @@
 var I18N = {
   uk: {
     meta: {
-      indexTitle: "Онлайн-курси Pilates і Power Sculpt вдома — Ліза Іванченко",
-      indexDesc: "Онлайн-курси Pilates (990 грн) та Power Sculpt (790 грн) вдома з Лізою Іванченко + безкоштовний Telegram-канал «Плаский живіт». Групи у Харкові та 1:1.",
+      indexTitle: "Онлайн-курси Pilates, Power Sculpt і Deep Core вдома — Ліза Іванченко",
+      indexDesc: "Онлайн-курси Pilates (990 грн), Power Sculpt (790 грн) та інтерактивний Deep Core Challenge (1490 грн) вдома з Лізою Іванченко + безкоштовний Telegram-канал «Плаский живіт».",
       offerTitle: "Умови доступу до онлайн-курсів — Ліза Іванченко",
-      offerDesc: "Умови доступу до онлайн-курсів Pilates Online та Power Sculpt Online від Лізи Іванченко (@coach_liz__): як отримати доступ, правила користування, безпека та контакти.",
+      offerDesc: "Умови доступу до онлайн-курсів Pilates Online, Power Sculpt Online та Deep Core Challenge від Лізи Іванченко (@coach_liz__): як отримати доступ, правила користування, безпека та контакти.",
       pilatesTitle: "Пілатес онлайн вдома — курс Лізи Іванченко (8 тренувань)",
       pilatesDesc: "Онлайн-курс Pilates від Лізи Іванченко: 8 тренувань по 50 хв у HD для постави, спини, глибокого кору й сідниць. Відео-прев’ю, 990 грн, доступ назавжди.",
       powerSculptTitle: "Power Sculpt Online — силові тренування вдома (6 уроків)",
@@ -64,10 +64,14 @@ var I18N = {
       "pump.l4": "Висока витрата калорій без виснажливого бігу",
       "pump.l5": "Чіткий контроль техніки та темпу на кожному підході",
 
-      "core.eyebrow": "Скоро старт • Лист очікування",
-      "core.desc": "Спеціалізований курс на підготовку глибоких м’язів кору та пресу — поступово, від простого до складного. Плаский живіт, здорова поперекова зона та впевнений контроль тіла.",
-      "core.cta": "Записатись у лист очікування",
-      "core.ctaFree": "Безкоштовні відео в каналі",
+      "core.eyebrow": "Новий інтерактивний курс • 10 уроків + Бос 1",
+      "core.desc": "Покроковий курс на глибокі м’язи кору та плаский живіт у форматі інтерактивної гри в Telegram: 3 етапи, 10 тренувань + Бос 1, трекер прогресу, ритм-серія та бейджі. Перший урок відкритий безкоштовно — спробуй просто зараз.",
+      "core.spec1": "10 уроків + Бос 1",
+      "core.spec2": "1-й урок безкоштовно",
+      "core.spec3": "Ігровий формат у Telegram",
+      "core.accessNote": "Доступ назавжди в Telegram-додатку",
+      "core.cta": "Придбати курс",
+      "core.ctaTry": "Спробувати 1-й урок безкоштовно",
 
       "about.eyebrow": "Хто тебе тренує",
       "about.lead": "Привіт! Я Ліза Іванченко — персональний тренер та тренер групових програм.",
@@ -143,6 +147,7 @@ var I18N = {
 
       "footer.coursePilates": "Курс Pilates Online",
       "footer.courseSculpt": "Курс Power Sculpt Online",
+      "footer.courseCore": "Курс Deep Core Challenge",
       "footer.free": "Безкоштовний канал",
       "footer.prevPilates": "Прев’ю Pilates",
       "footer.prevPump": "Прев’ю Power Sculpt",
@@ -168,16 +173,16 @@ var I18N = {
       "modal.priceFallbackInquiry": "Запис у ЛС",
 
       "offer.eyebrow": "Інформація для учасниць",
-      "offer.updated": "Актуально з 22.12.2026",
+      "offer.updated": "Актуально з 24.12.2026",
       "offer.note": "Онлайн-курси надає ФОП Іванченко Єлизавета Валеріївна. Реквізити наведено в розділі 8.",
       "offer.h1": "1. Які курси доступні",
       "offer.previewsIntro": "Перед покупкою можна безкоштовно переглянути прев’ю кожного курсу:",
       "offer.h2": "2. Як отримати доступ",
       "offer.s2_2": "Бот покаже вартість і реквізити. Оплата — переказом на рахунок ФОП за IBAN: через застосунок банку, QR-код або за реквізитами.",
-      "offer.s2_3": "Після підтвердження оплати протягом 24 годин ти отримаєш запрошення в закритий Telegram-канал курсу.",
+      "offer.s2_3": "Після підтвердження оплати протягом 24 годин ти отримаєш запрошення в закритий Telegram-канал курсу або відкриття повного доступу в Telegram Mini App (для Deep Core Challenge).",
       "offer.h3": "3. Як працює доступ",
-      "offer.s3_1": "Усі тренування знаходяться в закритому Telegram-каналі.",
-      "offer.s3_2": "Доступ безстроковий. Канал не видаляється, тож ти можеш повертатися до тренувань у будь-який час.",
+      "offer.s3_1": "Тренування Pilates Online і Power Sculpt Online знаходяться в закритих Telegram-каналах, а Deep Core Challenge — в інтерактивному Telegram Mini App.",
+      "offer.s3_2": "Доступ безстроковий. Матеріали курсу не видаляються, тож ти можеш повертатися до тренувань у будь-який час.",
       "offer.s3_3": "Доступ особистий. Не можна передавати запрошення іншим людям, записувати чи копіювати відео або публікувати їх у відкритому доступі. Якщо правило порушено, доступ може бути закрито.",
       "offer.h4": "4. Здоров’я та безпека",
       "offer.s4_1": "Тренування не є медичною послугою і не замінюють консультацію лікаря.",
@@ -332,6 +337,7 @@ var I18N = {
       "offer.intro": 'Ці умови пояснюють, як працюють онлайн-курси тренерки Лізи Іванченко (Instagram <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">@coach_liz__</a>): що ти отримуєш, як відкривається доступ і як ним користуватися.',
       "offer.c1": "<strong>PILATES ONLINE</strong>: 8 тренувань по 50 хвилин у записі.",
       "offer.c2": "<strong>POWER SCULPT ONLINE</strong>: 6 тренувань по 50 хвилин у записі.",
+      "offer.c3": "<strong>DEEP CORE CHALLENGE</strong>: 10 тренувань + Бос 1 в інтерактивному Telegram Mini App (1-й урок відкритий безкоштовно).",
       "offer.s2_1": 'Відкрий <a href="https://t.me/coach_liz_bot" target="_blank" rel="noopener">Telegram-бот (@coach_liz_bot)</a> або напиши в <a href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">Instagram Direct (@coach_liz__)</a> чи в <a href="https://t.me/Yelyzaveta_Ivanchenko" target="_blank" rel="noopener">Telegram</a> і обери потрібний курс.',
       "cp.compareH2": 'PILATES <span class="red">VS</span> POWER SCULPT',
       "cp.compareH2Pump": 'POWER SCULPT <span class="red">VS</span> PILATES',
@@ -346,7 +352,7 @@ var I18N = {
     prices: {
       pilates: { old: "1290", current: "990 грн", note: "ціна на старті" },
       bodypump: { old: "1090", current: "790 грн", note: "ціна на старті" },
-      core: "Передзапис"
+      core: { old: "1690", current: "1490 грн", note: "ціна на старті" }
     },
     products: {
       pilates: {
@@ -361,8 +367,8 @@ var I18N = {
       },
       core: {
         title: "DEEP CORE CHALLENGE",
-        subtitle: "Лист очікування • Спеціальна ціна на старті",
-        message: "Привіт! Додай мене, будь ласка, у лист очікування на курс Deep Core Challenge."
+        subtitle: "10 тренувань + Бос 1 • Telegram Mini App",
+        message: "Привіт, Лізо! Хочу придбати курс Deep Core Challenge. Підкажи, будь ласка, реквізити для оплати."
       },
       personal: {
         title: "ПЕРСОНАЛЬНІ ТРЕНУВАННЯ",
@@ -384,10 +390,10 @@ var I18N = {
 
   en: {
     meta: {
-      indexTitle: "Online Pilates & Power Sculpt Home Workouts — Liza Ivanchenko",
-      indexDesc: "Online Pilates (990 UAH) & Power Sculpt (790 UAH) home courses by Liza Ivanchenko + free Flat Belly Telegram channel. Personal 1:1 coaching & Kharkiv classes.",
+      indexTitle: "Online Pilates, Power Sculpt & Deep Core Home Workouts — Liza Ivanchenko",
+      indexDesc: "Online Pilates (990 UAH), Power Sculpt (790 UAH) & interactive Deep Core Challenge (1490 UAH) home courses by Liza Ivanchenko + free Flat Belly Telegram channel.",
       offerTitle: "Online Courses Access Terms — Liza Ivanchenko",
-      offerDesc: "Access terms for Pilates Online and Power Sculpt Online courses by Liza Ivanchenko (@coach_liz__): how to get access, usage rules, safety and contacts.",
+      offerDesc: "Access terms for Pilates Online, Power Sculpt Online and Deep Core Challenge by Liza Ivanchenko (@coach_liz__): how to get access, usage rules, safety and contacts.",
       pilatesTitle: "Pilates Online at Home — 8 Workouts by Liza Ivanchenko",
       pilatesDesc: "Pilates Online by Liza Ivanchenko: 8 HD 50-min home workouts for posture, back relief, deep core and glutes. Video previews, 990 UAH, lifetime access.",
       powerSculptTitle: "Power Sculpt Online — 6 Home Strength Workouts (50 min)",
@@ -446,10 +452,14 @@ var I18N = {
       "pump.l4": "High calorie burn without exhausting running",
       "pump.l5": "Clear technique and tempo cues on every set",
 
-      "core.eyebrow": "Coming Soon • Waitlist",
-      "core.desc": "A dedicated program to prepare your deep core and abs — step by step, from simple to advanced. A flatter belly, healthier lower back and confident body control.",
-      "core.cta": "Join the waitlist",
-      "core.ctaFree": "Free workouts in the channel",
+      "core.eyebrow": "New Interactive Course • 10 Workouts + Boss 1",
+      "core.desc": "A step-by-step deep core and flat-belly program in an interactive Telegram Mini App: 3 stages, 10 workouts + Boss 1, progress map, streaks and badges. Lesson 1 is free — try it right now.",
+      "core.spec1": "10 workouts + Boss 1",
+      "core.spec2": "Lesson 1 is free",
+      "core.spec3": "Interactive Telegram Mini App",
+      "core.accessNote": "Lifetime access in Telegram Mini App",
+      "core.cta": "Get the course",
+      "core.ctaTry": "Try Lesson 1 for free",
 
       "about.eyebrow": "Meet Your Coach",
       "about.lead": "Hi! I’m Liza Ivanchenko — personal trainer and group fitness coach.",
@@ -525,6 +535,7 @@ var I18N = {
 
       "footer.coursePilates": "Pilates Online Course",
       "footer.courseSculpt": "Power Sculpt Online Course",
+      "footer.courseCore": "Deep Core Challenge",
       "footer.free": "Free Channel",
       "footer.prevPilates": "Pilates Preview",
       "footer.prevPump": "Power Sculpt Preview",
@@ -550,16 +561,16 @@ var I18N = {
       "modal.priceFallbackInquiry": "Book via DM",
 
       "offer.eyebrow": "Participant Information",
-      "offer.updated": "Effective from 22.12.2026",
+      "offer.updated": "Effective from 24.12.2026",
       "offer.note": "The online courses are provided by sole proprietor (FOP) Yelyzaveta Ivanchenko. Business details are listed in section 8.",
       "offer.h1": "1. Available Courses",
       "offer.previewsIntro": "Before purchasing, you can watch a free preview of each course:",
       "offer.h2": "2. How to Get Access",
       "offer.s2_2": "The bot shows the price and payment details. You pay by bank transfer to the sole proprietor's IBAN account: via your bank app, a QR code or the bank details.",
-      "offer.s2_3": "Within 24 hours of payment confirmation, you will receive an invite to the private Telegram course channel.",
+      "offer.s2_3": "Within 24 hours of payment confirmation, you will receive an invite to the private Telegram course channel or full access unlocked inside the Telegram Mini App (for Deep Core Challenge).",
       "offer.h3": "3. How Access Works",
-      "offer.s3_1": "All workouts are hosted in a private Telegram channel.",
-      "offer.s3_2": "Access is lifetime. The channel is not deleted, so you can return to the workouts anytime.",
+      "offer.s3_1": "Pilates Online and Power Sculpt Online workouts are hosted in private Telegram channels; Deep Core Challenge runs in an interactive Telegram Mini App.",
+      "offer.s3_2": "Access is lifetime. Course content stays available so you can return to the workouts anytime.",
       "offer.s3_3": "Access is personal. Sharing the invite link, recording or copying videos, or publishing them publicly is prohibited. Violation may result in access removal.",
       "offer.h4": "4. Health & Safety",
       "offer.s4_1": "Workouts are not a medical service and do not replace a doctor’s consultation.",
@@ -714,6 +725,7 @@ var I18N = {
       "offer.intro": 'These terms explain how online courses by coach Liza Ivanchenko (Instagram <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">@coach_liz__</a>) work: what you receive, how access is granted and how to use it.',
       "offer.c1": "<strong>PILATES ONLINE</strong>: 8 recorded workouts × 50 minutes.",
       "offer.c2": "<strong>POWER SCULPT ONLINE</strong>: 6 recorded workouts × 50 minutes.",
+      "offer.c3": "<strong>DEEP CORE CHALLENGE</strong>: 10 workouts + Boss 1 in an interactive Telegram Mini App (Lesson 1 is free to try).",
       "offer.s2_1": 'Open our <a href="https://t.me/coach_liz_bot" target="_blank" rel="noopener">Telegram bot (@coach_liz_bot)</a> or message <a href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">Instagram Direct (@coach_liz__)</a> / <a href="https://t.me/Yelyzaveta_Ivanchenko" target="_blank" rel="noopener">Telegram</a> and pick the course you want.',
       "cp.compareH2": 'PILATES <span class="red">VS</span> POWER SCULPT',
       "cp.compareH2Pump": 'POWER SCULPT <span class="red">VS</span> PILATES',
@@ -728,7 +740,7 @@ var I18N = {
     prices: {
       pilates: { old: "1290", current: "990 UAH", note: "launch price" },
       bodypump: { old: "1090", current: "790 UAH", note: "launch price" },
-      core: "Waitlist"
+      core: { old: "1690", current: "1490 UAH", note: "launch price" }
     },
     products: {
       pilates: {
@@ -743,8 +755,8 @@ var I18N = {
       },
       core: {
         title: "DEEP CORE CHALLENGE",
-        subtitle: "Waitlist • Special launch price",
-        message: "Hi! Please add me to the Deep Core Challenge waitlist."
+        subtitle: "10 workouts + Boss 1 • Telegram Mini App",
+        message: "Hi Liza! I’d like to buy the Deep Core Challenge course. Could you please send payment details?"
       },
       personal: {
         title: "PERSONAL TRAINING",
@@ -766,10 +778,10 @@ var I18N = {
 
   ru: {
     meta: {
-      indexTitle: "Онлайн-курсы Pilates и Power Sculpt дома — Лиза Иванченко",
-      indexDesc: "Онлайн-курсы Pilates (990 грн) и Power Sculpt (790 грн) дома с Лизой Иванченко + бесплатный Telegram-канал «Плоский живот». Группы в Харькове и 1:1.",
+      indexTitle: "Онлайн-курсы Pilates, Power Sculpt и Deep Core дома — Лиза Иванченко",
+      indexDesc: "Онлайн-курсы Pilates (990 грн), Power Sculpt (790 грн) и интерактивный Deep Core Challenge (1490 грн) дома с Лизой Иванченко + бесплатный Telegram-канал «Плоский живот».",
       offerTitle: "Условия доступа к онлайн-курсам — Лиза Иванченко",
-      offerDesc: "Условия доступа к онлайн-курсам Pilates Online и Power Sculpt Online от Лизы Иванченко (@coach_liz__): как получить доступ, правила, безопасность и контакты.",
+      offerDesc: "Условия доступа к онлайн-курсам Pilates Online, Power Sculpt Online и Deep Core Challenge от Лизы Иванченко (@coach_liz__): как получить доступ, правила, безопасность и контакты.",
       pilatesTitle: "Пилатес онлайн дома — курс Лизы Иванченко (8 тренировок)",
       pilatesDesc: "Онлайн-курс Pilates от Лизы Иванченко: 8 тренировок по 50 мин в HD для осанки, спины, глубокого кора и ягодиц. Видео-превью, 990 грн, доступ навсегда.",
       powerSculptTitle: "Power Sculpt Online — силовые тренировки дома (6 уроков)",
@@ -828,10 +840,14 @@ var I18N = {
       "pump.l4": "Высокий расход калорий без изнурительного бега",
       "pump.l5": "Чёткий контроль техники и темпа в каждом подходе",
 
-      "core.eyebrow": "Скоро старт • Лист ожидания",
-      "core.desc": "Специализированный курс на подготовку глубоких мышц кора и пресса — постепенно, от простого к сложному. Плоский живот, здоровая поясница и уверенный контроль тела.",
-      "core.cta": "Записаться в лист ожидания",
-      "core.ctaFree": "Бесплатные видео в канале",
+      "core.eyebrow": "Новый интерактивный курс • 10 уроков + Босс 1",
+      "core.desc": "Пошаговый курс на глубокие мышцы кора и плоский живот в формате интерактивной игры в Telegram: 3 этапа, 10 тренировок + Босс 1, трекер прогресса, ритм-серия и бейджи. Первый урок открыт бесплатно — попробуй прямо сейчас.",
+      "core.spec1": "10 уроков + Босс 1",
+      "core.spec2": "1-й урок бесплатно",
+      "core.spec3": "Игровой формат в Telegram",
+      "core.accessNote": "Доступ навсегда в Telegram-приложении",
+      "core.cta": "Приобрести курс",
+      "core.ctaTry": "Попробовать 1-й урок бесплатно",
 
       "about.eyebrow": "Кто тебя тренирует",
       "about.lead": "Привет! Я Лиза Иванченко — персональный тренер и тренер групповых программ.",
@@ -907,6 +923,7 @@ var I18N = {
 
       "footer.coursePilates": "Курс Pilates Online",
       "footer.courseSculpt": "Курс Power Sculpt Online",
+      "footer.courseCore": "Курс Deep Core Challenge",
       "footer.free": "Бесплатный канал",
       "footer.prevPilates": "Превью Pilates",
       "footer.prevPump": "Превью Power Sculpt",
@@ -932,16 +949,16 @@ var I18N = {
       "modal.priceFallbackInquiry": "Запись в ЛС",
 
       "offer.eyebrow": "Информация для участниц",
-      "offer.updated": "Актуально с 22.12.2026",
+      "offer.updated": "Актуально с 24.12.2026",
       "offer.note": "Онлайн-курсы предоставляет ФОП Іванченко Єлизавета Валеріївна. Реквизиты приведены в разделе 8.",
       "offer.h1": "1. Какие курсы доступны",
       "offer.previewsIntro": "Перед покупкой можно бесплатно посмотреть превью каждого курса:",
       "offer.h2": "2. Как получить доступ",
       "offer.s2_2": "Бот покажет стоимость и реквизиты. Оплата — переводом на счёт ФОП по IBAN: через приложение банка, QR-код или по реквизитам.",
-      "offer.s2_3": "После подтверждения оплаты в течение 24 часов ты получишь приглашение в закрытый Telegram-канал курса.",
+      "offer.s2_3": "После подтверждения оплаты в течение 24 часов ты получишь приглашение в закрытый Telegram-канал курса или открытие полного доступа в Telegram Mini App (для Deep Core Challenge).",
       "offer.h3": "3. Как работает доступ",
-      "offer.s3_1": "Все тренировки находятся в закрытом Telegram-канале.",
-      "offer.s3_2": "Доступ бессрочный. Канал не удаляется, поэтому ты можешь возвращаться к тренировкам в любое время.",
+      "offer.s3_1": "Тренировки Pilates Online и Power Sculpt Online находятся в закрытых Telegram-каналах, а Deep Core Challenge — в интерактивном Telegram Mini App.",
+      "offer.s3_2": "Доступ бессрочный. Материалы курса не удаляются, поэтому ты можешь возвращаться к тренировкам в любое время.",
       "offer.s3_3": "Доступ личный. Нельзя передавать приглашение другим людям, записывать или копировать видео, публиковать их в открытом доступе. При нарушении правил доступ может быть закрыт.",
       "offer.h4": "4. Здоровье и безопасность",
       "offer.s4_1": "Тренировки не являются медицинской услугой и не заменяют консультацию врача.",
@@ -1096,6 +1113,7 @@ var I18N = {
       "offer.intro": 'Эти условия объясняют, как работают онлайн-курсы тренера Лизы Иванченко (Instagram <a href="https://www.instagram.com/coach_liz__" target="_blank" rel="noopener">@coach_liz__</a>): что ты получаешь, как открывается доступ и как им пользоваться.',
       "offer.c1": "<strong>PILATES ONLINE</strong>: 8 тренировок по 50 минут в записи.",
       "offer.c2": "<strong>POWER SCULPT ONLINE</strong>: 6 тренировок по 50 минут в записи.",
+      "offer.c3": "<strong>DEEP CORE CHALLENGE</strong>: 10 тренировок + Босс 1 в интерактивном Telegram Mini App (1-й урок открыт бесплатно).",
       "offer.s2_1": 'Открой <a href="https://t.me/coach_liz_bot" target="_blank" rel="noopener">Telegram-бот (@coach_liz_bot)</a> или напиши в <a href="https://ig.me/m/coach_liz__" target="_blank" rel="noopener">Instagram Direct (@coach_liz__)</a> / <a href="https://t.me/Yelyzaveta_Ivanchenko" target="_blank" rel="noopener">Telegram</a> и выбери нужный курс.',
       "cp.compareH2": 'PILATES <span class="red">VS</span> POWER SCULPT',
       "cp.compareH2Pump": 'POWER SCULPT <span class="red">VS</span> PILATES',
@@ -1110,7 +1128,7 @@ var I18N = {
     prices: {
       pilates: { old: "1290", current: "990 грн", note: "цена на старте" },
       bodypump: { old: "1090", current: "790 грн", note: "цена на старте" },
-      core: "Предзапись"
+      core: { old: "1690", current: "1490 грн", note: "цена на старте" }
     },
     products: {
       pilates: {
@@ -1125,8 +1143,8 @@ var I18N = {
       },
       core: {
         title: "DEEP CORE CHALLENGE",
-        subtitle: "Лист ожидания • Специальная цена на старте",
-        message: "Привет! Добавь меня, пожалуйста, в лист ожидания на курс Deep Core Challenge."
+        subtitle: "10 тренировок + Босс 1 • Telegram Mini App",
+        message: "Привет, Лиза! Хочу приобрести курс Deep Core Challenge. Подскажи, пожалуйста, реквизиты для оплаты."
       },
       personal: {
         title: "ПЕРСОНАЛЬНЫЕ ТРЕНИРОВКИ",

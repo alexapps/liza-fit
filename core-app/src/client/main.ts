@@ -138,7 +138,7 @@ function renderOpenInTelegram(botUsername = "coach_liz_bot") {
 				<div class="brand-mark" style="margin:0 auto 12px;width:46px;height:46px;font-size:20px;">CL</div>
 				<h2 style="margin-bottom:8px;">${tr(lang, "openTg.title")}</h2>
 				<p class="desc">${tr(lang, "openTg.desc")}</p>
-				<a class="btn-primary" style="text-decoration:none;" href="https://t.me/${esc(botUsername)}?start=core">${tr(lang, "openTg.btn")}</a>
+				<a class="btn-primary" style="text-decoration:none;" href="https://t.me/${esc(botUsername)}?start=core-${esc(lang)}">${tr(lang, "openTg.btn")}</a>
 			</div>
 		</div>
 	`;
@@ -961,8 +961,8 @@ function openCheckinSheet(lesson: LessonPublic, isRepeat: boolean) {
 function openPaywallSheet() {
 	if (!state) return;
 	const s = state;
-	const buyUrl = `https://t.me/${encodeURIComponent(s.botUsername)}?start=core`;
-	const termsUrl = `${s.siteUrl.replace(/\/+$/, "")}/offer.html`;
+	const buyUrl = `https://t.me/${encodeURIComponent(s.botUsername)}?start=core-${encodeURIComponent(lang)}`;
+	const termsUrl = `${s.siteUrl.replace(/\/+$/, "")}/offer${lang === "uk" ? "" : `?lang=${encodeURIComponent(lang)}`}`;
 
 	openSheet(`
 		<div class="sheet-head">
@@ -971,6 +971,11 @@ function openPaywallSheet() {
 		</div>
 		<p class="desc">${tr(lang, "pay.desc")}</p>
 		<div class="xp-breakdown">
+			${
+				platform.billingMode === "external"
+					? `<div class="xp-line"><span>${tr(lang, "pay.priceLine")}</span><span><s style="color:var(--ink-muted);font-weight:600;margin-right:6px;">1690</s><strong style="color:var(--red);">${tr(lang, "pay.priceCurrent")}</strong></span></div>`
+					: ""
+			}
 			<div class="xp-line"><span>${tr(lang, "pay.rankLine")}</span><strong style="color:var(--gold);">⚡ ${s.profile.xpTotal} XP${s.weeklyRank ? ` • #${s.weeklyRank}` : ""}</strong></div>
 			<div class="xp-line"><span>${tr(lang, "pay.timer")}</span><strong>🔥 ${s.profile.streakCount}</strong></div>
 		</div>

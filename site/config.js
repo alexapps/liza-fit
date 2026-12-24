@@ -34,7 +34,11 @@ var SITE = {
       current: "790 грн",
       note: "ціна на старті"
     },
-    core: "Передзапис"
+    core: {
+      old: "1690",
+      current: "1490 грн",
+      note: "ціна на старті"
+    }
   },
 
   // Каталог продуктів для модального вікна та автозаповнення повідомлень
@@ -57,10 +61,11 @@ var SITE = {
     },
     core: {
       title: "DEEP CORE CHALLENGE",
-      subtitle: "Лист очікування • Спеціальна ціна на старті",
+      subtitle: "10 тренувань + Бос 1 • Telegram Mini App",
+      value: 1490,
       botStart: "core",
-      showQuickPay: false,
-      message: "Привіт! Додай мене, будь ласка, у лист очікування на курс Deep Core Challenge."
+      showQuickPay: true,
+      message: "Привіт, Лізо! Хочу придбати курс Deep Core Challenge. Підкажи, будь ласка, реквізити для оплати."
     },
     personal: {
       title: "ПЕРСОНАЛЬНІ ТРЕНУВАННЯ",

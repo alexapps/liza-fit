@@ -29,9 +29,9 @@
 		"ru": "⭐ Ты в листе ожидания <b>Deep Core Challenge</b>! Узнаешь о старте первой и получишь специальную цену 🎁\n\nА пока — бесплатные тренировки для плоского живота в канале 👇"
 	},
 	"paid_thanks": {
-		"uk": "Дякую! 💛 Перевіряю оплату — зазвичай це займає до кількох годин. Щойно підтверджу, надішлю тобі посилання на закритий канал.",
-		"en": "Thank you! 💛 I'm checking the payment — it usually takes up to a few hours. Once confirmed, I'll send you the link to the private channel.",
-		"ru": "Спасибо! 💛 Проверяю оплату — обычно это занимает до нескольких часов. Как только подтвержу, отправлю тебе ссылку на закрытый канал."
+		"uk": "Дякую! 💛 Перевіряю оплату — зазвичай це займає до кількох годин. Щойно підтверджу, одразу відкрию тобі доступ до курсу.",
+		"en": "Thank you! 💛 I'm checking the payment — it usually takes up to a few hours. Once confirmed, I'll unlock your course access right away.",
+		"ru": "Спасибо! 💛 Проверяю оплату — обычно это занимает до нескольких часов. Как только подтвержу, сразу открою тебе доступ к курсу."
 	},
 	"access_granted": {
 		"uk": "Оплату підтверджено ✅ Ласкаво просимо!\n\nТвоє персональне посилання на канал курсу (одноразове, діє 48 годин). Доступ до відео залишається з тобою назавжди:",
@@ -99,18 +99,22 @@
 				"ru": "Deep Core Challenge"
 			},
 			"description": {
-				"uk": "⭐ <b>DEEP CORE CHALLENGE</b> — скоро старт\n\nСпеціалізований курс на підготовку глибоких м'язів кору та пресу — поступово, від простого до складного. Плаский живіт, здорова поперекова зона та впевнений контроль тіла.",
-				"en": "⭐ <b>DEEP CORE CHALLENGE</b> — coming soon\n\nA dedicated course for the deep core and abs, step by step from simple to advanced. A flat belly, a healthy lower back and confident body control.",
-				"ru": "⭐ <b>DEEP CORE CHALLENGE</b> — скоро старт\n\nСпециализированный курс на подготовку глубоких мышц кора и пресса — постепенно, от простого к сложному. Плоский живот, здоровая поясница и уверенный контроль тела."
+				"uk": "🔥 <b>DEEP CORE CHALLENGE</b> — 10 тренувань + БОС 1 у Telegram-додатку\nПлаский живіт • Глибокий кор • Здорова спина\n\n• 3 послідовні етапи: від дихання та нейтралі тазу до сильного кору стоячи й у планках\n• БОС 1 — контрольний челендж після 1-го етапу\n• Ігровий формат: карта рівнів, ритм-серія, бейджі та трекер прогресу\n• 1-й урок відкритий безкоштовно — спробуй просто зараз у додатку!\n\nРівень: від новачка до впевненого\nІнвентар: килимок (у частині уроків — мінібол, резина, гантеля 2–4 кг, стілець)\nДоступ назавжди + усі майбутні оновлення.",
+				"en": "🔥 <b>DEEP CORE CHALLENGE</b> — 10 workouts + BOSS 1 in a Telegram Mini App\nFlat belly • Deep core • Healthy back\n\n• 3 progressive stages: from breathing &amp; pelvic neutral to standing core and planks\n• BOSS 1 — Stage 1 capstone check-in\n• Interactive format: level map, streaks, badges &amp; progress tracker\n• Lesson 1 is FREE — try it right now inside the app!\n\nLevel: beginner to confident\nEquipment: mat (some sessions use mini ball, loop band, 2–4 kg dumbbell, chair)\nLifetime access + all future updates.",
+				"ru": "🔥 <b>DEEP CORE CHALLENGE</b> — 10 тренировок + БОСС 1 в Telegram-приложении\nПлоский живот • Глубокий кор • Здоровая спина\n\n• 3 последовательных этапа: от дыхания и нейтрали таза до сильного кора стоя и в планках\n• БОСС 1 — контрольный челлендж после 1-го этапа\n• Игровой формат: карта уровней, ритм-серия, бейджи и трекер прогресса\n• 1-й урок открыт бесплатно — попробуй прямо сейчас в приложении!\n\nУровень: от новичка до уверенного\nИнвентарь: коврик (в части уроков — минибол, резина, гантель 2–4 кг, стул)\nДоступ навсегда + все будущие обновления."
 			},
 			"price": {
-				"uk": "Спеціальна ціна для листа очікування",
-				"en": "Special price for the waitlist",
-				"ru": "Специальная цена для листа ожидания"
+				"uk": "1490 грн (ціна на старті, замість 1690)",
+				"en": "1490 UAH (launch price, was 1690)",
+				"ru": "1490 грн (цена на старте, вместо 1690)"
 			},
-			"app_url": "https://app.coachliz.fitness",
-			"beta_only": true,
-			"waitlist": true
+			"amount_uah": 1490,
+			"pay_url": {
+				"uk": "https://t.me/Yelyzaveta_Ivanchenko?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82%2C%20%D0%9B%D1%96%D0%B7%D0%BE%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B8%D0%B4%D0%B1%D0%B0%D1%82%D0%B8%20%D0%BA%D1%83%D1%80%D1%81%20Deep%20Core%20Challenge.%20%D0%9F%D1%96%D0%B4%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%B1%D1%83%D0%B4%D1%8C%20%D0%BB%D0%B0%D1%81%D0%BA%D0%B0%2C%20%D1%80%D0%B5%D0%BA%D0%B2%D1%96%D0%B7%D0%B8%D1%82%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D0%B8.",
+				"en": "https://t.me/Yelyzaveta_Ivanchenko?text=Hi%20Liza!%20I%27d%20like%20to%20buy%20the%20Deep%20Core%20Challenge%20course.%20Could%20you%20please%20send%20payment%20details%3F",
+				"ru": "https://t.me/Yelyzaveta_Ivanchenko?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%9B%D0%B8%D0%B7%D0%B0%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B8%D0%BE%D0%B1%D1%80%D0%B5%D1%81%D1%82%D0%B8%20%D0%BA%D1%83%D1%80%D1%81%20Deep%20Core%20Challenge.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D1%80%D0%B5%D0%BA%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D1%8B."
+			},
+			"app_url": "https://app.coachliz.fitness"
 		}
 	]
 }
