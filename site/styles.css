@@ -2588,3 +2588,62 @@ h1, h2, h3, .logo, .display-font {
 .compare-actions {
   margin-top: auto;
 }
+
+/* Stages on /deep-core: lesson cards without video previews */
+.stage-title {
+  font-size: clamp(22px, 3vw, 28px);
+  margin: 38px 0 0;
+}
+
+.stage-title + .lesson-grid {
+  margin-top: 16px;
+}
+
+.lesson-title {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.stage-note {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+
+.core-banner .course-details-link {
+  color: var(--cream);
+}
+
+.lesson-num[data-i18n] {
+  width: auto;
+  padding: 0 10px;
+  align-self: flex-start;
+  white-space: nowrap;
+}
+
+/* Vertical course preview on /deep-core */
+.course-video-grid {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+
+.course-video {
+  aspect-ratio: 9 / 16;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+}
+
+.course-video-text .course-list {
+  margin-bottom: 24px;
+}
+
+@media (min-width: 780px) {
+  .course-video-grid {
+    grid-template-columns: 320px 1fr;
+    gap: 56px;
+  }
+}

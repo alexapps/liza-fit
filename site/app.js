@@ -221,14 +221,16 @@
     index: "https://coachliz.fitness/",
     offer: "https://coachliz.fitness/offer",
     pilates: "https://coachliz.fitness/pilates-online",
-    powersculpt: "https://coachliz.fitness/power-sculpt"
+    powersculpt: "https://coachliz.fitness/power-sculpt",
+    deepcore: "https://coachliz.fitness/deep-core"
   };
 
   var PAGE_META_KEYS = {
     index: ["indexTitle", "indexDesc"],
     offer: ["offerTitle", "offerDesc"],
     pilates: ["pilatesTitle", "pilatesDesc"],
-    powersculpt: ["powerSculptTitle", "powerSculptDesc"]
+    powersculpt: ["powerSculptTitle", "powerSculptDesc"],
+    deepcore: ["deepCoreTitle", "deepCoreDesc"]
   };
 
   function applyLanguage(lang, persist) {
